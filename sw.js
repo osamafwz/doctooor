@@ -1,5 +1,5 @@
 /* دكتووور — service worker: الصفحة والبيانات أوفلاين */
-const CACHE = 'doctooor-v1';
+const CACHE = 'doctooor-v3';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './hases.css', './hases.js',

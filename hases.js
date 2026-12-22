@@ -50,6 +50,38 @@ function branchFromText(t){
       if(t.indexOf(KEYWORDS[i][1][j]) >= 0) return KEYWORDS[i][0];
   return null;
 }
+/* تعدد الشكاوى في جملة واحدة: «عندي صداع وتنميل ووجع في صدري» */
+function branchesFromText(t){
+  var txt = ' ' + String(t||'').toLowerCase() + ' ';
+  var hits = [];
+  KEYWORDS.forEach(function(pair){
+    pair[1].forEach(function(kw){
+      var idx = txt.indexOf(kw);
+      while(idx >= 0){
+        /* كلمات قصيرة خطرة كأجزاء كلمات: «دم» داخل «دماغي» ليست نزيفًا */
+        var ok = true;
+        if(kw.length <= 3){
+          var before = txt.charAt(idx-1), after = txt.charAt(idx+kw.length);
+          ok = /[\s،.؟!]/.test(before) && /[\s،.؟!]/.test(after);
+        }
+        if(ok) hits.push({branch:pair[0], start:idx, end:idx+kw.length});
+        idx = txt.indexOf(kw, idx+1);
+      }
+    });
+  });
+  /* مطابقة داخل مطابقة أطول لفرع آخر تُحذف: «نفسي» داخل «نفسيتي» ليست ضيق نفس */
+  hits = hits.filter(function(h){
+    return !hits.some(function(o){
+      return o !== h && o.branch !== h.branch && o.start <= h.start && o.end >= h.end && (o.end-o.start) > (h.end-h.start);
+    });
+  });
+  hits.sort(function(a,b){ return a.start - b.start; });
+  var out = [];
+  hits.forEach(function(h){ if(out.indexOf(h.branch) < 0) out.push(h.branch); });
+  /* «تعبان» وصف عام يرافق أي شكوى؛ لا يصبح فرعًا مستقلًا إلا وحده */
+  if(out.length > 1) out = out.filter(function(b){ return b !== 'general'; });
+  return out;
+}
 
 /* ---------- فرز الهزار: صريح ومتكرر فقط ---------- */
 var JOKE = ['هههه','هزار','بهزر','بجرب','تجربة بس','اضحك','نكتة','لعب','تسالي','فاضي','زهقان','طيزي','كس ام','يلعن','ابن وسخة','يا عم انت'];
@@ -200,9 +232,148 @@ function decide(branch, answers){
 }
 var URG_TXT = {3:'فورًا', 2:'النهاردة', 1:'في أقرب وقت'};
 
+/* ---------- تعدد الشكاوى: أولوية حتمية ----------
+   1) أسئلة الخطر لكل فرع مختار أولًا، بترتيب خطورة الفرع.
+   2) تفاصيل الفرع الرئيسي (الأعلى خطورة) كاملة.
+   3) باقي الفروع باختصار: سؤالان مؤثران كحد أقصى لكل فرع
+      (النفسية كاملة لأن درجتها تحتاج بنودها). */
+var PRIORITY = ['chest','breath','weak','bleed','headache','women','child','abdomen','fever','urinary','eye','back','psych','skin','general'];
+function sortBranches(branches){
+  return (branches||[]).slice().sort(function(a,b){
+    return PRIORITY.indexOf(a) - PRIORITY.indexOf(b);
+  });
+}
+function isRedQ(item){ return item.opts.some(function(o){ return o.red; }); }
+function buildQueue(branches){
+  var sorted = sortBranches(branches).filter(function(b){ return TREES[b]; });
+  var queue = [];
+  sorted.forEach(function(b){
+    TREES[b].qs.forEach(function(item, qi){
+      if(isRedQ(item)) queue.push({branch:b, qi:qi, phase:'red'});
+    });
+  });
+  if(!sorted.length) return queue;
+  var main = sorted[0];
+  TREES[main].qs.forEach(function(item, qi){
+    if(!isRedQ(item)) queue.push({branch:main, qi:qi, phase:'main'});
+  });
+  sorted.slice(1).forEach(function(b){
+    var rest = [];
+    TREES[b].qs.forEach(function(item, qi){ if(!isRedQ(item)) rest.push(qi); });
+    var picked;
+    if(b === 'psych') picked = rest;
+    else {
+      picked = rest.filter(function(qi){
+        return TREES[b].qs[qi].opts.some(function(o){ return o.urg >= 2; });
+      }).sort(function(x,y){
+        /* أسئلة تخصص الفرع نفسه قبل أسئلة التحويل لتخصص آخر */
+        var mx = TREES[b].qs[x].opts.some(function(o){ return o.spec === TREES[b].spec; }) ? 0 : 1;
+        var my = TREES[b].qs[y].opts.some(function(o){ return o.spec === TREES[b].spec; }) ? 0 : 1;
+        return mx - my || x - y;
+      }).slice(0,2).sort(function(x,y){ return x - y; });
+      if(!picked.length && rest.length) picked = [rest[0]];
+    }
+    picked.forEach(function(qi){ queue.push({branch:b, qi:qi, phase:'brief'}); });
+  });
+  return queue;
+}
+/* حسم متعدد: تخصص أولي + لاحقة مرتبة بالاستعجال ثم خطورة الفرع.
+   تركيبة صدر + (تنميل/صداع/ضيق نفس) ترفع الاستعجال إلى فورًا
+   حتى لو لم تكن إجابة مفردة علامة خطر صريحة. */
+function decideAll(branches, answersByBranch){
+  var sorted = sortBranches(branches);
+  var results = sorted.map(function(b){
+    var d = decide(b, (answersByBranch||{})[b] || []);
+    return {branch:b, label:TREES[b].label, spec:d.spec, urg:d.urg, psychScore:d.psychScore};
+  });
+  var combo = sorted.indexOf('chest') >= 0 &&
+    (sorted.indexOf('weak') >= 0 || sorted.indexOf('headache') >= 0 || sorted.indexOf('breath') >= 0);
+  if(combo) results.forEach(function(r){ if(r.branch === 'chest') r.urg = 3; });
+  results.sort(function(a,b){
+    if(b.urg !== a.urg) return b.urg - a.urg;
+    return PRIORITY.indexOf(a.branch) - PRIORITY.indexOf(b.branch);
+  });
+  /* دمج نفس التخصص: الأعلى استعجالًا يبقى، وتُذكر شكاواه معًا */
+  var merged = [], seen = {};
+  results.forEach(function(r){
+    if(seen[r.spec]){ seen[r.spec].labels.push(r.label); return; }
+    var m = {branch:r.branch, labels:[r.label], spec:r.spec, urg:r.urg, psychScore:r.psychScore};
+    seen[r.spec] = m; merged.push(m);
+  });
+  return {primary: merged[0] || null, later: merged.slice(1), all: merged, combo: combo};
+}
+
+
+/* ---------- اختيار متعدد: جميع / لا شيء ---------- */
+var MULTI_ALL = 'جميع ما سبق';
+var MULTI_NONE = 'لا شيء مما سبق';
+var MULTI_UNKNOWN = 'مش عارف';
+/* sel: كائن {عنصر:true}. يعيد كائنًا جديدًا بعد ضغطة t.
+   جميع: يحدد كل العناصر. لا شيء: يلغي الكل وينفي. أي عنصر بعد لا شيء يلغي لا شيء.
+   مش عارف: ينفي الكل وحده. ضغط جميع وهو كامل يلغي الكل. */
+function toggleMulti(sel, t, items){
+  sel = sel || {}; items = items || [];
+  var out = {};
+  if(t === MULTI_ALL){
+    var allOn = items.length && items.every(function(x){ return sel[x]; });
+    if(!allOn) items.forEach(function(x){ out[x] = true; });
+    return out;
+  }
+  if(t === MULTI_NONE){ out[MULTI_NONE] = true; return out; }
+  if(t === MULTI_UNKNOWN){ out[MULTI_UNKNOWN] = true; return out; }
+  items.forEach(function(x){ if(sel[x]) out[x] = true; });
+  if(out[t]) delete out[t]; else out[t] = true;
+  return out;
+}
+function multiState(sel, items){
+  sel = sel || {}; items = items || [];
+  return {
+    all: items.length > 0 && items.every(function(x){ return !!sel[x]; }),
+    none: !!sel[MULTI_NONE],
+    unknown: !!sel[MULTI_UNKNOWN],
+    selected: items.filter(function(x){ return !!sel[x]; })
+  };
+}
+/* فهم صوتي/نصي للاختيار المتعدد: «كلهم» «ولا حاجة» إلخ */
+function parseMultiText(v, items){
+  var t = ' ' + String(v||'').trim().toLowerCase() + ' ';
+  items = items || [];
+  if(/كلهم|الجميع|جميع ما سبق|كل اللي فوق|كل دول|كله\b/.test(t)){
+    var all = {}; items.forEach(function(x){ all[x] = true; }); return all;
+  }
+  if(/ولا حاجة|ولا حاجه|لا شيء|لا شئ|مفيش حاجة|مفيش|ولا واحد|معنديش/.test(t)){
+    var none = {}; none[MULTI_NONE] = true; return none;
+  }
+  if(/مش عارف|معرفش|مش متأكد/.test(t)){
+    var unk = {}; unk[MULTI_UNKNOWN] = true; return unk;
+  }
+  var out = {};
+  items.forEach(function(x){
+    var key = x.split(/[\s\/]+/)[0];
+    if(key && t.indexOf(key) >= 0) out[x] = true;
+  });
+  return out;
+}
+
+/* ---------- اختيار صوت النطق ----------
+   أندرويد/كروم: getVoices() فارغة أول مرة حتى voiceschanged،
+   وlang=ar-EG بلا صوت عربي مطابق قد يصمت تمامًا.
+   الترتيب: ar-EG، أي عربي، صوت اسمه عربي، الافتراضي، أول صوت. */
+function pickVoice(voices){
+  voices = voices || [];
+  if(!voices.length) return null;
+  var byLang = function(re){ return voices.filter(function(v){ return re.test(String(v.lang||'').replace('_','-')); })[0]; };
+  return byLang(/^ar-EG$/i)
+      || byLang(/^ar[-_]/i)
+      || byLang(/^ar$/i)
+      || voices.filter(function(v){ return /arab|عرب/i.test(String(v.name||'')); })[0]
+      || voices.filter(function(v){ return v.default; })[0]
+      || voices[0];
+}
+
 /* تصدير للاختبار في Node */
 if(typeof module !== 'undefined' && module.exports){
-  module.exports = {inferGender:inferGender, branchFromText:branchFromText, jokeScore:jokeScore, decide:decide, TREES:TREES};
+  module.exports = {inferGender:inferGender, branchFromText:branchFromText, branchesFromText:branchesFromText, jokeScore:jokeScore, decide:decide, decideAll:decideAll, buildQueue:buildQueue, sortBranches:sortBranches, PRIORITY:PRIORITY, COMPLAINTS:COMPLAINTS, TREES:TREES, toggleMulti:toggleMulti, multiState:multiState, parseMultiText:parseMultiText, pickVoice:pickVoice, MULTI_ALL:MULTI_ALL, MULTI_NONE:MULTI_NONE, MULTI_UNKNOWN:MULTI_UNKNOWN};
   return;
 }
 
@@ -222,16 +393,77 @@ function banned(){ return localStorage.getItem('hases_banned_' + deviceId()) ===
 function ban(){ localStorage.setItem('hases_banned_' + deviceId(), '1'); }
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-function speak(txt){
-  if(!S || !S.voiceOut || !('speechSynthesis' in window)) return;
+/* ---------- النطق الصوتي ----------
+   تشخيص صمت أندرويد/كروم: (1) الأصوات تُحمَّل لاحقًا وgetVoices()
+   فارغة أول مرة؛ (2) cancel() قبل كل speak مباشرة يقتل النطق؛
+   (3) lang ar-EG بلا صوت مطابق يصمت؛ (4) utterance بلا مرجع
+   قد يجمعه GC فيصمت؛ (5) المحرك يعلق paused أحيانًا. */
+var voicesCache = [], voicesReady = false, currentUtter = null,
+    lastSpoken = '', speakTimer = null, resumeTimer = null;
+function loadVoices(){
+  if(!('speechSynthesis' in window)) return;
   try{
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(txt);
-    u.lang = 'ar-EG';
-    var vs = speechSynthesis.getVoices().filter(function(v){ return /^ar/i.test(v.lang); });
-    if(vs.length) u.voice = vs[0];
-    speechSynthesis.speak(u);
+    var vs = speechSynthesis.getVoices();
+    if(vs && vs.length){ voicesCache = vs; voicesReady = true; }
   }catch(e){}
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+  if(speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', loadVoices);
+  /* بعض أندرويد لا يطلق الحدث إلا بعد أول طلب */
+  setTimeout(loadVoices, 300); setTimeout(loadVoices, 1200);
+}
+function voiceStatus(txt){
+  var el = document.getElementById('hVoiceStatus');
+  if(el) el.textContent = txt;
+}
+function speak(txt, force){
+  lastSpoken = txt;
+  if(!S || !S.voiceOut){ voiceStatus('🔇 الصوت مقفول'); return; }
+  if(!('speechSynthesis' in window)){ voiceStatus('🔇 النطق مش متاح في المتصفح ده'); return; }
+  loadVoices();
+  if(!voicesReady && !force){
+    /* انتظر تحميل الأصوات مرة واحدة ثم انطق، بدل الصمت */
+    voiceStatus('🔊 بيجهز الصوت…');
+    var tries = 0;
+    var wait = setInterval(function(){
+      loadVoices(); tries++;
+      if(voicesReady || tries >= 8){ clearInterval(wait); speak(txt, true); }
+    }, 250);
+    return;
+  }
+  try{
+    var wasSpeaking = speechSynthesis.speaking || speechSynthesis.pending;
+    if(wasSpeaking) speechSynthesis.cancel(); /* لا cancel إلا عند الحاجة فعلًا */
+    var doSpeak = function(){
+      var u = new SpeechSynthesisUtterance(txt);
+      var v = pickVoice(voicesCache.length ? voicesCache : speechSynthesis.getVoices());
+      if(v){ u.voice = v; u.lang = v.lang || 'ar-EG'; }
+      else u.lang = 'ar-EG';
+      u.rate = 0.95; u.pitch = 1; u.volume = 1;
+      currentUtter = u; /* مرجع حي ضد GC */
+      u.onstart = function(){ voiceStatus('🔊 بيتكلم…'); };
+      u.onend = function(){ voiceStatus('🔊 الصوت شغال'); currentUtter = null; };
+      u.onerror = function(e){
+        if(e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+        voiceStatus('🔇 الصوت ما اشتغلش — دوس «اسمع السؤال»');
+        currentUtter = null;
+      };
+      if(speechSynthesis.paused) speechSynthesis.resume();
+      speechSynthesis.speak(u);
+      /* فك تعليق paused الذي يصيب كروم أندرويد */
+      clearInterval(resumeTimer);
+      resumeTimer = setInterval(function(){
+        if(!speechSynthesis.speaking){ clearInterval(resumeTimer); return; }
+        if(speechSynthesis.paused) speechSynthesis.resume();
+      }, 1000);
+    };
+    /* بعد cancel انتظر لحظة؛ النطق الفوري بعده يُبتلع في أندرويد */
+    clearTimeout(speakTimer);
+    if(wasSpeaking) speakTimer = setTimeout(doSpeak, 150);
+    else doSpeak();
+  }catch(e){ voiceStatus('🔇 الصوت ما اشتغلش — دوس «اسمع السؤال»'); }
 }
 function render(html){ body.innerHTML = html; }
 function optsHtml(opts, extra){
@@ -246,13 +478,17 @@ function inputRow(placeholder){
     '<input type="text" id="hText" placeholder="'+esc(placeholder||'أو اكتب هنا…')+'" autocomplete="off">' +
     '<button type="button" class="ghost" id="hSend">ابعت</button></div>' +
     '<div class="row"><button type="button" class="ghost" id="hBack">رجوع</button>' +
-    '<button type="button" class="ghost" id="hVoiceToggle">'+(S&&S.voiceOut?'🔊 الصوت شغال':'🔇 الصوت مقفول')+'</button></div>';
+    '<button type="button" class="ghost" id="hReplay">🔊 اسمع السؤال</button>' +
+    '<button type="button" class="ghost" id="hVoiceToggle" aria-label="كتم الصوت أو تشغيله">'+(S&&S.voiceOut?'🔊 اكتم':'🔇 شغّل الصوت')+'</button>' +
+    '<span class="note" id="hVoiceStatus" role="status">'+(S&&S.voiceOut?'🔊 الصوت شغال':'🔇 الصوت مقفول')+'</span></div>';
 }
 function wireInput(onText){
   var mic = document.getElementById('hMic'), send = document.getElementById('hSend'),
       txt = document.getElementById('hText'), back = document.getElementById('hBack'),
       vt = document.getElementById('hVoiceToggle');
-  if(vt) vt.onclick = function(){ S.voiceOut = !S.voiceOut; if(!S.voiceOut && 'speechSynthesis' in window) speechSynthesis.cancel(); vt.textContent = S.voiceOut?'🔊 الصوت شغال':'🔇 الصوت مقفول'; };
+  var replay = document.getElementById('hReplay');
+  if(replay) replay.onclick = function(){ if(S) S.voiceOut = true; if(vt) vt.textContent = '🔊 اكتم'; speak(lastSpoken, true); };
+  if(vt) vt.onclick = function(){ S.voiceOut = !S.voiceOut; if(!S.voiceOut && 'speechSynthesis' in window) speechSynthesis.cancel(); vt.textContent = S.voiceOut?'🔊 اكتم':'🔇 شغّل الصوت'; voiceStatus(S.voiceOut?'🔊 الصوت شغال':'🔇 الصوت مقفول'); if(S.voiceOut) speak(lastSpoken, true); };
   if(back) back.onclick = goBack;
   function submit(){ var v = txt.value.trim(); if(v) handleText(v, onText); }
   if(send) send.onclick = submit;
@@ -280,7 +516,7 @@ function handleText(v, onText){
   }
   onText(v);
 }
-function snapshot(){ S.stack.push(JSON.stringify({step:S.step, name:S.name, gender:S.gender, who:S.who, age:S.age, pregnant:S.pregnant, history:S.history, branch:S.branch, qi:S.qi, answers:S.answers, log:S.log})); }
+function snapshot(){ S.stack.push(JSON.stringify({step:S.step, name:S.name, gender:S.gender, who:S.who, age:S.age, pregnant:S.pregnant, history:S.history, branch:S.branch, branches:S.branches, queue:S.queue, qpos:S.qpos, qi:S.qi, answers:S.answers, answersByBranch:S.answersByBranch, log:S.log})); }
 function goBack(){
   if(!S || !S.stack.length) return showStart();
   var prev = JSON.parse(S.stack.pop());
@@ -303,7 +539,8 @@ function showStart(){
   var c = document.getElementById('hConsent'), b = document.getElementById('hStart');
   c.onchange = function(){ b.disabled = !c.checked; };
   b.onclick = function(){
-    S = {step:'queue', name:'', gender:null, who:'self', age:null, pregnant:null, history:[], branch:null, qi:0, answers:[], log:[], stack:[], jokes:0, voiceOut:true};
+    loadVoices();
+    S = {step:'queue', name:'', gender:null, who:'self', age:null, pregnant:null, history:[], branch:null, branches:[], queue:[], qpos:0, qi:0, answers:[], answersByBranch:{}, log:[], stack:[], jokes:0, voiceOut:true};
     showQueue();
   };
 }
@@ -391,65 +628,120 @@ function stepPregnant(){
 }
 function stepHistory(){
   snapshot(); S.step = 'history';
-  var items = ['ضغط','سكر','قلب','ربو / صدر','كلى','مفيش','مش عارف'];
+  var items = ['ضغط','سكر','قلب','ربو / صدر','كلى'];
+  var buttons = items.concat([MULTI_ALL, MULTI_NONE, MULTI_UNKNOWN]);
   var sel = {};
-  render('<div class="q">عندك أي أمراض مزمنة؟ اختار كل اللي ينطبق، وبعدين دوس كمّل.</div>' +
-    '<div class="opts">' + items.map(function(t,i){ return '<button type="button" class="opt" data-h="'+i+'" aria-pressed="false">'+t+'</button>'; }).join('') + '</div>' +
-    '<div class="row"><button type="button" class="primary" id="hHistGo">كمّل</button></div>' + inputRow('أو قولها بصوتك…'));
-  speak('عندك أي أمراض مزمنة زي ضغط أو سكر أو قلب؟');
+  render('<div class="q">عندك أي أمراض مزمنة؟ اختار كل اللي ينطبق، أو «جميع ما سبق» أو «لا شيء مما سبق»، وبعدين دوس كمّل.</div>' +
+    '<div class="opts">' + buttons.map(function(t,i){ return '<button type="button" class="opt" data-h="'+i+'" aria-pressed="false">'+t+'</button>'; }).join('') + '</div>' +
+    '<div class="row"><button type="button" class="primary" id="hHistGo">كمّل</button></div>' + inputRow('أو قولها بصوتك… زي: كلهم، أو ولا حاجة'));
+  speak('عندك أي أمراض مزمنة؟ اختار كل اللي ينطبق، أو جميع ما سبق، أو لا شيء مما سبق.');
+  function paint(){
+    var st = multiState(sel, items);
+    body.querySelectorAll('[data-h]').forEach(function(b){
+      var t = buttons[+b.getAttribute('data-h')];
+      var on = t === MULTI_ALL ? st.all : t === MULTI_NONE ? st.none : t === MULTI_UNKNOWN ? st.unknown : !!sel[t];
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
   body.querySelectorAll('[data-h]').forEach(function(b){
-    b.onclick = function(){
-      var t = items[+b.getAttribute('data-h')];
-      if(t === 'مفيش' || t === 'مش عارف'){ sel = {}; sel[t] = true; }
-      else { delete sel['مفيش']; delete sel['مش عارف']; sel[t] = !sel[t]; if(!sel[t]) delete sel[t]; }
-      body.querySelectorAll('[data-h]').forEach(function(x){ x.setAttribute('aria-pressed', sel[items[+x.getAttribute('data-h')]] ? 'true' : 'false'); });
-    };
+    b.onclick = function(){ sel = toggleMulti(sel, buttons[+b.getAttribute('data-h')], items); paint(); };
   });
   document.getElementById('hHistGo').onclick = function(){
-    S.history = Object.keys(sel); log('أمراض مزمنة', S.history.join('، ') || 'مش محدد'); stepComplaint();
+    var st = multiState(sel, items);
+    S.history = st.selected.length ? st.selected : st.none ? [MULTI_NONE] : st.unknown ? [MULTI_UNKNOWN] : [];
+    log('أمراض مزمنة', S.history.join('، ') || 'مش محدد'); stepComplaint();
   };
   wireInput(function(v){
-    S.history = items.filter(function(t){ return v.indexOf(t.split(' ')[0]) >= 0; });
-    log('أمراض مزمنة', v); stepComplaint();
+    sel = parseMultiText(v, items); paint();
+    var st = multiState(sel, items);
+    S.history = st.selected.length ? st.selected : st.none ? [MULTI_NONE] : st.unknown ? [MULTI_UNKNOWN] : [];
+    log('أمراض مزمنة', S.history.join('، ') || v); stepComplaint();
   });
 }
 function stepComplaint(){
   snapshot(); S.step = 'complaint';
-  if(S.age === 'child'){ S.branch = 'child'; S.qi = 0; S.answers = []; return stepQuestion(); }
+  if(S.age === 'child') return startBranches(['child'], '');
   var list = COMPLAINTS.filter(function(c){
     if(c[0] === 'women' && S.gender === 'm') return false;
     return true;
   });
-  var opts = list.map(function(c){ return {t:c[1], branch:c[0]}; });
-  render('<div class="q">' + (S.name ? 'حاسس بإيه يا ' + esc(S.name) + '؟' : 'حاسس بإيه؟') + ' اختار أقرب حاجة، أو احكي بصوتك.</div>' +
-    optsHtml(opts) + inputRow('احكي براحتك… زي: عينيا مزغللة ودماغي مصدعة'));
-  speak('حاسس بإيه؟ اختار أقرب حاجة أو احكي بصوتك.');
-  wireOpts(opts, function(o){ startBranch(o.branch, o.t); });
+  var labels = list.map(function(c){ return c[1]; });
+  var buttons = labels.concat([MULTI_ALL, MULTI_NONE, MULTI_UNKNOWN]);
+  var sel = {};
+  render('<div class="q">' + (S.name ? 'حاسس بإيه يا ' + esc(S.name) + '؟' : 'حاسس بإيه؟') +
+    ' اختار كل اللي حاسس بيه — ممكن أكتر من حاجة، زي صداع وتنميل ووجع صدر مع بعض — أو احكي بصوتك، وبعدين دوس كمّل.</div>' +
+    '<div class="opts">' + buttons.map(function(t,i){ return '<button type="button" class="opt" data-c="'+i+'" aria-pressed="false">'+esc(t)+'</button>'; }).join('') + '</div>' +
+    '<div class="row"><button type="button" class="primary" id="hCompGo">كمّل</button></div>' +
+    inputRow('احكي براحتك… زي: عندي صداع وتنميل ووجع في صدري'));
+  speak('حاسس بإيه؟ اختار كل اللي حاسس بيه، ممكن أكتر من حاجة، أو احكي بصوتك.');
+  function paint(){
+    var st = multiState(sel, labels);
+    body.querySelectorAll('[data-c]').forEach(function(b){
+      var t = buttons[+b.getAttribute('data-c')];
+      var on = t === MULTI_ALL ? st.all : t === MULTI_NONE ? st.none : t === MULTI_UNKNOWN ? st.unknown : !!sel[t];
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  body.querySelectorAll('[data-c]').forEach(function(b){
+    b.onclick = function(){ sel = toggleMulti(sel, buttons[+b.getAttribute('data-c')], labels); paint(); };
+  });
+  document.getElementById('hCompGo').onclick = function(){
+    var st = multiState(sel, labels);
+    if(st.none || st.unknown || !st.selected.length) return startBranches(['general'], st.none ? MULTI_NONE : MULTI_UNKNOWN);
+    var branches = list.filter(function(c){ return sel[c[1]]; }).map(function(c){ return c[0]; });
+    startBranches(branches, st.selected.join('، '));
+  };
   wireInput(function(v){
     log('الشكوى بكلامه', v);
-    var b = branchFromText(v);
-    if(b && !(b === 'women' && S.gender === 'm')) return startBranch(b, v);
-    render('<div class="q">سمعتك. عشان أوجهك صح، اختار أقرب مكان بيوجعك من دول:</div>' + optsHtml(opts) + inputRow());
-    wireOpts(opts, function(o){ startBranch(o.branch, o.t); });
-    wireInput(function(v2){ var b2 = branchFromText(v2); if(b2) startBranch(b2, v2); });
+    var branches = branchesFromText(v).filter(function(b){ return !(b === 'women' && S.gender === 'm'); });
+    if(branches.length) return startBranches(branches, v);
+    var st = multiState(parseMultiText(v, labels), labels);
+    if(st.all) return startBranches(list.map(function(c){ return c[0]; }), v);
+    if(st.none || st.unknown) return startBranches(['general'], v);
+    if(st.selected.length) return startBranches(list.filter(function(c){ return st.selected.indexOf(c[1]) >= 0; }).map(function(c){ return c[0]; }), v);
+    render('<div class="q">سمعتك. عشان أوجهك صح، اختار كل اللي حاسس بيه من دول وبعدين دوس كمّل:</div>' +
+      '<div class="opts">' + buttons.map(function(t,i){ return '<button type="button" class="opt" data-c="'+i+'" aria-pressed="false">'+esc(t)+'</button>'; }).join('') + '</div>' +
+      '<div class="row"><button type="button" class="primary" id="hCompGo">كمّل</button></div>' + inputRow());
+    body.querySelectorAll('[data-c]').forEach(function(b){
+      b.onclick = function(){ sel = toggleMulti(sel, buttons[+b.getAttribute('data-c')], labels); paint(); };
+    });
+    document.getElementById('hCompGo').onclick = function(){
+      var st2 = multiState(sel, labels);
+      if(!st2.selected.length) return startBranches(['general'], '');
+      startBranches(list.filter(function(c){ return sel[c[1]]; }).map(function(c){ return c[0]; }), st2.selected.join('، '));
+    };
+    wireInput(function(v2){
+      var b2 = branchesFromText(v2);
+      if(b2.length) startBranches(b2, v2);
+    });
   });
 }
-function startBranch(branch, said){
-  if(S.pregnant && (branch === 'abdomen' || branch === 'bleed')) branch = 'women';
-  S.branch = branch; S.qi = 0; S.answers = [];
-  log('الشكوى', TREES[branch].label + (said ? ' (' + said + ')' : ''));
+function startBranches(branches, said){
+  branches = branches.slice();
+  if(S.pregnant && (branches.indexOf('abdomen') >= 0 || branches.indexOf('bleed') >= 0) && branches.indexOf('women') < 0)
+    branches.push('women');
+  S.branches = sortBranches(branches);
+  S.queue = buildQueue(S.branches);
+  S.qpos = 0;
+  S.answersByBranch = {};
+  S.branches.forEach(function(b){ S.answersByBranch[b] = []; });
+  S.branch = S.branches[0]; S.answers = S.answersByBranch[S.branch] || [];
+  log('الشكاوى', S.branches.map(function(b){ return TREES[b].label; }).join(' + ') + (said ? ' (' + said + ')' : ''));
   stepQuestion();
 }
+function startBranch(branch, said){ startBranches([branch], said); }
 function stepQuestion(){
-  var tree = TREES[S.branch];
-  if(S.qi >= tree.qs.length) return showResult();
+  if(S.qpos >= S.queue.length) return showResult();
   S.step = 'question';
-  var item = tree.qs[S.qi];
-  render('<div class="q">' + esc(item.q) + '</div>' + optsHtml(item.opts) + inputRow());
-  speak(item.q);
+  var cur = S.queue[S.qpos];
+  S.branch = cur.branch; S.qi = cur.qi;
+  S.answers = S.answersByBranch[cur.branch];
+  var item = TREES[cur.branch].qs[cur.qi];
+  var prefix = S.branches.length > 1 ? 'عن ' + TREES[cur.branch].label + ': ' : '';
+  render('<div class="q">' + esc(prefix + item.q) + '</div>' + optsHtml(item.opts) + inputRow());
+  speak(prefix + item.q);
   wireOpts(item.opts, function(o){ answer(item, o); });
   wireInput(function(v){
-    /* مطابقة نص حر بأقرب اختيار */
     var low = v.toLowerCase();
     var hit = null;
     item.opts.forEach(function(o){
@@ -459,15 +751,16 @@ function stepQuestion(){
     else if(!hit && /^(ايوه|أيوه|اه|نعم)/.test(low.trim())) hit = item.opts[0];
     else if(!hit && /^(لا|لأ)/.test(low.trim())) hit = item.opts[item.opts.length-1];
     if(hit) answer(item, hit);
-    else { log(item.q, v); S.answers.push({t:v}); S.qi++; stepQuestion(); }
+    else { log(prefix + item.q, v); S.answersByBranch[cur.branch].push({t:v}); S.qpos++; stepQuestion(); }
   });
 }
 function answer(item, o){
   snapshot();
-  log(item.q, o.t);
-  S.answers.push(o);
-  if(o.red) return showRed(o.red);
-  S.qi++; stepQuestion();
+  var cur = S.queue[S.qpos];
+  log((S.branches.length > 1 ? 'عن ' + TREES[cur.branch].label + ': ' : '') + item.q, o.t);
+  S.answersByBranch[cur.branch].push(o);
+  if(o.red) return showRed(o.red); /* خطر فوري: لا نكمل باقي الشكاوى */
+  S.qpos++; stepQuestion();
 }
 function wireOpts(opts, cb){
   body.querySelectorAll('.opt[data-i]').forEach(function(b){
@@ -490,18 +783,33 @@ function showRed(reason){
   document.getElementById('hAgain').onclick = showStart;
 }
 function showResult(){
-  var d = decide(S.branch, S.answers);
+  var r = decideAll(S.branches, S.answersByBranch);
+  var d = r.primary;
   var who = S.name ? ' يا ' + esc(S.name) : '';
   var extra = '';
   if(d.spec === 'نفسية') extra = '<p class="note">تخصص النفسية في الدليل محدود حاليًا؛ لو ما لقيتش مناسب، طبيب باطنة يقدر يبدأ معاك ويحولك.</p>';
-  if(S.branch === 'psych' && d.psychScore <= 2) extra += '<p class="note">خد وقتك في الراحة والنوم، ولو الإحساس زاد أو طول، راجع طبيب. ولو جات لك أفكار تأذي نفسك في أي وقت، اتصل بالإسعاف 123 فورًا.</p>';
-  render('<div class="result">ألف سلامة' + who + '.. انت محتاج طبيب ' + esc(d.spec) + ' ' + URG_TXT[d.urg] + '.</div>' + extra +
+  if(S.branches.indexOf('psych') >= 0){
+    var ps = decide('psych', S.answersByBranch.psych || []).psychScore;
+    if(ps <= 2) extra += '<p class="note">خد وقتك في الراحة والنوم، ولو الإحساس زاد أو طول، راجع طبيب. ولو جات لك أفكار تأذي نفسك في أي وقت، اتصل بالإسعاف 123 فورًا.</p>';
+  }
+  if(r.combo) extra += '<p class="note">اجتماع وجع الصدر مع تنميل أو صداع أو ضيق نفس محتاج تقييم فوري، ولو زاد أو ظهر عرق بارد أو ضيق نفس، اتصل بالإسعاف 123 فورًا.</p>';
+  var laterHtml = '';
+  if(r.later.length){
+    laterHtml = '<div class="q">وبعد كده، بالترتيب:</div><div class="opts">' + r.later.map(function(x,i){
+      return '<button type="button" class="opt" data-later="'+i+'">طبيب ' + esc(x.spec) + ' ' + URG_TXT[x.urg] + ' (' + esc(x.labels.join('، ')) + ')</button>';
+    }).join('') + '</div>';
+  }
+  render('<div class="result">ألف سلامة' + who + '.. انت محتاج طبيب ' + esc(d.spec) + ' ' + URG_TXT[d.urg] + '.</div>' + extra + laterHtml +
     '<div class="row"><button type="button" class="primary" id="hShow">شوف أطباء ' + esc(d.spec) + ' على الخريطة</button>' +
     '<button type="button" class="ghost" id="hAgain">ابدأ من الأول</button></div>' + summaryHtml());
-  speak('ألف سلامة' + (S.name ? ' يا ' + S.name : '') + '. انت محتاج طبيب ' + d.spec + ' ' + URG_TXT[d.urg]);
+  speak('ألف سلامة' + (S.name ? ' يا ' + S.name : '') + '. انت محتاج طبيب ' + d.spec + ' ' + URG_TXT[d.urg] +
+    (r.later.length ? '. وبعد كده طبيب ' + r.later.map(function(x){ return x.spec + ' ' + URG_TXT[x.urg]; }).join('، وطبيب ') : ''));
   wireSummary();
   document.getElementById('hAgain').onclick = showStart;
   document.getElementById('hShow').onclick = function(){ showSpecialty(d.spec); };
+  body.querySelectorAll('[data-later]').forEach(function(b){
+    b.onclick = function(){ showSpecialty(r.later[+b.getAttribute('data-later')].spec); };
+  });
 }
 function summaryText(){
   var lines = ['ملخص «حاسس بإيه؟» — دكتووور'];
