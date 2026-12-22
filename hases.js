@@ -879,7 +879,7 @@ function showResult(){
   }
   var who = S.name ? ' يا ' + esc(S.name) : '';
   var extra = '';
-  if(d.spec === 'نفسية') extra = '<p class="note">بصراحة: الدليل ما فيهوش طبيب نفسي مسجل في العريش لحد دلوقتي. أقرب بداية عملية طبيب باطنة يقدر يقيم ويحولك للمكان المناسب، وده مش بديل عن الطبيب النفسي.</p>';
+  if(d.spec === 'نفسية') extra = '<p class="note">بعض أطباء النفسية في العريش زيارات دورية، فاتصل قبل ما تروح عشان تتأكد من الموعد.</p>';
   if(S.branches.indexOf('psych') >= 0){
     var ps = decide('psych', S.answersByBranch.psych || []).psychScore;
     if(ps <= 2) extra += '<p class="note">خد وقتك في الراحة والنوم، ولو الإحساس زاد أو طول، راجع طبيب. ولو جت لك أفكار تؤذي نفسك في أي وقت، اتصل بالإسعاف 123 فورًا.</p>';
@@ -892,16 +892,16 @@ function showResult(){
     }).join('') + '</div>';
   }
   render('<div class="result">ألف سلامة' + who + '.. ' + g('انت محتاج','انتي محتاجة') + ' طبيب ' + esc(d.spec) + ' ' + URG_TXT[d.urg] + '.</div>' + extra + laterHtml +
-    '<div class="row"><button type="button" class="primary" id="hShow">' + (d.spec === 'نفسية' ? 'شوف أطباء باطنة على الخريطة كبداية وتحويل' : 'شوف أطباء ' + esc(d.spec) + ' على الخريطة') + '</button>' +
+    '<div class="row"><button type="button" class="primary" id="hShow">' + 'شوف أطباء ' + esc(d.spec) + ' على الخريطة' + '</button>' +
      '<button type="button" class="ghost" id="hAgain">ابدأ من الأول</button></div>' + replayRow() + summaryHtml());
   var keys = ['alf', fem()?'need_f':'need', SPEC_AUDIO[d.spec], 'urg' + d.urg];
   r.later.forEach(function(x){ keys.push('later', SPEC_AUDIO[x.spec], 'urg' + x.urg); });
   wireReplay(); speakSeq(keys, 'ألف سلامة' + (S.name ? ' يا ' + S.name : '') + '. ' + g('انت محتاج','انتي محتاجة') + ' طبيب ' + d.spec + ' ' + URG_TXT[d.urg]);
   wireSummary();
   document.getElementById('hAgain').onclick = showStart;
-  document.getElementById('hShow').onclick = function(){ showSpecialty(d.spec === 'نفسية' ? 'باطنة' : d.spec); };
+  document.getElementById('hShow').onclick = function(){ showSpecialty(d.spec); };
   body.querySelectorAll('[data-later]').forEach(function(b){
-    b.onclick = function(){ var sp = r.later[+b.getAttribute('data-later')].spec; showSpecialty(sp === 'نفسية' ? 'باطنة' : sp); };
+    b.onclick = function(){ var sp = r.later[+b.getAttribute('data-later')].spec; showSpecialty(sp); };
   });
 }
 function cleanDisplay(t){ return String(t).replace(/الصنانة|صنانة/g,'المية'); }
