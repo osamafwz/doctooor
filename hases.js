@@ -390,147 +390,13 @@ function pickVoice(voices){
       || voices[0];
 }
 
-/* خريطة مقاطع audio-sprite.mp3: ملف واحد مجمّع من 131 مقطعًا بصوت نسائي لبناني،
-   هوامش صمت 0.45 ثانية قبل كل مقطع و0.65 بعده حتى لا يُقطع أول/آخر كلمة عند القفز.
-   start/duration بالثواني وتشمل الهوامش. */
-var AUDIO_SPRITE_DURATION = 683.847;
-var AUDIO_MAP = {
-'age':{start:0.0,duration:2.849},
-'alf':{start:2.849,duration:2.327},
-'banned':{start:5.176,duration:5.066},
-'complaint':{start:10.242,duration:7.719},
-'complaint_f':{start:17.961,duration:7.675},
-'gender':{start:25.636,duration:6.023},
-'heard':{start:31.659,duration:8.371},
-'history':{start:40.03,duration:9.936},
-'history_f':{start:49.966,duration:9.979},
-'joke':{start:59.945,duration:5.762},
-'later':{start:65.707,duration:2.632},
-'name':{start:68.338,duration:4.371},
-'need':{start:72.709,duration:2.892},
-'need_f':{start:75.602,duration:3.066},
-'prefix_abdomen':{start:78.668,duration:2.979},
-'prefix_back':{start:81.647,duration:3.11},
-'prefix_bleed':{start:84.757,duration:2.762},
-'prefix_breath':{start:87.519,duration:3.11},
-'prefix_chest':{start:90.629,duration:2.979},
-'prefix_child':{start:93.608,duration:2.458},
-'prefix_eye':{start:96.066,duration:2.371},
-'prefix_fever':{start:98.437,duration:3.936},
-'prefix_general':{start:102.372,duration:3.066},
-'prefix_headache':{start:105.439,duration:2.762},
-'prefix_psych':{start:108.201,duration:2.979},
-'prefix_skin':{start:111.18,duration:2.632},
-'prefix_urinary':{start:113.812,duration:3.284},
-'prefix_weak':{start:117.095,duration:3.762},
-'prefix_women':{start:120.857,duration:2.719},
-'pregnant':{start:123.576,duration:1.892},
-'q_abdomen_0':{start:125.468,duration:7.545},
-'q_abdomen_1':{start:133.013,duration:5.632},
-'q_abdomen_2':{start:138.644,duration:3.675},
-'q_abdomen_3':{start:142.32,duration:4.805},
-'q_abdomen_4':{start:147.125,duration:3.979},
-'q_abdomen_5':{start:151.104,duration:6.11},
-'q_back_0':{start:157.214,duration:9.327},
-'q_back_1':{start:166.541,duration:4.719},
-'q_back_2':{start:171.26,duration:5.24},
-'q_back_3':{start:176.5,duration:5.762},
-'q_back_4':{start:182.262,duration:6.805},
-'q_bleed_0':{start:189.068,duration:6.284},
-'q_bleed_1':{start:195.351,duration:3.24},
-'q_bleed_2':{start:198.592,duration:5.458},
-'q_breath_0':{start:204.049,duration:5.849},
-'q_breath_1':{start:209.898,duration:6.458},
-'q_breath_2':{start:216.356,duration:5.284},
-'q_breath_3':{start:221.639,duration:4.327},
-'q_breath_4':{start:225.967,duration:7.327},
-'q_breath_5':{start:233.294,duration:5.632},
-'q_chest_0':{start:238.925,duration:6.849},
-'q_chest_1':{start:245.774,duration:6.327},
-'q_chest_2':{start:252.102,duration:4.153},
-'q_chest_3':{start:256.255,duration:5.545},
-'q_chest_4':{start:261.799,duration:4.371},
-'q_chest_5':{start:266.17,duration:5.675},
-'q_child_0':{start:271.845,duration:6.892},
-'q_child_1':{start:278.738,duration:6.849},
-'q_child_2':{start:285.587,duration:5.762},
-'q_child_3':{start:291.349,duration:6.284},
-'q_child_4':{start:297.632,duration:4.979},
-'q_child_5':{start:302.612,duration:4.545},
-'q_eye_0':{start:307.156,duration:5.719},
-'q_eye_1':{start:312.875,duration:6.719},
-'q_eye_2':{start:319.593,duration:4.936},
-'q_eye_3':{start:324.529,duration:5.849},
-'q_fever_0':{start:330.378,duration:6.936},
-'q_fever_1':{start:337.314,duration:7.719},
-'q_fever_2':{start:345.032,duration:5.414},
-'q_fever_3':{start:350.447,duration:4.632},
-'q_fever_4':{start:355.078,duration:5.979},
-'q_general_0':{start:361.058,duration:5.11},
-'q_general_1':{start:366.167,duration:5.545},
-'q_general_2':{start:371.712,duration:4.805},
-'q_general_3':{start:376.517,duration:5.284},
-'q_headache_0':{start:381.801,duration:6.11},
-'q_headache_1':{start:387.911,duration:9.545},
-'q_headache_2':{start:397.456,duration:6.197},
-'q_headache_3':{start:403.652,duration:4.936},
-'q_headache_4':{start:408.588,duration:5.892},
-'q_headache_5':{start:414.481,duration:5.719},
-'q_psych_0':{start:420.199,duration:8.545},
-'q_psych_1':{start:428.744,duration:6.11},
-'q_psych_2':{start:434.854,duration:7.501},
-'q_psych_3':{start:442.355,duration:5.153},
-'q_psych_4':{start:447.508,duration:6.371},
-'q_psych_5':{start:453.879,duration:6.023},
-'q_skin_0':{start:459.902,duration:6.632},
-'q_skin_1':{start:466.533,duration:5.805},
-'q_skin_2':{start:472.339,duration:5.762},
-'q_skin_3':{start:478.101,duration:4.066},
-'q_urinary_0':{start:482.167,duration:4.545},
-'q_urinary_1':{start:486.711,duration:6.414},
-'q_urinary_2':{start:493.126,duration:6.849},
-'q_urinary_3':{start:499.975,duration:7.414},
-'q_urinary_4':{start:507.389,duration:5.023},
-'q_urinary_5':{start:512.412,duration:5.545},
-'q_weak_0':{start:517.956,duration:6.284},
-'q_weak_1':{start:524.24,duration:5.458},
-'q_weak_2':{start:529.698,duration:6.371},
-'q_weak_3':{start:536.068,duration:4.414},
-'q_weak_4':{start:540.482,duration:6.414},
-'q_women_0':{start:546.897,duration:6.153},
-'q_women_1':{start:553.05,duration:1.892},
-'q_women_2':{start:554.942,duration:6.023},
-'q_women_3':{start:560.965,duration:6.284},
-'q_women_4':{start:567.249,duration:5.675},
-'queue':{start:572.924,duration:4.414},
-'reassure':{start:577.338,duration:14.066},
-'reassure_f':{start:591.404,duration:13.371},
-'red':{start:604.775,duration:10.371},
-'red_f':{start:615.146,duration:10.371},
-'spec_0':{start:625.516,duration:3.762},
-'spec_1':{start:629.278,duration:2.588},
-'spec_10':{start:631.866,duration:2.849},
-'spec_11':{start:634.715,duration:2.632},
-'spec_12':{start:637.347,duration:3.414},
-'spec_13':{start:640.761,duration:2.501},
-'spec_2':{start:643.262,duration:2.588},
-'spec_3':{start:645.85,duration:4.197},
-'spec_4':{start:650.047,duration:2.719},
-'spec_5':{start:652.766,duration:2.588},
-'spec_6':{start:655.354,duration:3.066},
-'spec_7':{start:658.42,duration:3.371},
-'spec_8':{start:661.791,duration:2.719},
-'spec_9':{start:664.509,duration:2.588},
-'urg1':{start:667.097,duration:3.327},
-'urg2':{start:670.424,duration:2.414},
-'urg3':{start:672.839,duration:1.892},
-'who':{start:674.731,duration:4.588},
-'who_f':{start:679.319,duration:4.501},
-};
+/* مفاتيح الصوتيات الجاهزة: ملف منفصل لكل سؤال/رسالة في audio/<key>.mp3
+   بصوت نسائي لبناني. لا تقطيع ولا ملف مجمّع. */
+var AUDIO_KEYS = ['age', 'alf', 'banned', 'complaint', 'complaint_f', 'gender', 'heard', 'history', 'history_f', 'joke', 'later', 'name', 'need', 'need_f', 'prefix_abdomen', 'prefix_back', 'prefix_bleed', 'prefix_breath', 'prefix_chest', 'prefix_child', 'prefix_eye', 'prefix_fever', 'prefix_general', 'prefix_headache', 'prefix_psych', 'prefix_skin', 'prefix_urinary', 'prefix_weak', 'prefix_women', 'pregnant', 'q_abdomen_0', 'q_abdomen_1', 'q_abdomen_2', 'q_abdomen_3', 'q_abdomen_4', 'q_abdomen_5', 'q_back_0', 'q_back_1', 'q_back_2', 'q_back_3', 'q_back_4', 'q_bleed_0', 'q_bleed_1', 'q_bleed_2', 'q_breath_0', 'q_breath_1', 'q_breath_2', 'q_breath_3', 'q_breath_4', 'q_breath_5', 'q_chest_0', 'q_chest_1', 'q_chest_2', 'q_chest_3', 'q_chest_4', 'q_chest_5', 'q_child_0', 'q_child_1', 'q_child_2', 'q_child_3', 'q_child_4', 'q_child_5', 'q_eye_0', 'q_eye_1', 'q_eye_2', 'q_eye_3', 'q_fever_0', 'q_fever_1', 'q_fever_2', 'q_fever_3', 'q_fever_4', 'q_general_0', 'q_general_1', 'q_general_2', 'q_general_3', 'q_headache_0', 'q_headache_1', 'q_headache_2', 'q_headache_3', 'q_headache_4', 'q_headache_5', 'q_psych_0', 'q_psych_1', 'q_psych_2', 'q_psych_3', 'q_psych_4', 'q_psych_5', 'q_skin_0', 'q_skin_1', 'q_skin_2', 'q_skin_3', 'q_urinary_0', 'q_urinary_1', 'q_urinary_2', 'q_urinary_3', 'q_urinary_4', 'q_urinary_5', 'q_weak_0', 'q_weak_1', 'q_weak_2', 'q_weak_3', 'q_weak_4', 'q_women_0', 'q_women_1', 'q_women_2', 'q_women_3', 'q_women_4', 'queue', 'reassure', 'reassure_f', 'red', 'red_f', 'spec_0', 'spec_1', 'spec_10', 'spec_11', 'spec_12', 'spec_13', 'spec_2', 'spec_3', 'spec_4', 'spec_5', 'spec_6', 'spec_7', 'spec_8', 'spec_9', 'urg1', 'urg2', 'urg3', 'who', 'who_f'];
 
 /* تصدير للاختبار في Node */
 if(typeof module !== 'undefined' && module.exports){
-  module.exports = {inferGender:inferGender, branchFromText:branchFromText, branchesFromText:branchesFromText, jokeScore:jokeScore, decide:decide, decideAll:decideAll, buildQueue:buildQueue, sortBranches:sortBranches, PRIORITY:PRIORITY, COMPLAINTS:COMPLAINTS, TREES:TREES, toggleMulti:toggleMulti, multiState:multiState, parseMultiText:parseMultiText, pickVoice:pickVoice, replayPlan:replayPlan, AUDIO_MAP:AUDIO_MAP, AUDIO_SPRITE_DURATION:AUDIO_SPRITE_DURATION, MULTI_ALL:MULTI_ALL, MULTI_NONE:MULTI_NONE, MULTI_UNKNOWN:MULTI_UNKNOWN};
+  module.exports = {inferGender:inferGender, branchFromText:branchFromText, branchesFromText:branchesFromText, jokeScore:jokeScore, decide:decide, decideAll:decideAll, buildQueue:buildQueue, sortBranches:sortBranches, PRIORITY:PRIORITY, COMPLAINTS:COMPLAINTS, TREES:TREES, toggleMulti:toggleMulti, multiState:multiState, parseMultiText:parseMultiText, pickVoice:pickVoice, replayPlan:replayPlan, AUDIO_KEYS:AUDIO_KEYS, MULTI_ALL:MULTI_ALL, MULTI_NONE:MULTI_NONE, MULTI_UNKNOWN:MULTI_UNKNOWN};
   return;
 }
 
@@ -625,25 +491,16 @@ function speakText(txt, force){
   }catch(e){ voiceStatus('🔇 الصوت ما اشتغلش — دوس «اسمع السؤال»'); }
 }
 
-/* ---------- صوتيات جاهزة: لا اعتماد على نطق المتصفح ----------
-   كل الأسئلة والرسائل الثابتة مقاطع داخل ملف واحد audio-sprite.mp3
-   (مجمّع من 131 مقطعًا بصوت نسائي لبناني) وخريطتها AUDIO_MAP: {key:{start,duration}}.
-   التشغيل: عنصر Audio واحد، قفز بـcurrentTime لبداية المقطع وإيقاف
-   عند نهايته، والتسلسل يقفز للمقطع التالي دون إيقاف بينهما.
+/* ---------- صوتيات جاهزة: ملف منفصل لكل سؤال/رسالة ----------
+   كل سؤال ورسالة ثابتة ملفها الخاص audio/<key>.mp3 بصوت نسائي لبناني،
+   يُشغَّل كاملًا من أوله لآخره دون تقطيع أو قفز داخل ملف مجمّع.
+   التسلسل (قطع النتيجة) يشغّل الملفات واحدًا بعد الآخر عند انتهاء كل ملف.
    speechSynthesis احتياطي للنصوص الديناميكية فقط (الاسم). */
 var SPEC_AUDIO = {'مخ وأعصاب':'spec_0','باطنة':'spec_1','عيون':'spec_2','أنف وأذن وحنجرة':'spec_3','قلب':'spec_4','صدر':'spec_5','جراحة عامة':'spec_6','مسالك بولية':'spec_7','عظام':'spec_8','أسنان':'spec_9','جلدية':'spec_10','نفسية':'spec_11','نساء وتوليد':'spec_12','أطفال':'spec_13'};
-var spriteAudio = null, lastAudioKeys = null, playToken = 0, segTimer = null;
-function ensureSprite(){
-  if(!spriteAudio){
-    spriteAudio = new Audio('audio-sprite.mp3');
-    spriteAudio.preload = 'auto';
-  }
-  return spriteAudio;
-}
+var clipAudio = null, lastAudioKeys = null, playToken = 0;
 function stopAudio(){
   playToken++;
-  if(segTimer){ clearTimeout(segTimer); segTimer = null; }
-  if(spriteAudio){ try{ spriteAudio.pause(); }catch(e){} spriteAudio.ontimeupdate = null; }
+  if(clipAudio){ try{ clipAudio.pause(); }catch(e){} clipAudio.onended = null; clipAudio.onerror = null; }
   if('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} }
 }
 function playKeys(keys, fallbackTxt){
@@ -651,53 +508,27 @@ function playKeys(keys, fallbackTxt){
   if(!S || !S.voiceOut){ voiceStatus('🔇 الصوت مقفول'); return; }
   stopAudio();
   var token = playToken;
-  var a = ensureSprite();
   var i = 0;
-  function fail(msg){
+  function fail(){
     if(token !== playToken) return;
-    voiceStatus(msg);
+    voiceStatus('🔇 ملف الصوت ما اشتغلش — دوس «اسمع السؤال»');
     if(fallbackTxt) speakText(fallbackTxt, true);
   }
   function next(){
     if(token !== playToken) return;
-    if(i >= keys.length){
-      try{ a.pause(); }catch(e){}
-      a.ontimeupdate = null;
-      voiceStatus('🔊 الصوت شغال');
-      return;
-    }
-    var seg = AUDIO_MAP[keys[i]];
-    if(!seg){ fail('🔇 ملف الصوت ما اشتغلش — دوس «اسمع السؤال»'); return; }
-    var end = seg.start + seg.duration;
-    var advanced = false;
-    function advance(){
-      if(advanced || token !== playToken) return;
-      advanced = true;
-      if(segTimer){ clearTimeout(segTimer); segTimer = null; }
-      a.ontimeupdate = null;
-      i++; next();
-    }
-    function startSeg(){
+    if(i >= keys.length){ voiceStatus('🔊 الصوت شغال'); return; }
+    var key = keys[i];
+    if(AUDIO_KEYS.indexOf(key) < 0){ fail(); return; }
+    clipAudio = new Audio('audio/' + key + '.mp3');
+    clipAudio.preload = 'auto';
+    clipAudio.onplaying = function(){ if(token === playToken) voiceStatus('🔊 بيتكلم…'); };
+    clipAudio.onended = function(){ if(token !== playToken) return; i++; next(); };
+    clipAudio.onerror = fail;
+    var p = clipAudio.play();
+    if(p && p.catch) p.catch(function(){
       if(token !== playToken) return;
-      try{ a.currentTime = seg.start; }catch(e){}
-      a.onplaying = function(){ if(token === playToken) voiceStatus('🔊 بيتكلم…'); };
-      a.ontimeupdate = function(){ if(a.currentTime >= end) advance(); };
-      /* مؤقّت احتياطي إن تأخر timeupdate: مدة المقطع + هامش صغير
-         داخل فاصل الصمت التالي حتى لا يُقطع آخر الكلام */
-      segTimer = setTimeout(advance, seg.duration * 1000 + 120);
-      var p = a.play();
-      if(p && p.catch) p.catch(function(){
-        if(token !== playToken) return;
-        if(segTimer){ clearTimeout(segTimer); segTimer = null; }
-        voiceStatus('🔇 الصوت محتاج ضغطة — دوس «اسمع السؤال»');
-      });
-    }
-    if(a.readyState >= 1){ startSeg(); }
-    else {
-      a.onloadedmetadata = function(){ a.onloadedmetadata = null; startSeg(); };
-      a.onerror = function(){ fail('🔇 ملف الصوت ما اشتغلش — دوس «اسمع السؤال»'); };
-      try{ a.load(); }catch(e){}
-    }
+      voiceStatus('🔇 الصوت محتاج ضغطة — دوس «اسمع السؤال»');
+    });
   }
   next();
 }
