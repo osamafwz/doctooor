@@ -57,6 +57,9 @@ h1 .hl{color:var(--teal)}
 #gpsBtn{width:100%;margin-top:12px;background:var(--teal);color:var(--teal-ink);border:0;border-radius:14px;
   padding:11px 20px;font-weight:700;font-size:1.05rem;min-height:46px;display:flex;gap:9px;align-items:center;justify-content:center}
 #gpsBtn[aria-pressed="true"]{background:var(--gold);color:#241a02}
+#gpsBtn.locating svg{animation:gpsPulse 1.1s ease-in-out infinite}
+@keyframes gpsPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.86)}}
+@media (prefers-reduced-motion:reduce){#gpsBtn.locating svg{animation:none}}
 .locbar select{width:100%;margin-top:9px;min-height:44px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);padding:0 14px;font-size:1rem}
 #locStatus{margin:10px 0 0;font-size:.95rem;color:var(--muted)}
 #locStatus:empty{display:none}
@@ -314,7 +317,7 @@ footer .footbrand .www{color:var(--gold)}
       <div class="method"><span class="mnum" aria-hidden="true">1</span><div class="mbody">
         <button id="gpsBtn" type="button" aria-pressed="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>
-          حدد موقعي بالـ GPS
+          <span id="gpsLabel">حدد موقعي بالـ GPS</span>
         </button>
       </div></div>
       <div class="method"><span class="mnum" aria-hidden="true">2</span><div class="mbody">
@@ -754,10 +757,20 @@ function render(){
 /* ---------- GPS ---------- */
 var gpsBtn=document.getElementById("gpsBtn"), locStatus=document.getElementById("locStatus"),
     areaSel=document.getElementById("areaSel"), watchId=null;
+function locStatusText(lat,lng,label,accuracy,note){
+  var far=haversine(lat,lng,31.132,33.800)>25;
+  return "<b>تم تحديد موقعك</b> ("+esc(label)+(note?" — "+esc(note):"")+")"
+    +(accuracy?" — الدقة حوالي "+Math.round(accuracy)+" متر"
+      +(accuracy>75?"، ولسه بنحسّن الدقة":""):"")
+    +(far?". موقعك الحالي بعيد عن العريش، فالمسافات محسوبة من مكانك الفعلي."
+         :hasQuery()?". النتائج مرتبة دلوقتي من الأقرب ليك."
+         :". اختر التخصص اللي بتدور عليه.");
+}
 function setUser(lat,lng,label,accuracy,note,forceScroll){
   if(state.user&&label===state.userLabel
      &&haversine(lat,lng,state.user.lat,state.user.lng)<0.05){
     state.user={lat:lat,lng:lng};
+    if(accuracy) locStatus.innerHTML=locStatusText(lat,lng,label,accuracy,note);
     if(forceScroll) document.getElementById("catLabel").scrollIntoView({block:"start"});
     return;
   }
@@ -768,47 +781,123 @@ function setUser(lat,lng,label,accuracy,note,forceScroll){
   document.getElementById("search").disabled=false;
   openBtn.disabled=false;
   document.getElementById("catHint").textContent="";
-  var far=haversine(lat,lng,31.132,33.800)>25;
-  locStatus.innerHTML="<b>تم تحديد موقعك</b> ("+esc(label)+(note?" — "+esc(note):"")+")"
-    +(accuracy?" — الدقة حوالي "+Math.round(accuracy)+" متر":"")
-    +(far?". موقعك الحالي بعيد عن العريش، فالمسافات محسوبة من مكانك الفعلي."
-         :hasQuery()?". النتائج مرتبة دلوقتي من الأقرب ليك."
-         :". اختر التخصص اللي بتدور عليه.");
+  locStatus.innerHTML=locStatusText(lat,lng,label,accuracy,note);
   render();
   if(first||forceScroll){
     if(hasQuery()) mapboxEl.scrollIntoView({block:"center"});
     else document.getElementById("catLabel").scrollIntoView({block:"start"});
   }
 }
+/* GPS, accuracy-gated. The previous version raced a fast
+   network/cached fix (enableHighAccuracy:false, maximumAge 2min)
+   against the satellite watch and used whichever answered first —
+   on the user's phone that coarse fix landed ~3 km from his real
+   place, and later coarse fixes could overwrite a good one. Now
+   only a fresh high-accuracy watch runs, a fix is used only when
+   its reported accuracy is 250 m or better (coarser signals are
+   reported as too weak and never set the location), and once a
+   good fix exists a much coarser one cannot replace it. */
+var gpsLabel=document.getElementById("gpsLabel");
+var gpsState="idle", gpsToken=0, gpsGotFix=false, gpsBestAcc=Infinity,
+    gpsCoarseAcc=null, gpsWeakNoted=false, gpsTimer=null;
+function gpsResetBtn(){
+  gpsBtn.setAttribute("aria-pressed","false");
+  gpsBtn.classList.remove("locating");
+  gpsLabel.textContent="حدد موقعي بالـ GPS";
+}
 function stopGpsWatch(){
-  if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null;
-    gpsBtn.setAttribute("aria-pressed","false");
-    gpsBtn.lastChild.textContent=" حدد موقعي بالـ GPS";}
+  gpsToken++;
+  if(gpsTimer){clearTimeout(gpsTimer);gpsTimer=null;}
+  if(watchId!=null&&navigator.geolocation){
+    try{navigator.geolocation.clearWatch(watchId);}catch(e){}
+    watchId=null;
+  }
+  gpsState="idle"; gpsGotFix=false; gpsBestAcc=Infinity;
+  gpsCoarseAcc=null; gpsWeakNoted=false;
+  gpsResetBtn();
+}
+function gpsFail(kind){
+  var coarse=gpsCoarseAcc;
+  stopGpsWatch();
+  locStatus.textContent=
+    kind==="denied"
+      ?"المتصفح منع الوصول لموقعك، فمش هنقدر نحدده بالـ GPS. فعّل إذن الموقع للموقع ده من إعدادات المتصفح (علامة القفل جنب العنوان فوق)، وبعدين دوس «حدد موقعي بالـ GPS» تاني. أو حدد موقعك على الخريطة أو اختر حيّك من القائمة وهنرتب على أساسه."
+    :kind==="unavailable"
+      ?"موبايلك مش قادر يحدد الموقع دلوقتي. اتأكد إن «الموقع» (GPS) شغال من إعدادات الموبايل، وجرّب تاني في مكان مفتوح أو جنب شباك. أو حدد موقعك على الخريطة أو اختر حيّك من القائمة."
+    :coarse
+      ?"أدق إشارة وصلتنا كانت بدقة حوالي "+Math.round(coarse)+" متر بس، ودي ممكن تبعدك كيلومترات عن مكانك الحقيقي، فما استخدمناهاش. اتأكد إن «الموقع» (GPS) شغال في موبايلك، وجرّب في مكان مفتوح أو جنب شباك، ودوس «حدد موقعي بالـ GPS» تاني. أو حدد موقعك على الخريطة أو اختر حيّك من القائمة."
+      :"خدنا وقت طويل ولسه مفيش إشارة موقع دقيقة. اتأكد إن «الموقع» (GPS) شغال في موبايلك، وقرّب من شباك أو اخرج لمكان مفتوح، ودوس «حدد موقعي بالـ GPS» تاني. أو حدد موقعك على الخريطة أو اختر حيّك من القائمة.";
+}
+function gpsOnFix(pos,token){
+  if(token!==gpsToken||gpsState==="idle") return;
+  var c=pos&&pos.coords;
+  if(!c||typeof c.latitude!=="number"||typeof c.longitude!=="number") return;
+  if(pos.timestamp&&Date.now()-pos.timestamp>60000) return; /* stale */
+  var acc=(typeof c.accuracy==="number"&&c.accuracy>0)?c.accuracy:Infinity;
+  if(acc>250){
+    /* Too coarse to trust: say so, keep searching, never set it. */
+    if(!gpsGotFix){
+      if(gpsCoarseAcc==null||acc<gpsCoarseAcc) gpsCoarseAcc=acc;
+      locStatus.textContent="وصلت إشارة تقريبية بدقة حوالي "+Math.round(acc)
+        +" متر، ودي ممكن تبقى بعيدة عن مكانك الحقيقي، فمش هنستخدمها. "
+        +"لسه بندور على موقع أدق… قرّب من شباك أو اخرج لمكان مفتوح لو تقدر.";
+    }
+    return;
+  }
+  /* A much coarser fix must not overwrite a good one. */
+  if(gpsGotFix&&acc>Math.max(200,gpsBestAcc*4)) return;
+  gpsGotFix=true; gpsState="tracking"; gpsWeakNoted=false;
+  if(acc<gpsBestAcc) gpsBestAcc=acc;
+  if(gpsTimer){clearTimeout(gpsTimer);gpsTimer=null;}
+  gpsBtn.classList.remove("locating");
+  gpsBtn.setAttribute("aria-pressed","true");
+  gpsLabel.textContent=acc<=75?"إيقاف تتبع الموقع":"بنحسّن دقة موقعك… دوس للإيقاف";
+  areaSel.value="";
+  setUser(c.latitude,c.longitude,"GPS",c.accuracy);
+}
+function gpsOnError(err,token){
+  if(token!==gpsToken||gpsState==="idle") return;
+  if(err&&err.code===1){ if(!gpsGotFix) gpsFail("denied"); return; }
+  if(gpsGotFix){
+    if(!gpsWeakNoted){
+      gpsWeakNoted=true;
+      locStatus.textContent="إشارة الموقع ضعفت دلوقتي، وآخر موقع دقيق معروف لسه مستخدم في الترتيب. أول ما الإشارة ترجع هنحدّثه لوحدنا.";
+    }
+    return;
+  }
+  /* No fix yet: the watch keeps trying; the overall timer decides. */
+  if(gpsCoarseAcc==null)
+    locStatus.textContent="لسه بندور على موقعك بدقة… اتأكد إن «الموقع» (GPS) شغال في موبايلك، وقرّب من شباك لو تقدر.";
 }
 gpsBtn.addEventListener("click",function(){
-  if(watchId!=null){
-    navigator.geolocation.clearWatch(watchId); watchId=null;
-    gpsBtn.setAttribute("aria-pressed","false");
-    gpsBtn.lastChild.textContent=" حدد موقعي بالـ GPS";
-    locStatus.textContent="أوقفنا تتبع الموقع. آخر موقع معروف لسه مستخدم في الترتيب.";
+  if(gpsState!=="idle"){
+    var had=gpsGotFix;
+    stopGpsWatch();
+    locStatus.textContent=had
+      ?"أوقفنا تتبع الموقع. آخر موقع دقيق معروف لسه مستخدم في الترتيب."
+      :"ألغينا تحديد الموقع. دوس «حدد موقعي بالـ GPS» تاني، أو حدد موقعك على الخريطة، أو اختر حيّك من القائمة.";
     return;
   }
-  if(!navigator.geolocation){
-    locStatus.textContent="المتصفح ده مش بيدعم تحديد الموقع. حدد موقعك على الخريطة أو اختر حيّك من القائمة.";
+  if(!navigator.geolocation||!window.isSecureContext){
+    locStatus.textContent="المتصفح ده مش بيدعم تحديد الموقع هنا. حدد موقعك على الخريطة أو اختر حيّك من القائمة وهنرتب على أساسه.";
     return;
   }
-  locStatus.textContent="جاري تحديد موقعك… وافق على إذن الموقع لو المتصفح طلبه.";
-  watchId=navigator.geolocation.watchPosition(function(pos){
-    gpsBtn.setAttribute("aria-pressed","true");
-    gpsBtn.lastChild.textContent=" إيقاف تتبع الموقع";
-    areaSel.value="";
-    setUser(pos.coords.latitude,pos.coords.longitude,"GPS",pos.coords.accuracy);
-  },function(err){
-    watchId=null; gpsBtn.setAttribute("aria-pressed","false");
-    locStatus.textContent=err.code===1
-      ?"رفضت إذن الموقع، فمش هنقدر نحسب الأقرب بالـ GPS. حدد موقعك على الخريطة أو اختر حيّك من القائمة وهنرتب على أساسه."
-      :"معرفناش نحدد موقعك دلوقتي. جرّب تاني، أو حدد موقعك على الخريطة، أو اختر حيّك من القائمة.";
-  },{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
+  var token=++gpsToken;
+  gpsState="locating"; gpsGotFix=false; gpsBestAcc=Infinity;
+  gpsCoarseAcc=null; gpsWeakNoted=false;
+  gpsBtn.setAttribute("aria-pressed","true");
+  gpsBtn.classList.add("locating");
+  gpsLabel.textContent="جاري تحديد موقعك بدقة… دوس للإلغاء";
+  locStatus.textContent="جاري تحديد موقعك بدقة… وافق على إذن الموقع لو المتصفح طلبه. ممكن ياخد ثواني لحد ما إشارة الـ GPS تثبت.";
+  /* Fresh satellite fixes only: no cached or network shortcut. */
+  watchId=navigator.geolocation.watchPosition(
+    function(pos){ gpsOnFix(pos,token); },
+    function(err){ gpsOnError(err,token); },
+    {enableHighAccuracy:true,maximumAge:0,timeout:30000});
+  /* Never spin forever with no explanation. */
+  gpsTimer=setTimeout(function(){
+    if(token===gpsToken&&gpsState==="locating"&&!gpsGotFix) gpsFail("timeout");
+  },45000);
 });
 areaSel.addEventListener("change",function(){
   if(!areaSel.value) return;
