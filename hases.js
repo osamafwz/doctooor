@@ -103,7 +103,7 @@ var TREES = {
 headache:{label:'صداع', spec:'مخ وأعصاب', qs:[
   Q('الصداع جه فجأة زي ضربة، وأقوى صداع في حياتك؟',[O('أيوه فجأة وقوي جدًا',{red:'صداع مفاجئ شديد جدًا'}),O('لا، جه بالتدريج')]),
   Q('مع الصداع فيه ضعف أو تنميل في دراع أو رجل، أو كلامك متلخبط، أو نظرك اتغير فجأة؟',[O('أيوه',{red:'ضعف أو اضطراب كلام أو نظر مفاجئ'}),O('لا')]),
-  Q('قورتك سخنة وفيه تيبس في رقبتك أو طفح جلدي؟',[O('أيوه',{spec:'باطنة',w:3,urg:3}),O('لا')]),
+  Q('قورتك سخنة وفيه تيبّس في رقبتك أو طفح جلدي؟',[O('أيوه',{spec:'باطنة',w:3,urg:3}),O('لا')]),
   Q('الصداع معاه زغللة أو وجع في عينك؟',[O('أيوه',{spec:'عيون',w:3,urg:2}),O('لا')]),
   Q('مناخيرك مسدودة ووشك تقيل، زي الجيوب الأنفية؟',[O('أيوه',{spec:'أنف وأذن وحنجرة',w:3,urg:1}),O('لا')]),
   Q('الصداع بيزيد مع المجهود أو بيصحيك من النوم؟',[O('أيوه',{spec:'مخ وأعصاب',w:3,urg:2}),O('لا')])
@@ -122,19 +122,19 @@ breath:{label:'ضيق نفس', spec:'صدر', qs:[
   Q('فيه صفير في صدرك أو ربو معروف عندك؟',[O('أيوه',{spec:'صدر',w:4,urg:2}),O('لا')]),
   Q('معاه سخونية وكحة وبلغم؟',[O('أيوه',{spec:'صدر',w:3,urg:2}),O('لا')]),
   Q('رجليك ورمت، أو بتتعب من أقل مجهود، أو بتنام على مخدات كتير؟',[O('أيوه',{spec:'قلب',w:4,urg:2}),O('لا')]),
-  Q('مناخيرك مسدودة على طول وبتتنفس من بُقك؟',[O('أيوه',{spec:'أنف وأذن وحنجرة',w:3,urg:1}),O('لا')])
+  Q('مناخيرك مسدودة على طول وبتتنفس من بقّك؟',[O('أيوه',{spec:'أنف وأذن وحنجرة',w:3,urg:1}),O('لا')])
 ]},
 abdomen:{label:'ألم بطن', spec:'باطنة', qs:[
   Q('وجع البطن شديد جدًا وبطنك ناشفة زي الخشب، أو مش قادر تتحرك؟',[O('أيوه',{red:'ألم بطن شديد مع تيبس'}),O('لا')]),
-  Q('رجعت دم، أو البراز أسود أو فيه دم كتير؟',[O('أيوه',{red:'قيء أو براز دموي'}),O('لا')]),
-  Q('الوجع فين أكتر؟',[O('يمين تحت',{spec:'جراحة عامة',w:4,urg:3}),O('يمين فوق',{spec:'باطنة',w:3,urg:2}),O('في النص أو حوالين السرة',{spec:'باطنة',w:3,urg:1}),O('تحت على الشمال',{spec:'باطنة',w:2,urg:1})]),
+  Q('رجّعت دم، أو البراز أسود أو فيه دم كتير؟',[O('أيوه',{red:'قيء أو براز دموي'}),O('لا')]),
+  Q('الوجع فين أكتر؟',[O('يمين تحت',{spec:'جراحة عامة',w:4,urg:3}),O('يمين فوق',{spec:'باطنة',w:3,urg:2}),O('في النص أو حوالين السُرّة',{spec:'باطنة',w:3,urg:1}),O('تحت على الشمال',{spec:'باطنة',w:2,urg:1})]),
   Q('معاه إسهال أو ترجيع وسخونية؟',[O('أيوه',{spec:'باطنة',w:3,urg:2}),O('لا')]),
   Q('معاه حرقان وانت بتفك مية؟',[O('أيوه',{spec:'مسالك بولية',w:4,urg:2}),O('لا')]),
   Q('الوجع بييجي بعد الأكل وبيخف بمضاد حموضة؟',[O('أيوه',{spec:'باطنة',w:3,urg:1}),O('لا')])
 ]},
 fever:{label:'سخونية ورعشة', spec:'باطنة', qs:[
-  Q('فيه تيبس في الرقبة أو طفح جلدي أو لخبطة في الوعي؟',[O('أيوه',{red:'سخونية مع تيبس رقبة أو اضطراب وعي'}),O('لا')]),
-  Q('جسمك بيتنفض وانت متلج، ومعاه حرقان أو زنقة وانت بتفك مية؟',[O('أيوه',{spec:'مسالك بولية',w:5,urg:2}),O('لا')]),
+  Q('فيه تيبّس في الرقبة أو طفح جلدي أو لخبطة في الوعي؟',[O('أيوه',{red:'سخونية مع تيبس رقبة أو اضطراب وعي'}),O('لا')]),
+  Q('جسمك بيتنفض وانت متلّج، ومعاه حرقان أو زنقة وانت بتفك مية؟',[O('أيوه',{spec:'مسالك بولية',w:5,urg:2}),O('لا')]),
   Q('معاها كحة وضيق نفس أو وجع صدر؟',[O('أيوه',{spec:'صدر',w:4,urg:2}),O('لا')]),
   Q('معاها وجع بطن أو إسهال أو ترجيع؟',[O('أيوه',{spec:'باطنة',w:3,urg:2}),O('لا')]),
   Q('السخونية بقالها أكتر من 3 أيام أو بترجع؟',[O('أيوه',{spec:'باطنة',w:3,urg:2}),O('لا، من النهاردة',{spec:'باطنة',w:2,urg:1})])
@@ -144,7 +144,7 @@ weak:{label:'ضعف أو تنميل', spec:'مخ وأعصاب', qs:[
   Q('وشك مال على ناحية، أو كلامك اتلخبط فجأة؟',[O('أيوه',{red:'ميل وجه أو اضطراب كلام مفاجئ'}),O('لا')]),
   Q('التنميل في إيديك ورجليك زي الشراب والجوانتي، وعندك سكر؟',[O('أيوه',{spec:'باطنة',w:3,urg:1}),O('لا')]),
   Q('معاه وجع ضهر نازل على رجل واحدة؟',[O('أيوه',{spec:'عظام',w:3,urg:1}),O('لا')]),
-  Q('الضعف بيزيد مع الوقت ومأثر على مشيك أو مسكة إيدك؟',[O('أيوه',{spec:'مخ وأعصاب',w:4,urg:2}),O('لا')])
+  Q('الضعف بيزيد مع الوقت ومأثّر على مشيك أو مسكة إيدك؟',[O('أيوه',{spec:'مخ وأعصاب',w:4,urg:2}),O('لا')])
 ]},
 bleed:{label:'نزيف', spec:'باطنة', qs:[
   Q('النزيف شديد ومش بيقف، أو حاسس بدوخة وهبوط؟',[O('أيوه',{red:'نزيف شديد لا يتوقف'}),O('لا، خفيف وبيقف')]),
@@ -152,23 +152,23 @@ bleed:{label:'نزيف', spec:'باطنة', qs:[
   Q('بتاخد أدوية سيولة أو عندك مشاكل كبد؟',[O('أيوه',{spec:'باطنة',w:3,urg:2}),O('لا')])
 ]},
 back:{label:'ألم ظهر', spec:'عظام', qs:[
-  Q('مع وجع الضهر فيه فقدان تحكم في المية أو البراز، أو تنميل حوالين منطقة الحفاض؟',[O('أيوه',{red:'ألم ظهر مع فقدان تحكم أو تنميل سرجي'}),O('لا')]),
+  Q('مع وجع الضهر فيه فقدان تحكم في المية أو البراز، أو تنميل حوالين منطقة الحفاضة؟',[O('أيوه',{red:'ألم ظهر مع فقدان تحكم أو تنميل سرجي'}),O('لا')]),
   Q('الوجع بعد خبطة أو وقعة قوية؟',[O('أيوه',{spec:'عظام',w:4,urg:3}),O('لا')]),
   Q('معاه سخونية أو حرقان وانت بتفك مية؟',[O('أيوه',{spec:'مسالك بولية',w:4,urg:2}),O('لا')]),
   Q('الوجع نازل على رجل واحدة مع تنميل أو ضعف؟',[O('أيوه',{spec:'عظام',w:3,urg:2}),O('لا')]),
-  Q('الوجع بيزيد بالليل ومش بيخف بالراحة، أو خسيت من غير سبب؟',[O('أيوه',{spec:'عظام',w:3,urg:2}),O('لا',{spec:'عظام',w:2,urg:1})])
+  Q('الوجع بيزيد بالليل ومش بيخف بالراحة، أو خسيت من غير سبب؟',[O('أيوه',{spec:'عظام',w:3,urg:2}),O('لا')])
 ]},
 urinary:{label:'مسالك بولية', spec:'مسالك بولية', qs:[
-  Q('محصور على الآخر ومش قادر تفك مية خالص؟',[O('أيوه مش قادر خالص',{red:'احتباس بولي كامل'}),O('لا، بنزل بشويش')]),
-  Q('الصنانة بتنزل بشويش وضعيفة، وبتاخد وقت على ما تبدأ؟',[O('أيوه ضعيفة وبشويش',{spec:'مسالك بولية',w:4,urg:1}),O('لا، قوية عادي')]),
-  Q('بتقوم بالليل كتير تفك مية، وبتحس إنك ما فضيتش على الآخر؟',[O('أيوه كتير',{spec:'مسالك بولية',w:3,urg:1}),O('لا')]),
-  Q('فيه حرقان وانت بتفك مية، أو المية لونها معكر أو فيها دم؟',[O('أيوه وفيه دم',{spec:'مسالك بولية',w:4,urg:2}),O('حرقان بس',{spec:'مسالك بولية',w:3,urg:2}),O('لا')]),
+  Q('محصور على الآخر ومش قادر تفك مية خالص؟',[O('أيوه مش قادر خالص',{red:'احتباس بولي كامل'}),O('لا، بينزل بشويش')]),
+  Q('المية بتنزل بصعوبة وببطء، وبتاخد وقت على ما تبدأ؟',[O('أيوه ضعيفة وبشويش',{spec:'مسالك بولية',w:4,urg:1}),O('لا، قوية عادي')]),
+  Q('بتقوم بالليل كتير تفك مية، وبتحس إنك ما فضّيتش على الآخر؟',[O('أيوه كتير',{spec:'مسالك بولية',w:3,urg:1}),O('لا')]),
+  Q('فيه حرقان وانت بتفك مية، أو المية لونها معكّر أو فيها دم؟',[O('أيوه وفيه دم',{spec:'مسالك بولية',w:4,urg:2}),O('حرقان بس',{spec:'مسالك بولية',w:3,urg:2}),O('لا')]),
   Q('معاها سخونية ورعشة وجسمك بيتنفض؟',[O('أيوه',{spec:'مسالك بولية',w:5,urg:2}),O('لا')]),
   Q('فيه وجع في جنبك أو ضهرك من ناحية الكلى؟',[O('أيوه وجع شديد بييجي ويروح',{spec:'مسالك بولية',w:4,urg:2}),O('وجع خفيف',{spec:'مسالك بولية',w:2,urg:1}),O('لا')])
 ]},
 eye:{label:'عين', spec:'عيون', qs:[
   Q('نظر عين راح فجأة أو قل جدًا في دقايق؟',[O('أيوه فجأة',{red:'فقدان نظر مفاجئ'}),O('لا، بالتدريج')]),
-  Q('عينك حمرا ووجعاها جامد، ومعاها زغللة أو غثيان؟',[O('أيوه',{spec:'عيون',w:5,urg:3}),O('لا')]),
+  Q('عينك حمرا وبتوجعك جامد، ومعاها زغللة أو غثيان؟',[O('أيوه',{spec:'عيون',w:5,urg:3}),O('لا')]),
   Q('فيه إفرازات ولزق في عينك الصبح؟',[O('أيوه',{spec:'عيون',w:3,urg:1}),O('لا')]),
   Q('النظر بيضعف بالتدريج أو بتشوف هالات حوالين النور؟',[O('أيوه',{spec:'عيون',w:3,urg:1}),O('لا')])
 ]},
@@ -176,28 +176,28 @@ skin:{label:'جلد', spec:'جلدية', qs:[
   Q('وشك أو شفايفك ورمت فجأة، أو نفسك ضاق مع الطفح؟',[O('أيوه',{red:'تورم مفاجئ أو ضيق نفس مع طفح'}),O('لا')]),
   Q('الاحمرار بينتشر بسرعة ومعاه سخونية ووجع؟',[O('أيوه',{spec:'جلدية',w:4,urg:2}),O('لا')]),
   Q('فيه هرش وطفح بييجي ويروح، أو حبوب؟',[O('أيوه',{spec:'جلدية',w:3,urg:1}),O('لا')]),
-  Q('فيه جرح مش بيلم أو خراج؟',[O('أيوه',{spec:'جراحة عامة',w:3,urg:2}),O('لا')])
+  Q('فيه جرح مش بيلم أو خُراج؟',[O('أيوه',{spec:'جراحة عامة',w:3,urg:2}),O('لا')])
 ]},
 psych:{label:'نفسية', spec:'نفسية', qs:[
   /* PHQ-2 / GAD-2 كوحدة قصيرة: آخر أسبوعين */
-  Q('في آخر أسبوعين، حسيت إنك مكتئب أو يائس؟',[O('أبدًا',{w:0}),O('أيام قليلة',{w:1}),O('أكتر من نص الأيام',{w:2}),O('تقريبًا كل يوم',{w:3})]),
+  Q('في آخر أسبوعين، حسّيت إنك مكتئب أو يائس؟',[O('أبدًا',{w:0}),O('أيام قليلة',{w:1}),O('أكتر من نص الأيام',{w:2}),O('تقريبًا كل يوم',{w:3})]),
   Q('في آخر أسبوعين، فقدت الاهتمام أو المتعة بالحاجات اللي كنت بتحبها؟',[O('أبدًا',{w:0}),O('أيام قليلة',{w:1}),O('أكتر من نص الأيام',{w:2}),O('تقريبًا كل يوم',{w:3})]),
-  Q('في آخر أسبوعين، حسيت بقلق وتوتر ومش قادر تهدى؟',[O('أبدًا',{w:0}),O('أيام قليلة',{w:1}),O('أكتر من نص الأيام',{w:2}),O('تقريبًا كل يوم',{w:3})]),
+  Q('في آخر أسبوعين، حسّيت بقلق وتوتر ومش قادر تهدى؟',[O('أبدًا',{w:0}),O('أيام قليلة',{w:1}),O('أكتر من نص الأيام',{w:2}),O('تقريبًا كل يوم',{w:3})]),
   Q('في آخر أسبوعين، القلق منعك من النوم أو التركيز؟',[O('أبدًا',{w:0}),O('أيام قليلة',{w:1}),O('أكتر من نص الأيام',{w:2}),O('تقريبًا كل يوم',{w:3})]),
-  Q('جات لك أفكار تأذي نفسك؟',[O('أيوه',{red:'أفكار إيذاء النفس'}),O('لا')])
+  Q('جت لك أفكار تؤذي نفسك؟',[O('أيوه',{red:'أفكار إيذاء النفس'}),O('لا')])
 ]},
 women:{label:'نساء', spec:'نساء وتوليد', qs:[
   Q('فيه نزيف شديد أو وجع بطن شديد جدًا؟',[O('أيوه',{red:'نزيف أو ألم شديد عند سيدة'}),O('لا')]),
   Q('حامل؟',[O('أيوه حامل',{spec:'نساء وتوليد',w:4,urg:1}),O('لا'),O('مش متأكدة',{spec:'نساء وتوليد',w:3,urg:1})]),
-  Q('فيه إفرازات غير طبيعية أو حكة أو وجع تحت؟',[O('أيوه',{spec:'نساء وتوليد',w:3,urg:1}),O('لا')]),
+  Q('فيه إفرازات غير طبيعية أو حكّة أو وجع تحت؟',[O('أيوه',{spec:'نساء وتوليد',w:3,urg:1}),O('لا')]),
   Q('الدورة ملخبطة أو وجعها شديد وموقف حياتك؟',[O('أيوه',{spec:'نساء وتوليد',w:3,urg:1}),O('لا')]),
-  Q('حسيتي بكتلة في صدرك أو تغير في شكله؟',[O('أيوه',{spec:'جراحة عامة',w:4,urg:2}),O('لا')])
+  Q('حسّيتي بكتلة في صدرك أو تغيّر في شكله؟',[O('أيوه',{spec:'جراحة عامة',w:4,urg:2}),O('لا')])
 ]},
 child:{label:'طفل', spec:'أطفال', qs:[
-  Q('الطفل خامل ومش بيصحى كويس، أو مش بيرضع/ياكل؟',[O('أيوه',{red:'طفل خامل أو لا يرضع'}),O('لا، صاحي وبياكل')]),
+  Q('الطفل خامل ومش بيصحى كويس، أو مش بيرضع أو بياكل؟',[O('أيوه',{red:'طفل خامل أو لا يرضع'}),O('لا، صاحي وبياكل')]),
   Q('نفسه سريع أو بيشد في صدره وهو بيتنفس، أو شفايفه زرقا؟',[O('أيوه',{red:'ضيق نفس عند طفل'}),O('لا')]),
   Q('عمره أقل من 3 شهور وعنده سخونية؟',[O('أيوه',{spec:'أطفال',w:5,urg:3}),O('لا')]),
-  Q('فيه إسهال وترجيع، وبقه ناشف أو مش بيعمل مية؟',[O('أيوه',{spec:'أطفال',w:5,urg:3}),O('إسهال خفيف',{spec:'أطفال',w:3,urg:2}),O('لا')]),
+  Q('فيه إسهال وترجيع، وبُقّه ناشف أو مش بيعمل مية؟',[O('أيوه',{spec:'أطفال',w:5,urg:3}),O('إسهال خفيف',{spec:'أطفال',w:3,urg:2}),O('لا')]),
   Q('مع السخونية طفح جلدي أو تشنجات؟',[O('أيوه',{red:'سخونية مع طفح أو تشنجات عند طفل'}),O('لا')]),
   Q('بيكح وبيعطس ومناخيره سايلة؟',[O('أيوه',{spec:'أطفال',w:3,urg:1}),O('لا')])
 ]},
@@ -205,7 +205,7 @@ general:{label:'تعب عام', spec:'باطنة', qs:[
   Q('خسيت من غير ما تقصد، أو السخونية بترجع؟',[O('أيوه',{spec:'باطنة',w:4,urg:2}),O('لا')]),
   Q('بتعطش كتير وبتفك مية كتير وبتقوم بالليل؟',[O('أيوه',{spec:'باطنة',w:3,urg:1}),O('لا')]),
   Q('التعب معاه نهجان أو خفقان؟',[O('أيوه',{spec:'قلب',w:3,urg:2}),O('لا')]),
-  Q('نومك ومزاجك ملخبطين بقالهم فترة؟',[O('أيوه',{spec:'نفسية',w:2,urg:1}),O('لا',{spec:'باطنة',w:2,urg:1})])
+  Q('نومك ومزاجك ملخبطين بقالهم فترة؟',[O('أيوه',{spec:'نفسية',w:2,urg:1}),O('لا')])
 ]}
 };
 var COMPLAINTS = [
@@ -225,10 +225,11 @@ function decide(branch, answers){
     if(a.spec){ scores[a.spec] = (scores[a.spec]||0) + (a.w||1); }
     if(a.urg && a.urg > urg) urg = a.urg;
   });
-  var spec = tree.spec, best = -1;
+  var spec = null, best = 0;
   Object.keys(scores).forEach(function(k){ if(scores[k] > best){ best = scores[k]; spec = k; } });
-  if(branch === 'psych'){ spec = 'نفسية'; urg = psychScore >= 6 ? 2 : 1; }
-  return {spec: spec, urg: urg, psychScore: psychScore};
+  if(branch === 'psych'){ urg = psychScore >= 6 ? 2 : 1; spec = psychScore >= 3 ? 'نفسية' : null; }
+  /* كل الإجابات نفي/بلا وزن: لا تخصص افتراضي، النتيجة تطمين */
+  return {spec: spec, urg: spec ? urg : 0, psychScore: psychScore, none: !spec};
 }
 var URG_TXT = {3:'فورًا', 2:'النهاردة', 1:'في أقرب وقت'};
 
@@ -288,7 +289,8 @@ function decideAll(branches, answersByBranch){
   });
   var combo = sorted.indexOf('chest') >= 0 &&
     (sorted.indexOf('weak') >= 0 || sorted.indexOf('headache') >= 0 || sorted.indexOf('breath') >= 0);
-  if(combo) results.forEach(function(r){ if(r.branch === 'chest') r.urg = 3; });
+  if(combo) results.forEach(function(r){ if(r.branch === 'chest'){ r.urg = 3; if(!r.spec) r.spec = 'قلب'; } });
+  results = results.filter(function(r){ return r.spec; });
   results.sort(function(a,b){
     if(b.urg !== a.urg) return b.urg - a.urg;
     return PRIORITY.indexOf(a.branch) - PRIORITY.indexOf(b.branch);
@@ -355,6 +357,11 @@ function parseMultiText(v, items){
   return out;
 }
 
+/* خطة زر «اسمع السؤال»: آخر صوت، أو رسالة التعارف إن لم يوجد */
+function replayPlan(lastKeys){
+  return (lastKeys && lastKeys.length) ? lastKeys.slice() : ['name'];
+}
+
 /* ---------- اختيار صوت النطق ----------
    أندرويد/كروم: getVoices() فارغة أول مرة حتى voiceschanged،
    وlang=ar-EG بلا صوت عربي مطابق قد يصمت تمامًا.
@@ -371,9 +378,145 @@ function pickVoice(voices){
       || voices[0];
 }
 
+/* خريطة مقاطع audio-sprite.mp3: ملف واحد مجمّع من 130 ملفًا أصليًا
+   بفواصل صمت 0.35 ثانية بين المقاطع. start/duration بالثواني. */
+var AUDIO_SPRITE_DURATION = 579.076;
+var AUDIO_MAP = {
+'age':{start:0.3,duration:2.504},
+'alf':{start:3.154,duration:1.224},
+'banned':{start:4.728,duration:4.344},
+'complaint':{start:9.422,duration:6.824},
+'complaint_f':{start:16.596,duration:6.904},
+'gender':{start:23.85,duration:2.784},
+'heard':{start:26.984,duration:7.024},
+'history':{start:34.358,duration:8.224},
+'history_f':{start:42.932,duration:8.384},
+'joke':{start:51.666,duration:4.424},
+'later':{start:56.44,duration:1.664},
+'name':{start:58.454,duration:3.544},
+'need':{start:62.348,duration:1.784},
+'need_f':{start:64.482,duration:2.504},
+'prefix_abdomen':{start:67.336,duration:2.064},
+'prefix_back':{start:69.75,duration:2.184},
+'prefix_bleed':{start:72.283,duration:1.624},
+'prefix_breath':{start:74.257,duration:1.824},
+'prefix_chest':{start:76.431,duration:1.864},
+'prefix_child':{start:78.645,duration:1.544},
+'prefix_eye':{start:80.539,duration:1.424},
+'prefix_fever':{start:82.313,duration:2.944},
+'prefix_general':{start:85.607,duration:1.864},
+'prefix_headache':{start:87.821,duration:1.344},
+'prefix_psych':{start:89.515,duration:1.584},
+'prefix_skin':{start:91.449,duration:1.584},
+'prefix_urinary':{start:93.383,duration:2.504},
+'prefix_weak':{start:96.237,duration:2.904},
+'prefix_women':{start:99.491,duration:1.504},
+'pregnant':{start:101.345,duration:0.744},
+'q_abdomen_0':{start:102.439,duration:6.944},
+'q_abdomen_1':{start:109.733,duration:4.304},
+'q_abdomen_2':{start:114.387,duration:2.544},
+'q_abdomen_3':{start:117.281,duration:3.424},
+'q_abdomen_4':{start:121.055,duration:2.864},
+'q_abdomen_5':{start:124.269,duration:4.664},
+'q_back_0':{start:129.283,duration:8.304},
+'q_back_1':{start:137.937,duration:4.104},
+'q_back_2':{start:142.391,duration:3.984},
+'q_back_3':{start:146.725,duration:5.224},
+'q_back_4':{start:152.299,duration:5.384},
+'q_bleed_0':{start:158.033,duration:5.224},
+'q_bleed_1':{start:163.607,duration:1.504},
+'q_bleed_2':{start:165.461,duration:4.024},
+'q_breath_0':{start:169.835,duration:4.344},
+'q_breath_1':{start:174.529,duration:5.944},
+'q_breath_2':{start:180.823,duration:4.344},
+'q_breath_3':{start:185.517,duration:3.184},
+'q_breath_4':{start:189.05,duration:6.824},
+'q_breath_5':{start:196.224,duration:4.384},
+'q_chest_0':{start:200.958,duration:5.944},
+'q_chest_1':{start:207.252,duration:5.704},
+'q_chest_2':{start:213.306,duration:2.864},
+'q_chest_3':{start:216.52,duration:4.504},
+'q_chest_4':{start:221.374,duration:3.584},
+'q_chest_5':{start:225.308,duration:4.344},
+'q_child_0':{start:230.002,duration:6.024},
+'q_child_1':{start:236.376,duration:5.904},
+'q_child_2':{start:242.63,duration:4.584},
+'q_child_3':{start:247.564,duration:5.304},
+'q_child_4':{start:253.218,duration:4.184},
+'q_child_5':{start:257.752,duration:3.184},
+'q_eye_0':{start:261.286,duration:4.304},
+'q_eye_1':{start:265.94,duration:5.184},
+'q_eye_2':{start:271.474,duration:3.784},
+'q_eye_3':{start:275.608,duration:5.264},
+'q_fever_0':{start:281.222,duration:5.544},
+'q_fever_1':{start:287.116,duration:6.624},
+'q_fever_2':{start:294.09,duration:4.024},
+'q_fever_3':{start:298.464,duration:4.344},
+'q_fever_4':{start:303.158,duration:4.544},
+'q_general_0':{start:308.052,duration:4.464},
+'q_general_1':{start:312.866,duration:4.944},
+'q_general_2':{start:318.16,duration:3.424},
+'q_general_3':{start:321.934,duration:3.944},
+'q_headache_0':{start:326.228,duration:5.584},
+'q_headache_1':{start:332.162,duration:8.224},
+'q_headache_2':{start:340.736,duration:4.904},
+'q_headache_3':{start:345.99,duration:3.544},
+'q_headache_4':{start:349.883,duration:5.064},
+'q_headache_5':{start:355.297,duration:4.224},
+'q_psych_0':{start:359.871,duration:5.544},
+'q_psych_1':{start:365.765,duration:6.184},
+'q_psych_2':{start:372.299,duration:5.864},
+'q_psych_3':{start:378.513,duration:5.744},
+'q_psych_4':{start:384.607,duration:3.144},
+'q_skin_0':{start:388.101,duration:5.664},
+'q_skin_1':{start:394.115,duration:4.584},
+'q_skin_2':{start:399.049,duration:4.504},
+'q_skin_3':{start:403.903,duration:3.224},
+'q_urinary_0':{start:407.477,duration:4.344},
+'q_urinary_1':{start:412.171,duration:5.624},
+'q_urinary_2':{start:418.145,duration:5.584},
+'q_urinary_3':{start:424.079,duration:5.904},
+'q_urinary_4':{start:430.333,duration:4.264},
+'q_urinary_5':{start:434.947,duration:4.064},
+'q_weak_0':{start:439.361,duration:4.784},
+'q_weak_1':{start:444.495,duration:4.504},
+'q_weak_2':{start:449.349,duration:5.824},
+'q_weak_3':{start:455.523,duration:3.544},
+'q_weak_4':{start:459.417,duration:5.544},
+'q_women_0':{start:465.311,duration:4.784},
+'q_women_1':{start:470.445,duration:0.784},
+'q_women_2':{start:471.579,duration:4.784},
+'q_women_3':{start:476.713,duration:5.184},
+'q_women_4':{start:482.247,duration:4.264},
+'queue':{start:486.861,duration:3.264},
+'reassure':{start:490.475,duration:13.184},
+'reassure_f':{start:504.009,duration:13.344},
+'red':{start:517.703,duration:8.664},
+'red_f':{start:526.717,duration:8.824},
+'spec_0':{start:535.89,duration:2.304},
+'spec_1':{start:538.544,duration:1.704},
+'spec_10':{start:540.598,duration:1.624},
+'spec_11':{start:542.572,duration:1.624},
+'spec_12':{start:544.546,duration:2.584},
+'spec_13':{start:547.48,duration:1.504},
+'spec_2':{start:549.334,duration:1.464},
+'spec_3':{start:551.148,duration:3.464},
+'spec_4':{start:554.962,duration:1.344},
+'spec_5':{start:556.656,duration:1.384},
+'spec_6':{start:558.39,duration:2.264},
+'spec_7':{start:561.004,duration:2.144},
+'spec_8':{start:563.498,duration:1.144},
+'spec_9':{start:564.992,duration:1.464},
+'urg1':{start:566.806,duration:2.144},
+'urg2':{start:569.3,duration:1.024},
+'urg3':{start:570.674,duration:0.784},
+'who':{start:571.808,duration:3.304},
+'who_f':{start:575.462,duration:3.264}
+};
+
 /* تصدير للاختبار في Node */
 if(typeof module !== 'undefined' && module.exports){
-  module.exports = {inferGender:inferGender, branchFromText:branchFromText, branchesFromText:branchesFromText, jokeScore:jokeScore, decide:decide, decideAll:decideAll, buildQueue:buildQueue, sortBranches:sortBranches, PRIORITY:PRIORITY, COMPLAINTS:COMPLAINTS, TREES:TREES, toggleMulti:toggleMulti, multiState:multiState, parseMultiText:parseMultiText, pickVoice:pickVoice, MULTI_ALL:MULTI_ALL, MULTI_NONE:MULTI_NONE, MULTI_UNKNOWN:MULTI_UNKNOWN};
+  module.exports = {inferGender:inferGender, branchFromText:branchFromText, branchesFromText:branchesFromText, jokeScore:jokeScore, decide:decide, decideAll:decideAll, buildQueue:buildQueue, sortBranches:sortBranches, PRIORITY:PRIORITY, COMPLAINTS:COMPLAINTS, TREES:TREES, toggleMulti:toggleMulti, multiState:multiState, parseMultiText:parseMultiText, pickVoice:pickVoice, replayPlan:replayPlan, AUDIO_MAP:AUDIO_MAP, AUDIO_SPRITE_DURATION:AUDIO_SPRITE_DURATION, MULTI_ALL:MULTI_ALL, MULTI_NONE:MULTI_NONE, MULTI_UNKNOWN:MULTI_UNKNOWN};
   return;
 }
 
@@ -392,6 +535,8 @@ function deviceId(){
 function banned(){ return localStorage.getItem('hases_banned_' + deviceId()) === '1'; }
 function ban(){ localStorage.setItem('hases_banned_' + deviceId(), '1'); }
 
+function fem(){ return S && S.gender === 'f'; }
+function g(m,f){ return fem() ? f : m; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 /* ---------- النطق الصوتي ----------
    تشخيص صمت أندرويد/كروم: (1) الأصوات تُحمَّل لاحقًا وgetVoices()
@@ -418,7 +563,7 @@ function voiceStatus(txt){
   var el = document.getElementById('hVoiceStatus');
   if(el) el.textContent = txt;
 }
-function speak(txt, force){
+function speakText(txt, force){
   lastSpoken = txt;
   if(!S || !S.voiceOut){ voiceStatus('🔇 الصوت مقفول'); return; }
   if(!('speechSynthesis' in window)){ voiceStatus('🔇 النطق مش متاح في المتصفح ده'); return; }
@@ -429,7 +574,7 @@ function speak(txt, force){
     var tries = 0;
     var wait = setInterval(function(){
       loadVoices(); tries++;
-      if(voicesReady || tries >= 8){ clearInterval(wait); speak(txt, true); }
+      if(voicesReady || tries >= 8){ clearInterval(wait); speakText(txt, true); }
     }, 250);
     return;
   }
@@ -465,6 +610,86 @@ function speak(txt, force){
     else doSpeak();
   }catch(e){ voiceStatus('🔇 الصوت ما اشتغلش — دوس «اسمع السؤال»'); }
 }
+
+/* ---------- صوتيات جاهزة: لا اعتماد على نطق المتصفح ----------
+   كل الأسئلة والرسائل الثابتة مقاطع داخل ملف واحد audio-sprite.mp3
+   (مجمّع من 130 ملفًا أصليًا) وخريطتها AUDIO_MAP: {key:{start,duration}}.
+   التشغيل: عنصر Audio واحد، قفز بـcurrentTime لبداية المقطع وإيقاف
+   عند نهايته، والتسلسل يقفز للمقطع التالي دون إيقاف بينهما.
+   speechSynthesis احتياطي للنصوص الديناميكية فقط (الاسم). */
+var SPEC_AUDIO = {'مخ وأعصاب':'spec_0','باطنة':'spec_1','عيون':'spec_2','أنف وأذن وحنجرة':'spec_3','قلب':'spec_4','صدر':'spec_5','جراحة عامة':'spec_6','مسالك بولية':'spec_7','عظام':'spec_8','أسنان':'spec_9','جلدية':'spec_10','نفسية':'spec_11','نساء وتوليد':'spec_12','أطفال':'spec_13'};
+var spriteAudio = null, lastAudioKeys = null, playToken = 0, segTimer = null;
+function ensureSprite(){
+  if(!spriteAudio){
+    spriteAudio = new Audio('audio-sprite.mp3');
+    spriteAudio.preload = 'auto';
+  }
+  return spriteAudio;
+}
+function stopAudio(){
+  playToken++;
+  if(segTimer){ clearTimeout(segTimer); segTimer = null; }
+  if(spriteAudio){ try{ spriteAudio.pause(); }catch(e){} spriteAudio.ontimeupdate = null; }
+  if('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} }
+}
+function playKeys(keys, fallbackTxt){
+  lastAudioKeys = keys; lastSpoken = fallbackTxt || '';
+  if(!S || !S.voiceOut){ voiceStatus('🔇 الصوت مقفول'); return; }
+  stopAudio();
+  var token = playToken;
+  var a = ensureSprite();
+  var i = 0;
+  function fail(msg){
+    if(token !== playToken) return;
+    voiceStatus(msg);
+    if(fallbackTxt) speakText(fallbackTxt, true);
+  }
+  function next(){
+    if(token !== playToken) return;
+    if(i >= keys.length){
+      try{ a.pause(); }catch(e){}
+      a.ontimeupdate = null;
+      voiceStatus('🔊 الصوت شغال');
+      return;
+    }
+    var seg = AUDIO_MAP[keys[i]];
+    if(!seg){ fail('🔇 ملف الصوت ما اشتغلش — دوس «اسمع السؤال»'); return; }
+    var end = seg.start + seg.duration;
+    var advanced = false;
+    function advance(){
+      if(advanced || token !== playToken) return;
+      advanced = true;
+      if(segTimer){ clearTimeout(segTimer); segTimer = null; }
+      a.ontimeupdate = null;
+      i++; next();
+    }
+    function startSeg(){
+      if(token !== playToken) return;
+      try{ a.currentTime = seg.start; }catch(e){}
+      a.onplaying = function(){ if(token === playToken) voiceStatus('🔊 بيتكلم…'); };
+      a.ontimeupdate = function(){ if(a.currentTime >= end) advance(); };
+      /* مؤقّت احتياطي إن تأخر timeupdate: مدة المقطع + هامش صغير
+         داخل فاصل الصمت التالي حتى لا يُقطع آخر الكلام */
+      segTimer = setTimeout(advance, seg.duration * 1000 + 120);
+      var p = a.play();
+      if(p && p.catch) p.catch(function(){
+        if(token !== playToken) return;
+        if(segTimer){ clearTimeout(segTimer); segTimer = null; }
+        voiceStatus('🔇 الصوت محتاج ضغطة — دوس «اسمع السؤال»');
+      });
+    }
+    if(a.readyState >= 1){ startSeg(); }
+    else {
+      a.onloadedmetadata = function(){ a.onloadedmetadata = null; startSeg(); };
+      a.onerror = function(){ fail('🔇 ملف الصوت ما اشتغلش — دوس «اسمع السؤال»'); };
+      try{ a.load(); }catch(e){}
+    }
+  }
+  next();
+}
+function speakKey(key, txt){ playKeys([key], txt); }
+function speakSeq(keys, txt){ playKeys(keys, txt); }
+
 function render(html){ body.innerHTML = html; }
 function optsHtml(opts, extra){
   var h = '<div class="opts">';
@@ -482,13 +707,26 @@ function inputRow(placeholder){
     '<button type="button" class="ghost" id="hVoiceToggle" aria-label="كتم الصوت أو تشغيله">'+(S&&S.voiceOut?'🔊 اكتم':'🔇 شغّل الصوت')+'</button>' +
     '<span class="note" id="hVoiceStatus" role="status">'+(S&&S.voiceOut?'🔊 الصوت شغال':'🔇 الصوت مقفول')+'</span></div>';
 }
+function replayRow(){
+  return '<div class="row"><button type="button" class="ghost" id="hReplay">🔊 اسمع السؤال</button>' +
+    '<span class="note" id="hVoiceStatus" role="status">'+(S&&S.voiceOut?'🔊 الصوت شغال':'🔇 الصوت مقفول')+'</span></div>';
+}
+function wireReplay(){
+  var replay = document.getElementById('hReplay');
+  if(!replay) return;
+  replay.disabled = false;
+  replay.onclick = function(){
+    if(S) S.voiceOut = true;
+    playKeys(replayPlan(lastAudioKeys), lastSpoken || 'ألف سلامة.. ممكن نتعرف الأول؟');
+  };
+}
 function wireInput(onText){
   var mic = document.getElementById('hMic'), send = document.getElementById('hSend'),
       txt = document.getElementById('hText'), back = document.getElementById('hBack'),
       vt = document.getElementById('hVoiceToggle');
   var replay = document.getElementById('hReplay');
-  if(replay) replay.onclick = function(){ if(S) S.voiceOut = true; if(vt) vt.textContent = '🔊 اكتم'; speak(lastSpoken, true); };
-  if(vt) vt.onclick = function(){ S.voiceOut = !S.voiceOut; if(!S.voiceOut && 'speechSynthesis' in window) speechSynthesis.cancel(); vt.textContent = S.voiceOut?'🔊 اكتم':'🔇 شغّل الصوت'; voiceStatus(S.voiceOut?'🔊 الصوت شغال':'🔇 الصوت مقفول'); if(S.voiceOut) speak(lastSpoken, true); };
+  if(replay){ replay.disabled = false; replay.onclick = function(){ if(S) S.voiceOut = true; if(vt) vt.textContent = '🔊 اكتم'; playKeys(replayPlan(lastAudioKeys), lastSpoken || 'ألف سلامة.. ممكن نتعرف الأول؟'); }; }
+  if(vt) vt.onclick = function(){ S.voiceOut = !S.voiceOut; if(!S.voiceOut) stopAudio(); vt.textContent = S.voiceOut?'🔊 اكتم':'🔇 شغّل الصوت'; voiceStatus(S.voiceOut?'🔊 الصوت شغال':'🔇 الصوت مقفول'); if(S.voiceOut){ playKeys(replayPlan(lastAudioKeys), lastSpoken || 'ألف سلامة.. ممكن نتعرف الأول؟'); } };
   if(back) back.onclick = goBack;
   function submit(){ var v = txt.value.trim(); if(v) handleText(v, onText); }
   if(send) send.onclick = submit;
@@ -511,7 +749,7 @@ function handleText(v, onText){
     S.jokes++;
     if(S.jokes >= 2){ ban(); return showBanned(); }
     render('<div class="q">أنا هنا أساعد اللي تعبان فعلًا. لو حاسس بحاجة، قولي هي إيه وأنا أوجهك للتخصص المناسب.</div>' + inputRow('حاسس بإيه؟'));
-    wireInput(onText); speak('أنا هنا أساعد اللي تعبان فعلًا. قولي حاسس بإيه؟');
+    wireInput(onText); speakKey('joke','أنا هنا أساعد اللي تعبان فعلًا. قولي حاسس بإيه؟');
     return;
   }
   onText(v);
@@ -529,13 +767,13 @@ function log(q, a){ S.log.push(q + ' ← ' + a); }
 function showStart(){
   if(banned()) return showBanned();
   render(
-    '<div class="legal"><b>تنبيه مهم قبل ما نبدأ:</b> «حاسس بإيه؟» يساعدك تختار التخصص المناسب فقط. ' +
+    '<div class="legal"><b>تنبيه مهم قبل ما نبدأ:</b> «حاسس بإيه؟» بيساعد في اختيار التخصص المناسب فقط. ' +
     'هو <b>لا يشخّص</b> أي مرض و<b>لا يوصف علاجًا أو أدوية</b>، وليس بديلًا عن الطبيب. ' +
-    'لو الحالة خطيرة أو بتسوء بسرعة، اتصل بالإسعاف <b>123</b> فورًا ومتكملش هنا. ' +
-    'كلامك وصوتك بيتمعالجوا لحظيًا ومش بيتخزن منهم أي حاجة؛ كل حاجة بتتمسح بمجرد ما تقفل الصفحة.</div>' +
+    'لو الحالة خطيرة أو بتسوء بسرعة، الاتصال بالإسعاف <b>123</b> فورًا هو التصرف الصح، من غير إكمال هنا. ' +
+    'كلامك وصوتك بيتعالجوا لحظيًا ومش بيتخزن منهم أي حاجة؛ كل حاجة بتتمسح بمجرد ما تقفل الصفحة.</div>' +
     '<div class="row"><label><input type="checkbox" id="hConsent"> فهمت وموافق أكمل</label></div>' +
     '<div class="row"><button type="button" class="primary" id="hStart" disabled>ابدأ</button>' +
-    '<span class="note">الصوت اختياري، وهنطلب إذن الميكروفون صراحة قبل استخدامه.</span></div>');
+    '<span class="note">الصوت اختياري، وإذن الميكروفون هيتطلب صراحة قبل استخدامه.</span></div>');
   var c = document.getElementById('hConsent'), b = document.getElementById('hStart');
   c.onchange = function(){ b.disabled = !c.checked; };
   b.onclick = function(){
@@ -550,8 +788,8 @@ function showQueue(){
   if(!waiting) return stepName();
   var secs = 8;
   render('<div class="q queue">فيه ناس قبلك بيستخدموا الخدمة. دورك بعد <span id="hQ">'+secs+'</span> ثانية…</div>' +
-    '<p class="note">في الانتظار، تقدر تستخدم الدليل والخريطة عادي. ولو الحالة خطيرة اتصل بالإسعاف 123 فورًا.</p>');
-  speak('فيه ناس قبلك. دورك بعد ثواني.');
+    '<p class="note">في الانتظار، تقدر تستخدم الدليل والخريطة عادي. ولو الحالة خطيرة اتصل بالإسعاف 123 فورًا.</p>' + replayRow());
+  speakKey('queue','فيه ناس قبلك. دورك بعد ثواني.'); wireReplay();
   var iv = setInterval(function(){
     secs--; var el = document.getElementById('hQ');
     if(!el){ clearInterval(iv); return; }
@@ -561,9 +799,9 @@ function showQueue(){
 }
 function stepName(){
   S.step = 'name';
-  render('<div class="q">ألف سلامة.. نتعرف الأول، اسمك إيه؟ <span class="note">(اختياري)</span></div>' + inputRow('اسمك الأول بس…') +
+  render('<div class="q">ألف سلامة.. ممكن نتعرف الأول؟ <span class="note">(اختياري)</span></div>' + inputRow('الاسم الأول بس…') +
     '<div class="row"><button type="button" class="ghost" id="hSkip">من غير اسم</button></div>');
-  speak('ألف سلامة. نتعرف الأول، اسمك إيه؟');
+  speakKey('name','ألف سلامة.. ممكن نتعرف الأول؟');
   wireInput(function(v){ S.name = v.trim().split(/\s+/)[0]; afterName(); });
   document.getElementById('hSkip').onclick = function(){ S.name = ''; afterName(); };
 }
@@ -575,8 +813,8 @@ function afterName(){
     var title = S.gender === 'm' ? 'أستاذ' : 'مدام';
     render('<div class="q">ألف سلامة يا ' + title + ' ' + esc(S.name) + '.</div>' +
       '<div class="opts"><button type="button" class="opt" id="hOk">صح كده</button>' +
-      '<button type="button" class="opt" id="hFix">لا، صحح لي</button></div>');
-    speak('ألف سلامة يا ' + title + ' ' + S.name);
+       '<button type="button" class="opt" id="hFix">لا، صحّح لي</button></div>' + replayRow());
+    speakSeq(['alf'], 'ألف سلامة يا ' + title + ' ' + S.name); wireReplay();
     document.getElementById('hOk').onclick = stepWho;
     document.getElementById('hFix').onclick = function(){ S.gender = S.gender === 'm' ? 'f' : 'm'; stepWho(); };
   } else if(S.name){
@@ -589,16 +827,16 @@ function stepGender(){
   S.step = 'gender';
   render('<div class="q">عشان الأسئلة تبقى على قدك: راجل ولا ست؟</div>' +
     '<div class="opts"><button type="button" class="opt" data-g="m">راجل</button><button type="button" class="opt" data-g="f">ست</button></div>' + inputRow());
-  speak('راجل ولا ست؟');
+  speakKey('gender','راجل ولا ست؟');
   body.querySelectorAll('[data-g]').forEach(function(b){ b.onclick = function(){ S.gender = b.getAttribute('data-g'); stepWho(); }; });
   wireInput(function(v){ S.gender = /ست|انثى|أنثى|بنت|مدام/.test(v) ? 'f' : 'm'; stepWho(); });
 }
 function stepWho(){
   snapshot(); S.step = 'who';
-  render('<div class="q">الكلام ده ليك انت ولا لحد تاني؟</div>' +
-    optsHtml([{t:'ليا أنا'},{t:'لطفل'},{t:'لحد كبير في السن'},{t:'لحد تاني'}]) + inputRow());
-  speak('الكلام ده ليك انت ولا لحد تاني؟');
-  wireOpts([{t:'ليا أنا'},{t:'لطفل'},{t:'لحد كبير في السن'},{t:'لحد تاني'}], function(o){
+  render('<div class="q">' + g('الكلام ده ليك انت ولا لحد تاني؟','الكلام ده ليكي انتي ولا لحد تاني؟') + '</div>' +
+    optsHtml([{t:'ليّا أنا'},{t:'لطفل'},{t:'لحد كبير في السن'},{t:'لحد تاني'}]) + inputRow());
+  speakKey(fem()?'who_f':'who', g('الكلام ده ليك انت ولا لحد تاني؟','الكلام ده ليكي انتي ولا لحد تاني؟'));
+  wireOpts([{t:'ليّا أنا'},{t:'لطفل'},{t:'لحد كبير في السن'},{t:'لحد تاني'}], function(o){
     S.who = o.t; log('الكلام لمين', o.t);
     if(o.t === 'لطفل'){ S.age = 'child'; return stepHistory(); }
     stepAge();
@@ -609,7 +847,7 @@ function stepAge(){
   snapshot(); S.step = 'age';
   var opts = [{t:'أقل من 12 سنة'},{t:'12 – 18'},{t:'19 – 40'},{t:'41 – 60'},{t:'أكتر من 60'}];
   render('<div class="q">العمر تقريبًا؟</div>' + optsHtml(opts) + inputRow());
-  speak('العمر تقريبًا؟');
+  speakKey('age','العمر تقريبًا؟');
   wireOpts(opts, function(o){
     S.age = o.t; log('العمر', o.t);
     if(o.t === 'أقل من 12 سنة'){ S.age = 'child'; return stepHistory(); }
@@ -622,7 +860,7 @@ function stepPregnant(){
   snapshot(); S.step = 'pregnant';
   var opts = [{t:'أيوه حامل'},{t:'لا'}];
   render('<div class="q">حامل؟</div>' + optsHtml(opts) + inputRow());
-  speak('حامل؟');
+  speakKey('pregnant','حامل؟');
   wireOpts(opts, function(o){ S.pregnant = o.t === 'أيوه حامل'; log('حمل', o.t); stepHistory(); });
   wireInput(function(v){ S.pregnant = /ايوه|أيوه|حامل/.test(v) && !/مش|لا/.test(v); log('حمل', v); stepHistory(); });
 }
@@ -631,10 +869,10 @@ function stepHistory(){
   var items = ['ضغط','سكر','قلب','ربو / صدر','كلى'];
   var buttons = items.concat([MULTI_ALL, MULTI_NONE, MULTI_UNKNOWN]);
   var sel = {};
-  render('<div class="q">عندك أي أمراض مزمنة؟ اختار كل اللي ينطبق، أو «جميع ما سبق» أو «لا شيء مما سبق»، وبعدين دوس كمّل.</div>' +
+  render('<div class="q">عندك أي أمراض مزمنة؟ ' + g('اختار','اختاري') + ' كل اللي ينطبق، أو «جميع ما سبق» أو «لا شيء مما سبق»، وبعدين ' + g('دوس','دوسي') + ' كمّل.</div>' +
     '<div class="opts">' + buttons.map(function(t,i){ return '<button type="button" class="opt" data-h="'+i+'" aria-pressed="false">'+t+'</button>'; }).join('') + '</div>' +
     '<div class="row"><button type="button" class="primary" id="hHistGo">كمّل</button></div>' + inputRow('أو قولها بصوتك… زي: كلهم، أو ولا حاجة'));
-  speak('عندك أي أمراض مزمنة؟ اختار كل اللي ينطبق، أو جميع ما سبق، أو لا شيء مما سبق.');
+  speakKey(fem()?'history_f':'history', g('عندك أي أمراض مزمنة؟ اختار كل اللي ينطبق، أو جميع ما سبق، أو لا شيء مما سبق.','عندك أي أمراض مزمنة؟ اختاري كل اللي ينطبق، أو جميع ما سبق، أو لا شيء مما سبق.'));
   function paint(){
     var st = multiState(sel, items);
     body.querySelectorAll('[data-h]').forEach(function(b){
@@ -668,12 +906,12 @@ function stepComplaint(){
   var labels = list.map(function(c){ return c[1]; });
   var buttons = labels.concat([MULTI_ALL, MULTI_NONE, MULTI_UNKNOWN]);
   var sel = {};
-  render('<div class="q">' + (S.name ? 'حاسس بإيه يا ' + esc(S.name) + '؟' : 'حاسس بإيه؟') +
-    ' اختار كل اللي حاسس بيه — ممكن أكتر من حاجة، زي صداع وتنميل ووجع صدر مع بعض — أو احكي بصوتك، وبعدين دوس كمّل.</div>' +
+  render('<div class="q">' + (S.name ? g('حاسس','حاسة') + ' بإيه يا ' + esc(S.name) + '؟' : g('حاسس بإيه؟','حاسة بإيه؟')) +
+     g(' اختار كل اللي حاسس بيه — ممكن أكتر من حاجة، زي صداع وتنميل ووجع صدر مع بعض — أو احكي بصوتك، وبعدين دوس كمّل.',' اختاري كل اللي حاسة بيه — ممكن أكتر من حاجة، زي صداع وتنميل ووجع صدر مع بعض — أو احكي بصوتك، وبعدين دوسي كمّل.') + '</div>' +
     '<div class="opts">' + buttons.map(function(t,i){ return '<button type="button" class="opt" data-c="'+i+'" aria-pressed="false">'+esc(t)+'</button>'; }).join('') + '</div>' +
     '<div class="row"><button type="button" class="primary" id="hCompGo">كمّل</button></div>' +
     inputRow('احكي براحتك… زي: عندي صداع وتنميل ووجع في صدري'));
-  speak('حاسس بإيه؟ اختار كل اللي حاسس بيه، ممكن أكتر من حاجة، أو احكي بصوتك.');
+  speakKey(fem()?'complaint_f':'complaint', g('حاسس بإيه؟ اختار كل اللي حاسس بيه، ممكن أكتر من حاجة، أو احكي بصوتك.','حاسة بإيه؟ اختاري كل اللي حاسة بيه، ممكن أكتر من حاجة، أو احكي بصوتك.'));
   function paint(){
     var st = multiState(sel, labels);
     body.querySelectorAll('[data-c]').forEach(function(b){
@@ -739,7 +977,7 @@ function stepQuestion(){
   var item = TREES[cur.branch].qs[cur.qi];
   var prefix = S.branches.length > 1 ? 'عن ' + TREES[cur.branch].label + ': ' : '';
   render('<div class="q">' + esc(prefix + item.q) + '</div>' + optsHtml(item.opts) + inputRow());
-  speak(prefix + item.q);
+  speakSeq((S.branches.length > 1 ? ['prefix_' + cur.branch] : []).concat(['q_' + cur.branch + '_' + cur.qi]), prefix + item.q);
   wireOpts(item.opts, function(o){ answer(item, o); });
   wireInput(function(v){
     var low = v.toLowerCase();
@@ -776,21 +1014,30 @@ function route(){
 }
 function showRed(reason){
   render('<div class="alert">⚠ ألف سلامة' + (S.name ? ' يا ' + esc(S.name) : '') + '. اللي قلته ده (' + esc(reason) + ') محتاج تقييم طارئ دلوقتي، مش انتظار.<br>' +
-    'اتصل بالإسعاف <a href="tel:123">123</a> فورًا أو روح أقرب طوارئ، ومتسوقش بنفسك ومتاخدش أدوية من نفسك.</div>' +
-    summaryHtml() + '<div class="row"><button type="button" class="ghost" id="hAgain">ابدأ من الأول</button></div>');
-  speak('اللي قلته محتاج تقييم طارئ دلوقتي. اتصل بالإسعاف مية تلاتة وعشرين فورًا أو روح أقرب طوارئ.');
+    'اتصل بالإسعاف <a href="tel:123">123</a> فورًا أو روح أقرب طوارئ، وما تسوقش بنفسك وما تاخدش أدوية من نفسك.</div>' +
+    summaryHtml() + '<div class="row"><button type="button" class="ghost" id="hAgain">ابدأ من الأول</button></div>' + replayRow());
+  wireReplay(); speakKey(fem()?'red_f':'red','اللي قلته محتاج تقييم طارئ دلوقتي. اتصل بالإسعاف مية تلاتة وعشرين فورًا أو روح أقرب طوارئ.');
   wireSummary();
   document.getElementById('hAgain').onclick = showStart;
 }
 function showResult(){
   var r = decideAll(S.branches, S.answersByBranch);
   var d = r.primary;
+  if(!d){
+    render('<div class="result">ألف سلامة' + (S.name ? ' يا ' + esc(S.name) : '') + '.. من إجاباتك مفيش علامة تستدعي تخصص معين دلوقتي.</div>' +
+      '<p class="note">خد راحتك واشرب مية وراقب نفسك. ولو ظهر وجع صدر ضاغط، أو ضيق نفس شديد، أو ضعف أو تنميل مفاجئ، أو نزيف مش بيقف، أو سخونية عالية مش بتنزل، راجع طوارئ أو اتصل بالإسعاف 123 فورًا. ولو الأعراض استمرت أو زادت، راجع طبيب.</p>' +
+       '<div class="row"><button type="button" class="ghost" id="hAgain">ابدأ من الأول</button></div>' + replayRow() + summaryHtml());
+    wireReplay(); speakKey(fem()?'reassure_f':'reassure', 'من إجاباتك مفيش علامة تستدعي تخصص معين دلوقتي. خد راحتك وراقب نفسك، ولو ظهرت أعراض شديدة اتصل بالإسعاف مية تلاتة وعشرين فورًا.');
+    wireSummary();
+    document.getElementById('hAgain').onclick = showStart;
+    return;
+  }
   var who = S.name ? ' يا ' + esc(S.name) : '';
   var extra = '';
   if(d.spec === 'نفسية') extra = '<p class="note">تخصص النفسية في الدليل محدود حاليًا؛ لو ما لقيتش مناسب، طبيب باطنة يقدر يبدأ معاك ويحولك.</p>';
   if(S.branches.indexOf('psych') >= 0){
     var ps = decide('psych', S.answersByBranch.psych || []).psychScore;
-    if(ps <= 2) extra += '<p class="note">خد وقتك في الراحة والنوم، ولو الإحساس زاد أو طول، راجع طبيب. ولو جات لك أفكار تأذي نفسك في أي وقت، اتصل بالإسعاف 123 فورًا.</p>';
+    if(ps <= 2) extra += '<p class="note">خد وقتك في الراحة والنوم، ولو الإحساس زاد أو طول، راجع طبيب. ولو جت لك أفكار تؤذي نفسك في أي وقت، اتصل بالإسعاف 123 فورًا.</p>';
   }
   if(r.combo) extra += '<p class="note">اجتماع وجع الصدر مع تنميل أو صداع أو ضيق نفس محتاج تقييم فوري، ولو زاد أو ظهر عرق بارد أو ضيق نفس، اتصل بالإسعاف 123 فورًا.</p>';
   var laterHtml = '';
@@ -799,11 +1046,12 @@ function showResult(){
       return '<button type="button" class="opt" data-later="'+i+'">طبيب ' + esc(x.spec) + ' ' + URG_TXT[x.urg] + ' (' + esc(x.labels.join('، ')) + ')</button>';
     }).join('') + '</div>';
   }
-  render('<div class="result">ألف سلامة' + who + '.. انت محتاج طبيب ' + esc(d.spec) + ' ' + URG_TXT[d.urg] + '.</div>' + extra + laterHtml +
+  render('<div class="result">ألف سلامة' + who + '.. ' + g('انت محتاج','انتي محتاجة') + ' طبيب ' + esc(d.spec) + ' ' + URG_TXT[d.urg] + '.</div>' + extra + laterHtml +
     '<div class="row"><button type="button" class="primary" id="hShow">شوف أطباء ' + esc(d.spec) + ' على الخريطة</button>' +
-    '<button type="button" class="ghost" id="hAgain">ابدأ من الأول</button></div>' + summaryHtml());
-  speak('ألف سلامة' + (S.name ? ' يا ' + S.name : '') + '. انت محتاج طبيب ' + d.spec + ' ' + URG_TXT[d.urg] +
-    (r.later.length ? '. وبعد كده طبيب ' + r.later.map(function(x){ return x.spec + ' ' + URG_TXT[x.urg]; }).join('، وطبيب ') : ''));
+     '<button type="button" class="ghost" id="hAgain">ابدأ من الأول</button></div>' + replayRow() + summaryHtml());
+  var keys = ['alf', fem()?'need_f':'need', SPEC_AUDIO[d.spec], 'urg' + d.urg];
+  r.later.forEach(function(x){ keys.push('later', SPEC_AUDIO[x.spec], 'urg' + x.urg); });
+  wireReplay(); speakSeq(keys, 'ألف سلامة' + (S.name ? ' يا ' + S.name : '') + '. ' + g('انت محتاج','انتي محتاجة') + ' طبيب ' + d.spec + ' ' + URG_TXT[d.urg]);
   wireSummary();
   document.getElementById('hAgain').onclick = showStart;
   document.getElementById('hShow').onclick = function(){ showSpecialty(d.spec); };
@@ -811,10 +1059,11 @@ function showResult(){
     b.onclick = function(){ showSpecialty(r.later[+b.getAttribute('data-later')].spec); };
   });
 }
+function cleanDisplay(t){ return String(t).replace(/الصنانة|صنانة/g,'المية'); }
 function summaryText(){
   var lines = ['ملخص «حاسس بإيه؟» — دكتووور'];
   if(S.name) lines.push('الاسم: ' + S.name);
-  S.log.forEach(function(l){ lines.push('• ' + l); });
+  S.log.forEach(function(l){ lines.push('• ' + cleanDisplay(l)); });
   lines.push('تنبيه: ده ملخص إجابات لتوجيه التخصص فقط، مش تشخيص ولا علاج.');
   return lines.join('\n');
 }
@@ -848,8 +1097,10 @@ function showSpecialty(spec){
   }
 }
 function showBanned(){
+  if(S) speakKey('banned','أنا آسف. فيه ناس غيرك محتاجين الخدمة دي.');
   render('<div class="alert">أنا آسف.. فيه ناس غيرك محتاجين الخدمة دي.</div>' +
-    '<p class="note">قسم «حاسس بإيه؟» متوقف على الجهاز ده. الدليل والخريطة شغالين عادي، ولو الحالة خطيرة اتصل بالإسعاف 123.</p>');
+    '<p class="note">قسم «حاسس بإيه؟» متوقف على الجهاز ده. الدليل والخريطة شغالين عادي، ولو الحالة خطيرة اتصل بالإسعاف 123.</p>' + replayRow());
+  wireReplay();
 }
 
 /* ---------- PWA: تثبيت اختياري + service worker ---------- */
