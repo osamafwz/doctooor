@@ -7,7 +7,10 @@
 <meta name="theme-color" content="#073b42">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="icon" href="data:,">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="hases.css">
 <title>دكتووور — دليل العريش الطبي</title>
 <meta name="description" content="دكتووور: دليل مجاني للمنظومة الطبية الخاصة في العريش. اختر التخصص وشوف العيادات والصيدليات والمعامل على خريطة العريش بأسمائها.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -217,6 +220,15 @@ footer .footbrand .www{color:var(--gold)}
     <p class="sub">عيادات وصيدليات ومعامل العريش على الخريطة بأسمائها. اختر التخصص، ودوس على الاسم عشان بياناته تظهر تحت.</p>
     <div class="emergency"><a href="tel:123">الإسعاف 123</a><a class="alt" href="tel:15301">هيئة الدواء 15301</a></div>
   </header>
+
+
+  <div class="installbar" id="installBar"><span>ثبّت دكتووور على موبايلك ويشتغل من غير نت.</span><button type="button" id="installBtn">ثبّت التطبيق</button><button type="button" id="installHide">مش دلوقتي</button></div>
+
+  <section class="hases" id="hases" aria-label="حاسس بإيه؟">
+    <h2>حاسس بإيه؟</h2>
+    <p class="sub">احكي بصوتك أو اختار، وهنوجهك لطبيب في التخصص المناسب. لا تشخيص ولا علاج.</p>
+    <div class="hases-body"></div>
+  </section>
 
   <div class="mapbox" id="mapbox" tabindex="0" role="application"
        aria-label="خريطة العريش — اسحب للتجول، قرّب بإصبعين أو بزرّي الزوم، ودوس على اسم مكان لعرض بياناته تحت الخريطة">
@@ -1195,5 +1207,6 @@ document.getElementById("navCats").addEventListener("click",function(){
 fitArish(false);
 render();
 </script>
+<script src="hases.js" defer></script>
 </body>
 </html>
