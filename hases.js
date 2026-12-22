@@ -14,16 +14,23 @@ var CONFIG = {
 };
 
 /* ---------- قاموس أسماء مصرية شائعة لاستنتاج الجنس ---------- */
-var MALE = 'محمد أحمد محمود مصطفى إبراهيم علي حسن حسين خالد عمرو عمر يوسف كريم طارق سامح وليد أشرف أيمن هاني شريف ماجد عادل سعيد رمضان جمال صلاح ناصر فادي رامي باسم تامر حسام علاء بهاء وائل إسلام عبد الرحمن عبد الله السيد فتحي رضوان شعبان جمعة خميس سيد زكريا يحيى إسماعيل موسى عيسى حمزة زياد آدم ياسين سيف مالك بلال أنس معاذ عثمان بلال'.split(' ');
-var FEMALE = 'فاطمة مريم عائشة خديجة زينب هبة منى سارة نورهان دينا رنا هالة إيمان أسماء دعاء شيماء آية ندى ياسمين مروة سمر رشا غادة لمى فرح ملك حبيبة جنة رقية سلمى هدى أمل وفاء صفاء هناء سناء علاء الدين'.split(' ');
-var AMBIG = ['نور','إيمان','رضا','عصام','أمل','صباح','إسلام','جهاد','وسام','رشاد'];
+var MALE = 'أسامة محمد أحمد محمود مصطفى إبراهيم علي حسن حسين خالد عمرو عمر يوسف كريم طارق سامح وليد أشرف أيمن هاني شريف ماجد عادل سعيد رمضان جمال صلاح ناصر فادي رامي باسم تامر حسام علاء بهاء وائل السيد فتحي رضوان شعبان جمعة خميس سيد زكريا يحيى إسماعيل موسى عيسى حمزة زياد آدم ياسين سيف مالك بلال أنس معاذ عثمان مروان حاتم هشام عماد عاطف عزت عصمت سامي سامر ساهر سعد سلامة سلطان سلمان سليم سليمان سمير سميح سهيل شاكر شوقي صابر صادق صالح صبري صبحي صفوت ضياء طاهر طلعت عابد عارف عاصم عباس عبده عدلي عرفات عزمي عزيز عطا عطية علام عمار عمران عنتر عواد عوض عوني عياد عيد غازي غانم غريب غسان فارس فاروق فاضل فايز فتوح فخري فرج فرحات فريد فؤاد فوزي فيصل قاسم قدري كامل كرم كمال لطفي لؤي ماهر مجدي محسن محفوظ مختار مدحت مراد مرسي مسعد مسعود مشعل مصلح مطاوع معتز معتصم معمر معوض مغاوري مقبل مكرم ممدوح منتصر منصور منير مهدي مهنا مؤمن ميثم ناجي نادر ناصف نافع نايف نبيل نبيه نجاتي نجم نجيب نديم نزار نسيم نشأت نصر نصري نضال نعمان نعيم نفيس نمير نهاد نوار نواف نوفل نيازي هادي هاشم هجرس هداية هيثم هيكل واثق واجد واصل وافي والي ياسر يزيد يعقوب يونس'.split(' ');
+var FEMALE = 'فاطمة مريم عائشة خديجة زينب هبة منى سارة نورهان دينا رنا هالة أسماء دعاء شيماء آية ندى ياسمين مروة سمر رشا غادة لمى فرح ملك حبيبة جنة رقية سلمى هدى وفاء صفاء هناء سناء نادية سامية راوية شادية نجلاء إسراء إلهام إنعام إنصاف انشراح انتصار إحسان إخلاص اعتماد افتخار إقبال إكرام أماني أمنية أمينة أميرة أنوار أنهار أنيسة ناهد نبيلة نجاة نجوى نرجس نردين نرفانا نرفين نبيهة ندية'.split(' ');
+var AMBIG = ['نور','إيمان','رضا','عصام','أمل','صباح','إسلام','جهاد','وسام','رشاد','نعمة','سعادة','سلام','حياة','دنيا','روح'];
+function normalizeName(name){
+  var first = String(name||'').trim().split(/\s+/)[0] || '';
+  return first.replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة$/,'ه');
+}
+var MALE_N = MALE.map(normalizeName), FEMALE_N = FEMALE.map(normalizeName), AMBIG_N = AMBIG.map(normalizeName);
 function inferGender(name){
   if(!name) return null;
-  var first = String(name).trim().split(/\s+/)[0].replace(/[ً-ٟ]/g,'');
-  if(AMBIG.indexOf(first) >= 0) return null;
-  if(MALE.indexOf(first) >= 0) return 'm';
-  if(FEMALE.indexOf(first) >= 0) return 'f';
-  if(/ة$/.test(first)) return 'f';
+  var raw = String(name).trim();
+  if(/^عبد\s/.test(raw) || /^أبو\s/.test(raw) || /^ابو\s/.test(raw)) return 'm';
+  var first = normalizeName(raw);
+  if(AMBIG_N.indexOf(first) >= 0) return null;
+  if(MALE_N.indexOf(first) >= 0) return 'm';
+  if(FEMALE_N.indexOf(first) >= 0) return 'f';
+  if(/ه$/.test(first) && first.length > 2) return 'f';
   return null;
 }
 
@@ -179,12 +186,13 @@ skin:{label:'جلد', spec:'جلدية', qs:[
   Q('فيه جرح مش بيلم أو خُراج؟',[O('أيوه',{spec:'جراحة عامة',w:3,urg:2}),O('لا')])
 ]},
 psych:{label:'نفسية', spec:'نفسية', qs:[
-  /* PHQ-2 / GAD-2 كوحدة قصيرة: آخر أسبوعين */
-  Q('في آخر أسبوعين، حسّيت إنك مكتئب أو يائس؟',[O('أبدًا',{w:0}),O('أيام قليلة',{w:1}),O('أكتر من نص الأيام',{w:2}),O('تقريبًا كل يوم',{w:3})]),
-  Q('في آخر أسبوعين، فقدت الاهتمام أو المتعة بالحاجات اللي كنت بتحبها؟',[O('أبدًا',{w:0}),O('أيام قليلة',{w:1}),O('أكتر من نص الأيام',{w:2}),O('تقريبًا كل يوم',{w:3})]),
-  Q('في آخر أسبوعين، حسّيت بقلق وتوتر ومش قادر تهدى؟',[O('أبدًا',{w:0}),O('أيام قليلة',{w:1}),O('أكتر من نص الأيام',{w:2}),O('تقريبًا كل يوم',{w:3})]),
-  Q('في آخر أسبوعين، القلق منعك من النوم أو التركيز؟',[O('أبدًا',{w:0}),O('أيام قليلة',{w:1}),O('أكتر من نص الأيام',{w:2}),O('تقريبًا كل يوم',{w:3})]),
-  Q('جت لك أفكار تؤذي نفسك؟',[O('أيوه',{red:'أفكار إيذاء النفس'}),O('لا')])
+  /* PHQ-2 / GAD-2 بصياغات مصرية متنوعة + تأثير + بوابة إيذاء نفس */
+  Q('خلينا نتكلم عن آخر أسبوعين على بعضهم. مزاجك كان واقع أو حاسس بيأس؟',[O('لا، مزاجي تمام',{w:0,sub:'phq'}),O('أيام قليلة',{w:1,sub:'phq'}),O('أكتر من نص الأيام',{w:2,sub:'phq'}),O('تقريبًا كل يوم',{w:3,sub:'phq'})]),
+  Q('والحاجات اللي كنت بتحبها، لسه بتفرحك ولا بقت عادية؟',[O('لسه بتفرحني',{w:0,sub:'phq'}),O('أقل شوية من الأول',{w:1,sub:'phq'}),O('أغلب الوقت لا',{w:2,sub:'phq'}),O('خالص، مفيش حاجة بتفرحني',{w:3,sub:'phq'})]),
+  Q('القلق والتوتر أخبارهم إيه؟ بتعرف تهدى ولا دماغك شغالة على طول؟',[O('بهدى عادي',{w:0,sub:'gad'}),O('أحيانًا بقلق',{w:1,sub:'gad'}),O('قلقان أغلب الوقت',{w:2,sub:'gad'}),O('مش بعرف أهدى خالص',{w:3,sub:'gad'})]),
+  Q('ونومك وتركيزك، القلق مأثر عليهم؟',[O('لا، نومي وتركيزي تمام',{w:0,sub:'gad'}),O('شوية',{w:1,sub:'gad'}),O('مأثر جامد',{w:2,sub:'gad'}),O('مش بنام ولا بركز',{w:3,sub:'gad'})]),
+  Q('والإحساس ده مأثر على شغلك وحياتك اليومية قد إيه؟',[O('مش مأثر',{w:0,sub:'impact'}),O('مأثر شوية',{w:1,sub:'impact'}),O('مأثر جامد وموقف حياتي',{w:2,sub:'impact'})]),
+  Q('سؤال مهم ولازم أسأله: جت لك أفكار تؤذي نفسك؟',[O('أيوه',{red:'أفكار إيذاء النفس'}),O('لا')])
 ]},
 women:{label:'نساء', spec:'نساء وتوليد', qs:[
   Q('فيه نزيف شديد أو وجع بطن شديد جدًا؟',[O('أيوه',{red:'نزيف أو ألم شديد عند سيدة'}),O('لا')]),
@@ -205,7 +213,7 @@ general:{label:'تعب عام', spec:'باطنة', qs:[
   Q('خسيت من غير ما تقصد، أو السخونية بترجع؟',[O('أيوه',{spec:'باطنة',w:4,urg:2}),O('لا')]),
   Q('بتعطش كتير وبتفك مية كتير وبتقوم بالليل؟',[O('أيوه',{spec:'باطنة',w:3,urg:1}),O('لا')]),
   Q('التعب معاه نهجان أو خفقان؟',[O('أيوه',{spec:'قلب',w:3,urg:2}),O('لا')]),
-  Q('نومك ومزاجك ملخبطين بقالهم فترة؟',[O('أيوه',{spec:'نفسية',w:2,urg:1}),O('لا')])
+  Q('نومك ومزاجك ملخبطين بقالهم فترة؟',[O('أيوه'),O('لا')])
 ]}
 };
 var COMPLAINTS = [
@@ -218,18 +226,22 @@ var COMPLAINTS = [
 /* حسم النتيجة من إجابات فرع: تخصص + استعجال */
 function decide(branch, answers){
   var tree = TREES[branch]; if(!tree) return null;
-  var scores = {}, urg = 1, psychScore = 0;
+  var scores = {}, urg = 1, psychScore = 0, phq = 0, gad = 0;
   answers.forEach(function(a){
     if(a.red) return;
-    if(branch === 'psych' && typeof a.w === 'number') psychScore += a.w;
+    if(branch === 'psych' && typeof a.w === 'number'){
+      psychScore += a.w;
+      if(a.sub === 'phq') phq += a.w;
+      if(a.sub === 'gad') gad += a.w;
+    }
     if(a.spec){ scores[a.spec] = (scores[a.spec]||0) + (a.w||1); }
     if(a.urg && a.urg > urg) urg = a.urg;
   });
   var spec = null, best = 0;
   Object.keys(scores).forEach(function(k){ if(scores[k] > best){ best = scores[k]; spec = k; } });
-  if(branch === 'psych'){ urg = psychScore >= 6 ? 2 : 1; spec = psychScore >= 3 ? 'نفسية' : null; }
+  if(branch === 'psych'){ urg = (phq + gad) >= 9 ? 2 : 1; spec = (phq >= 3 || gad >= 3) ? 'نفسية' : null; }
   /* كل الإجابات نفي/بلا وزن: لا تخصص افتراضي، النتيجة تطمين */
-  return {spec: spec, urg: spec ? urg : 0, psychScore: psychScore, none: !spec};
+  return {spec: spec, urg: spec ? urg : 0, psychScore: psychScore, phq: phq, gad: gad, none: !spec};
 }
 var URG_TXT = {3:'فورًا', 2:'النهاردة', 1:'في أقرب وقت'};
 
@@ -378,140 +390,142 @@ function pickVoice(voices){
       || voices[0];
 }
 
-/* خريطة مقاطع audio-sprite.mp3: ملف واحد مجمّع من 130 ملفًا أصليًا
-   بفواصل صمت 0.35 ثانية بين المقاطع. start/duration بالثواني. */
-var AUDIO_SPRITE_DURATION = 579.076;
+/* خريطة مقاطع audio-sprite.mp3: ملف واحد مجمّع من 131 مقطعًا بصوت نسائي لبناني،
+   هوامش صمت 0.45 ثانية قبل كل مقطع و0.65 بعده حتى لا يُقطع أول/آخر كلمة عند القفز.
+   start/duration بالثواني وتشمل الهوامش. */
+var AUDIO_SPRITE_DURATION = 683.847;
 var AUDIO_MAP = {
-'age':{start:0.3,duration:2.504},
-'alf':{start:3.154,duration:1.224},
-'banned':{start:4.728,duration:4.344},
-'complaint':{start:9.422,duration:6.824},
-'complaint_f':{start:16.596,duration:6.904},
-'gender':{start:23.85,duration:2.784},
-'heard':{start:26.984,duration:7.024},
-'history':{start:34.358,duration:8.224},
-'history_f':{start:42.932,duration:8.384},
-'joke':{start:51.666,duration:4.424},
-'later':{start:56.44,duration:1.664},
-'name':{start:58.454,duration:3.544},
-'need':{start:62.348,duration:1.784},
-'need_f':{start:64.482,duration:2.504},
-'prefix_abdomen':{start:67.336,duration:2.064},
-'prefix_back':{start:69.75,duration:2.184},
-'prefix_bleed':{start:72.283,duration:1.624},
-'prefix_breath':{start:74.257,duration:1.824},
-'prefix_chest':{start:76.431,duration:1.864},
-'prefix_child':{start:78.645,duration:1.544},
-'prefix_eye':{start:80.539,duration:1.424},
-'prefix_fever':{start:82.313,duration:2.944},
-'prefix_general':{start:85.607,duration:1.864},
-'prefix_headache':{start:87.821,duration:1.344},
-'prefix_psych':{start:89.515,duration:1.584},
-'prefix_skin':{start:91.449,duration:1.584},
-'prefix_urinary':{start:93.383,duration:2.504},
-'prefix_weak':{start:96.237,duration:2.904},
-'prefix_women':{start:99.491,duration:1.504},
-'pregnant':{start:101.345,duration:0.744},
-'q_abdomen_0':{start:102.439,duration:6.944},
-'q_abdomen_1':{start:109.733,duration:4.304},
-'q_abdomen_2':{start:114.387,duration:2.544},
-'q_abdomen_3':{start:117.281,duration:3.424},
-'q_abdomen_4':{start:121.055,duration:2.864},
-'q_abdomen_5':{start:124.269,duration:4.664},
-'q_back_0':{start:129.283,duration:8.304},
-'q_back_1':{start:137.937,duration:4.104},
-'q_back_2':{start:142.391,duration:3.984},
-'q_back_3':{start:146.725,duration:5.224},
-'q_back_4':{start:152.299,duration:5.384},
-'q_bleed_0':{start:158.033,duration:5.224},
-'q_bleed_1':{start:163.607,duration:1.504},
-'q_bleed_2':{start:165.461,duration:4.024},
-'q_breath_0':{start:169.835,duration:4.344},
-'q_breath_1':{start:174.529,duration:5.944},
-'q_breath_2':{start:180.823,duration:4.344},
-'q_breath_3':{start:185.517,duration:3.184},
-'q_breath_4':{start:189.05,duration:6.824},
-'q_breath_5':{start:196.224,duration:4.384},
-'q_chest_0':{start:200.958,duration:5.944},
-'q_chest_1':{start:207.252,duration:5.704},
-'q_chest_2':{start:213.306,duration:2.864},
-'q_chest_3':{start:216.52,duration:4.504},
-'q_chest_4':{start:221.374,duration:3.584},
-'q_chest_5':{start:225.308,duration:4.344},
-'q_child_0':{start:230.002,duration:6.024},
-'q_child_1':{start:236.376,duration:5.904},
-'q_child_2':{start:242.63,duration:4.584},
-'q_child_3':{start:247.564,duration:5.304},
-'q_child_4':{start:253.218,duration:4.184},
-'q_child_5':{start:257.752,duration:3.184},
-'q_eye_0':{start:261.286,duration:4.304},
-'q_eye_1':{start:265.94,duration:5.184},
-'q_eye_2':{start:271.474,duration:3.784},
-'q_eye_3':{start:275.608,duration:5.264},
-'q_fever_0':{start:281.222,duration:5.544},
-'q_fever_1':{start:287.116,duration:6.624},
-'q_fever_2':{start:294.09,duration:4.024},
-'q_fever_3':{start:298.464,duration:4.344},
-'q_fever_4':{start:303.158,duration:4.544},
-'q_general_0':{start:308.052,duration:4.464},
-'q_general_1':{start:312.866,duration:4.944},
-'q_general_2':{start:318.16,duration:3.424},
-'q_general_3':{start:321.934,duration:3.944},
-'q_headache_0':{start:326.228,duration:5.584},
-'q_headache_1':{start:332.162,duration:8.224},
-'q_headache_2':{start:340.736,duration:4.904},
-'q_headache_3':{start:345.99,duration:3.544},
-'q_headache_4':{start:349.883,duration:5.064},
-'q_headache_5':{start:355.297,duration:4.224},
-'q_psych_0':{start:359.871,duration:5.544},
-'q_psych_1':{start:365.765,duration:6.184},
-'q_psych_2':{start:372.299,duration:5.864},
-'q_psych_3':{start:378.513,duration:5.744},
-'q_psych_4':{start:384.607,duration:3.144},
-'q_skin_0':{start:388.101,duration:5.664},
-'q_skin_1':{start:394.115,duration:4.584},
-'q_skin_2':{start:399.049,duration:4.504},
-'q_skin_3':{start:403.903,duration:3.224},
-'q_urinary_0':{start:407.477,duration:4.344},
-'q_urinary_1':{start:412.171,duration:5.624},
-'q_urinary_2':{start:418.145,duration:5.584},
-'q_urinary_3':{start:424.079,duration:5.904},
-'q_urinary_4':{start:430.333,duration:4.264},
-'q_urinary_5':{start:434.947,duration:4.064},
-'q_weak_0':{start:439.361,duration:4.784},
-'q_weak_1':{start:444.495,duration:4.504},
-'q_weak_2':{start:449.349,duration:5.824},
-'q_weak_3':{start:455.523,duration:3.544},
-'q_weak_4':{start:459.417,duration:5.544},
-'q_women_0':{start:465.311,duration:4.784},
-'q_women_1':{start:470.445,duration:0.784},
-'q_women_2':{start:471.579,duration:4.784},
-'q_women_3':{start:476.713,duration:5.184},
-'q_women_4':{start:482.247,duration:4.264},
-'queue':{start:486.861,duration:3.264},
-'reassure':{start:490.475,duration:13.184},
-'reassure_f':{start:504.009,duration:13.344},
-'red':{start:517.703,duration:8.664},
-'red_f':{start:526.717,duration:8.824},
-'spec_0':{start:535.89,duration:2.304},
-'spec_1':{start:538.544,duration:1.704},
-'spec_10':{start:540.598,duration:1.624},
-'spec_11':{start:542.572,duration:1.624},
-'spec_12':{start:544.546,duration:2.584},
-'spec_13':{start:547.48,duration:1.504},
-'spec_2':{start:549.334,duration:1.464},
-'spec_3':{start:551.148,duration:3.464},
-'spec_4':{start:554.962,duration:1.344},
-'spec_5':{start:556.656,duration:1.384},
-'spec_6':{start:558.39,duration:2.264},
-'spec_7':{start:561.004,duration:2.144},
-'spec_8':{start:563.498,duration:1.144},
-'spec_9':{start:564.992,duration:1.464},
-'urg1':{start:566.806,duration:2.144},
-'urg2':{start:569.3,duration:1.024},
-'urg3':{start:570.674,duration:0.784},
-'who':{start:571.808,duration:3.304},
-'who_f':{start:575.462,duration:3.264}
+'age':{start:0.0,duration:2.849},
+'alf':{start:2.849,duration:2.327},
+'banned':{start:5.176,duration:5.066},
+'complaint':{start:10.242,duration:7.719},
+'complaint_f':{start:17.961,duration:7.675},
+'gender':{start:25.636,duration:6.023},
+'heard':{start:31.659,duration:8.371},
+'history':{start:40.03,duration:9.936},
+'history_f':{start:49.966,duration:9.979},
+'joke':{start:59.945,duration:5.762},
+'later':{start:65.707,duration:2.632},
+'name':{start:68.338,duration:4.371},
+'need':{start:72.709,duration:2.892},
+'need_f':{start:75.602,duration:3.066},
+'prefix_abdomen':{start:78.668,duration:2.979},
+'prefix_back':{start:81.647,duration:3.11},
+'prefix_bleed':{start:84.757,duration:2.762},
+'prefix_breath':{start:87.519,duration:3.11},
+'prefix_chest':{start:90.629,duration:2.979},
+'prefix_child':{start:93.608,duration:2.458},
+'prefix_eye':{start:96.066,duration:2.371},
+'prefix_fever':{start:98.437,duration:3.936},
+'prefix_general':{start:102.372,duration:3.066},
+'prefix_headache':{start:105.439,duration:2.762},
+'prefix_psych':{start:108.201,duration:2.979},
+'prefix_skin':{start:111.18,duration:2.632},
+'prefix_urinary':{start:113.812,duration:3.284},
+'prefix_weak':{start:117.095,duration:3.762},
+'prefix_women':{start:120.857,duration:2.719},
+'pregnant':{start:123.576,duration:1.892},
+'q_abdomen_0':{start:125.468,duration:7.545},
+'q_abdomen_1':{start:133.013,duration:5.632},
+'q_abdomen_2':{start:138.644,duration:3.675},
+'q_abdomen_3':{start:142.32,duration:4.805},
+'q_abdomen_4':{start:147.125,duration:3.979},
+'q_abdomen_5':{start:151.104,duration:6.11},
+'q_back_0':{start:157.214,duration:9.327},
+'q_back_1':{start:166.541,duration:4.719},
+'q_back_2':{start:171.26,duration:5.24},
+'q_back_3':{start:176.5,duration:5.762},
+'q_back_4':{start:182.262,duration:6.805},
+'q_bleed_0':{start:189.068,duration:6.284},
+'q_bleed_1':{start:195.351,duration:3.24},
+'q_bleed_2':{start:198.592,duration:5.458},
+'q_breath_0':{start:204.049,duration:5.849},
+'q_breath_1':{start:209.898,duration:6.458},
+'q_breath_2':{start:216.356,duration:5.284},
+'q_breath_3':{start:221.639,duration:4.327},
+'q_breath_4':{start:225.967,duration:7.327},
+'q_breath_5':{start:233.294,duration:5.632},
+'q_chest_0':{start:238.925,duration:6.849},
+'q_chest_1':{start:245.774,duration:6.327},
+'q_chest_2':{start:252.102,duration:4.153},
+'q_chest_3':{start:256.255,duration:5.545},
+'q_chest_4':{start:261.799,duration:4.371},
+'q_chest_5':{start:266.17,duration:5.675},
+'q_child_0':{start:271.845,duration:6.892},
+'q_child_1':{start:278.738,duration:6.849},
+'q_child_2':{start:285.587,duration:5.762},
+'q_child_3':{start:291.349,duration:6.284},
+'q_child_4':{start:297.632,duration:4.979},
+'q_child_5':{start:302.612,duration:4.545},
+'q_eye_0':{start:307.156,duration:5.719},
+'q_eye_1':{start:312.875,duration:6.719},
+'q_eye_2':{start:319.593,duration:4.936},
+'q_eye_3':{start:324.529,duration:5.849},
+'q_fever_0':{start:330.378,duration:6.936},
+'q_fever_1':{start:337.314,duration:7.719},
+'q_fever_2':{start:345.032,duration:5.414},
+'q_fever_3':{start:350.447,duration:4.632},
+'q_fever_4':{start:355.078,duration:5.979},
+'q_general_0':{start:361.058,duration:5.11},
+'q_general_1':{start:366.167,duration:5.545},
+'q_general_2':{start:371.712,duration:4.805},
+'q_general_3':{start:376.517,duration:5.284},
+'q_headache_0':{start:381.801,duration:6.11},
+'q_headache_1':{start:387.911,duration:9.545},
+'q_headache_2':{start:397.456,duration:6.197},
+'q_headache_3':{start:403.652,duration:4.936},
+'q_headache_4':{start:408.588,duration:5.892},
+'q_headache_5':{start:414.481,duration:5.719},
+'q_psych_0':{start:420.199,duration:8.545},
+'q_psych_1':{start:428.744,duration:6.11},
+'q_psych_2':{start:434.854,duration:7.501},
+'q_psych_3':{start:442.355,duration:5.153},
+'q_psych_4':{start:447.508,duration:6.371},
+'q_psych_5':{start:453.879,duration:6.023},
+'q_skin_0':{start:459.902,duration:6.632},
+'q_skin_1':{start:466.533,duration:5.805},
+'q_skin_2':{start:472.339,duration:5.762},
+'q_skin_3':{start:478.101,duration:4.066},
+'q_urinary_0':{start:482.167,duration:4.545},
+'q_urinary_1':{start:486.711,duration:6.414},
+'q_urinary_2':{start:493.126,duration:6.849},
+'q_urinary_3':{start:499.975,duration:7.414},
+'q_urinary_4':{start:507.389,duration:5.023},
+'q_urinary_5':{start:512.412,duration:5.545},
+'q_weak_0':{start:517.956,duration:6.284},
+'q_weak_1':{start:524.24,duration:5.458},
+'q_weak_2':{start:529.698,duration:6.371},
+'q_weak_3':{start:536.068,duration:4.414},
+'q_weak_4':{start:540.482,duration:6.414},
+'q_women_0':{start:546.897,duration:6.153},
+'q_women_1':{start:553.05,duration:1.892},
+'q_women_2':{start:554.942,duration:6.023},
+'q_women_3':{start:560.965,duration:6.284},
+'q_women_4':{start:567.249,duration:5.675},
+'queue':{start:572.924,duration:4.414},
+'reassure':{start:577.338,duration:14.066},
+'reassure_f':{start:591.404,duration:13.371},
+'red':{start:604.775,duration:10.371},
+'red_f':{start:615.146,duration:10.371},
+'spec_0':{start:625.516,duration:3.762},
+'spec_1':{start:629.278,duration:2.588},
+'spec_10':{start:631.866,duration:2.849},
+'spec_11':{start:634.715,duration:2.632},
+'spec_12':{start:637.347,duration:3.414},
+'spec_13':{start:640.761,duration:2.501},
+'spec_2':{start:643.262,duration:2.588},
+'spec_3':{start:645.85,duration:4.197},
+'spec_4':{start:650.047,duration:2.719},
+'spec_5':{start:652.766,duration:2.588},
+'spec_6':{start:655.354,duration:3.066},
+'spec_7':{start:658.42,duration:3.371},
+'spec_8':{start:661.791,duration:2.719},
+'spec_9':{start:664.509,duration:2.588},
+'urg1':{start:667.097,duration:3.327},
+'urg2':{start:670.424,duration:2.414},
+'urg3':{start:672.839,duration:1.892},
+'who':{start:674.731,duration:4.588},
+'who_f':{start:679.319,duration:4.501},
 };
 
 /* تصدير للاختبار في Node */
@@ -613,7 +627,7 @@ function speakText(txt, force){
 
 /* ---------- صوتيات جاهزة: لا اعتماد على نطق المتصفح ----------
    كل الأسئلة والرسائل الثابتة مقاطع داخل ملف واحد audio-sprite.mp3
-   (مجمّع من 130 ملفًا أصليًا) وخريطتها AUDIO_MAP: {key:{start,duration}}.
+   (مجمّع من 131 مقطعًا بصوت نسائي لبناني) وخريطتها AUDIO_MAP: {key:{start,duration}}.
    التشغيل: عنصر Audio واحد، قفز بـcurrentTime لبداية المقطع وإيقاف
    عند نهايته، والتسلسل يقفز للمقطع التالي دون إيقاف بينهما.
    speechSynthesis احتياطي للنصوص الديناميكية فقط (الاسم). */
@@ -825,9 +839,9 @@ function afterName(){
 }
 function stepGender(){
   S.step = 'gender';
-  render('<div class="q">عشان الأسئلة تبقى على قدك: راجل ولا ست؟</div>' +
+  render('<div class="q">عشان الأسئلة تبقى مناسبة لحضرتك، حضرتك راجل ولا ست؟</div>' +
     '<div class="opts"><button type="button" class="opt" data-g="m">راجل</button><button type="button" class="opt" data-g="f">ست</button></div>' + inputRow());
-  speakKey('gender','راجل ولا ست؟');
+  speakKey('gender','عشان الأسئلة تبقى مناسبة لحضرتك، حضرتك راجل ولا ست؟');
   body.querySelectorAll('[data-g]').forEach(function(b){ b.onclick = function(){ S.gender = b.getAttribute('data-g'); stepWho(); }; });
   wireInput(function(v){ S.gender = /ست|انثى|أنثى|بنت|مدام/.test(v) ? 'f' : 'm'; stepWho(); });
 }
@@ -1034,7 +1048,7 @@ function showResult(){
   }
   var who = S.name ? ' يا ' + esc(S.name) : '';
   var extra = '';
-  if(d.spec === 'نفسية') extra = '<p class="note">تخصص النفسية في الدليل محدود حاليًا؛ لو ما لقيتش مناسب، طبيب باطنة يقدر يبدأ معاك ويحولك.</p>';
+  if(d.spec === 'نفسية') extra = '<p class="note">بصراحة: الدليل ما فيهوش طبيب نفسي مسجل في العريش لحد دلوقتي. أقرب بداية عملية طبيب باطنة يقدر يقيم ويحولك للمكان المناسب، وده مش بديل عن الطبيب النفسي.</p>';
   if(S.branches.indexOf('psych') >= 0){
     var ps = decide('psych', S.answersByBranch.psych || []).psychScore;
     if(ps <= 2) extra += '<p class="note">خد وقتك في الراحة والنوم، ولو الإحساس زاد أو طول، راجع طبيب. ولو جت لك أفكار تؤذي نفسك في أي وقت، اتصل بالإسعاف 123 فورًا.</p>';
@@ -1047,16 +1061,16 @@ function showResult(){
     }).join('') + '</div>';
   }
   render('<div class="result">ألف سلامة' + who + '.. ' + g('انت محتاج','انتي محتاجة') + ' طبيب ' + esc(d.spec) + ' ' + URG_TXT[d.urg] + '.</div>' + extra + laterHtml +
-    '<div class="row"><button type="button" class="primary" id="hShow">شوف أطباء ' + esc(d.spec) + ' على الخريطة</button>' +
+    '<div class="row"><button type="button" class="primary" id="hShow">' + (d.spec === 'نفسية' ? 'شوف أطباء باطنة على الخريطة كبداية وتحويل' : 'شوف أطباء ' + esc(d.spec) + ' على الخريطة') + '</button>' +
      '<button type="button" class="ghost" id="hAgain">ابدأ من الأول</button></div>' + replayRow() + summaryHtml());
   var keys = ['alf', fem()?'need_f':'need', SPEC_AUDIO[d.spec], 'urg' + d.urg];
   r.later.forEach(function(x){ keys.push('later', SPEC_AUDIO[x.spec], 'urg' + x.urg); });
   wireReplay(); speakSeq(keys, 'ألف سلامة' + (S.name ? ' يا ' + S.name : '') + '. ' + g('انت محتاج','انتي محتاجة') + ' طبيب ' + d.spec + ' ' + URG_TXT[d.urg]);
   wireSummary();
   document.getElementById('hAgain').onclick = showStart;
-  document.getElementById('hShow').onclick = function(){ showSpecialty(d.spec); };
+  document.getElementById('hShow').onclick = function(){ showSpecialty(d.spec === 'نفسية' ? 'باطنة' : d.spec); };
   body.querySelectorAll('[data-later]').forEach(function(b){
-    b.onclick = function(){ showSpecialty(r.later[+b.getAttribute('data-later')].spec); };
+    b.onclick = function(){ var sp = r.later[+b.getAttribute('data-later')].spec; showSpecialty(sp === 'نفسية' ? 'باطنة' : sp); };
   });
 }
 function cleanDisplay(t){ return String(t).replace(/الصنانة|صنانة/g,'المية'); }
@@ -1097,8 +1111,8 @@ function showSpecialty(spec){
   }
 }
 function showBanned(){
-  if(S) speakKey('banned','أنا آسف. فيه ناس غيرك محتاجين الخدمة دي.');
-  render('<div class="alert">أنا آسف.. فيه ناس غيرك محتاجين الخدمة دي.</div>' +
+  if(S) speakKey('banned','أنا آسفة.. فيه ناس غيرك محتاجين الخدمة دي.');
+  render('<div class="alert">أنا آسفة.. فيه ناس غيرك محتاجين الخدمة دي.</div>' +
     '<p class="note">قسم «حاسس بإيه؟» متوقف على الجهاز ده. الدليل والخريطة شغالين عادي، ولو الحالة خطيرة اتصل بالإسعاف 123.</p>' + replayRow());
   wireReplay();
 }

@@ -1,7 +1,7 @@
 /* دكتووور — service worker: الصفحة والبيانات أوفلاين.
    الصوتيات كلها في ملف واحد audio-sprite.mp3 يُخزّن في الكاش المسبق
    حتى يعمل «حاسس بإيه؟» بصوته كاملًا دون نت بعد أول زيارة. */
-const CACHE = 'doctooor-v6';
+const CACHE = 'doctooor-v8';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './hases.css', './hases.js', './audio-sprite.mp3',
