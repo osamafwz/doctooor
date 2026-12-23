@@ -229,16 +229,9 @@ footer .footbrand .www{color:var(--gold)}
   <div class="installbar" id="installBar"><span>ثبّت دكتووور على موبايلك ويشتغل من غير نت.</span><button type="button" id="installBtn">ثبّت التطبيق</button><button type="button" id="installHide">مش دلوقتي</button></div>
 
   <div class="mapbox" id="mapbox" tabindex="0" role="application"
-       aria-label="خريطة العريش — اسحب للتجول، قرّب بإصبعين أو بزرّي الزوم، ودوس على اسم مكان لعرض بياناته تحت الخريطة">
+       aria-label="خريطة العريش — اسحب للتجول، قرّب بإصبعين، ودوس على اسم مكان لعرض بياناته تحت الخريطة">
     <div id="leafletMap" aria-label="خريطة العريش التفاعلية"></div>
-    <div class="mapzoom">
-      <button type="button" id="zoomIn" aria-label="تقريب الخريطة">+</button>
-      <button type="button" id="zoomOut" aria-label="إبعاد الخريطة">−</button>
-    </div>
-    <button type="button" id="mapFit">وسط العريش</button>
-    <div class="mapnote" id="mapNote">خريطة العريش فاضية — اختار التخصص من القائمة تحتها</div>
   </div>
-  <p class="mapattrib">Tiles © Esri — Source: Esri, HERE, Garmin, © OpenStreetMap contributors</p>
 
   <section class="controls" id="controls" aria-label="اختيار التخصص والبحث">
     <label class="catlabel" for="catSel">اختار التخصص</label>
@@ -269,6 +262,7 @@ footer .footbrand .www{color:var(--gold)}
     <p class="footbrand">دكت<span class="www">ووو</span>ر</p>
     <p><b>عن البيانات:</b> بيانات الدليل اتجمعت واتحدّثت في 22 ديسمبر 2026 من كل مصدر صالح قدرنا نوصل ليه: خرائط الأماكن، وصفحات العيادات والمراكز والصيدليات نفسها على فيسبوك وإنستجرام، وأدلة الأطباء والمنشآت الطبية العامة (دكاترة العريش، دكتور يونيو، دواء جيت، يلوبيدجز مصر، هيلث إيجي، دكتورك، أطلس الأطباء)، وسجل تراخيص المنشآت الطبية غير الحكومية بوزارة الصحة لما ظهر. استبعدنا مستشفيات الحكومة ونتائج «شارع العريش» في الهرم وفيصل وأماكن خارج مدينة العريش. كل مكان له عنوان محطوط على الخريطة بإحداثياته: اللي موقعه مؤكد من خرائط الأماكن بدبوسه الدقيق، واللي عنوانه وصفي (بجوار أو أمام أو أعلى علامة مميزة) محطوط عند العلامة المذكورة في عنوانه ومكتوب عليه «الموقع تقريبي حسب العنوان»، وزر «على خريطة جوجل» وزر «الاتجاهات» بيفتحوا المكان باسمه وعنوانه في خرائط جوجل عشان توصل لبابه بالظبط. مكان واحد بس لسه من غير عنوان مؤكد داخل العريش، فبياناته بتظهر في «إظهار الجميع» تحت لحد ما يتراجع عنوانه. ولسه فيه أماكن تليفونها أو مواعيدها بيتراجع. المواعيد والتليفونات ممكن تتغير — اتصل بالمكان قبل ما تروح، خصوصًا لو المشوار بعيد أو الحالة مستعجلة.</p>
     <p>الحالات الطارئة مكانها الطوارئ فورًا: الإسعاف <b>123</b>، والخط الساخن لهيئة الدواء المصرية <b>15301</b>. الدليل ده للإرشاد والوصول بس، مش بديل عن استشارة الطبيب.</p>
+      <p class="mapcredit">الخريطة: Tiles © Esri — Source: Esri, HERE, Garmin, © OpenStreetMap contributors</p>
   </footer>
 </div>
 <nav class="bottomnav" aria-label="التنقل">
@@ -354,8 +348,7 @@ var lmap=null, clusterGroup=null, lastMapSig=null;
 var ARISH_CENTER=[31.1285,33.8000];
 function initMap(){
   if(typeof L==="undefined"){
-    document.getElementById("mapNote").textContent=
-      "الخريطة ما حملتش — اتأكد من الاتصال وحدّث الصفحة";
+    
     return;
   }
   lmap=L.map("leafletMap",{
@@ -417,12 +410,6 @@ function renderMarkers(list){
     clusterGroup.addLayer(m);
   });
 }
-document.getElementById("zoomIn").addEventListener("click",function(){
-  if(lmap) lmap.zoomIn(); });
-document.getElementById("zoomOut").addEventListener("click",function(){
-  if(lmap) lmap.zoomOut(); });
-document.getElementById("mapFit").addEventListener("click",function(){
-  fitArish(true); });
 initMap();
 
 /* ---------- اختيار التخصص والبحث ---------- */
@@ -518,7 +505,6 @@ function render(){
     :list.length+" مكان"+(onMap<list.length
       ?" — "+onMap+" منهم على الخريطة، والباقي لسه من غير موقع مؤكد وبيظهر في «إظهار الجميع»"
       :" على الخريطة بأسمائهم");
-  document.getElementById("mapNote").textContent=stageNote(list);
   var box=document.getElementById("results");
   var html="";
   if(!hasQuery()){
