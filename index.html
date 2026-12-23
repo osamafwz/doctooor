@@ -61,7 +61,7 @@ button{cursor:pointer}
 .brandmark{flex:0 0 auto;width:46px;height:46px;background:var(--sand);
   border-radius:50% 50% 50% 8px;transform:rotate(45deg);
   display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.28)}
-.brandmark svg{transform:rotate(-45deg)}
+.heroinstall{flex:0 0 auto;background:var(--sand);color:#073b42;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.28)}
 .brandplace{font-weight:600;color:#a9d3cb;font-size:.98rem}
 .wordmark{position:relative;z-index:1;margin:14px 0 0;font-family:var(--display);
   font-weight:800;font-size:clamp(3.4rem,17vw,4.9rem);line-height:1.15;color:#fff}
@@ -165,7 +165,9 @@ button{cursor:pointer}
 .act{min-height:54px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;
   padding:10px 12px;font-weight:700;text-decoration:none;font-size:.98rem;border:1.5px solid var(--line);
   background:var(--surface);color:var(--ink);text-align:center}
-.act.call{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.act.call{background:#5b7a80;border-color:#5b7a80;color:#fff}
+.act.call.is-open{background:#147a3d;border-color:#147a3d}
+.act.call.is-closed{background:#c62828;border-color:#c62828}
 .act.wa{border-color:var(--open);color:var(--open)}
 .act.dir{border-color:var(--gold);color:var(--gold)}
 .act.gmap{border-color:var(--teal);color:var(--teal)}
@@ -215,7 +217,7 @@ footer .footbrand .www{color:var(--gold)}
 <div class="wrap">
   <header class="hero">
     <div class="brandrow">
-      <span class="brandmark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#073b42" stroke-width="3.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
+      <button type="button" id="heroInstallBtn" class="heroinstall">حمّل التطبيق</button>
       <span class="brandplace">دليل العريش الطبي الخاص</span>
     </div>
     <h1 class="wordmark">دكت<span class="www">ووو</span>ر</h1>
@@ -264,7 +266,9 @@ footer .footbrand .www{color:var(--gold)}
     <p class="footbrand">دكت<span class="www">ووو</span>ر</p>
     <p><b>إزاي تستفيد من دكتووور؟</b> اختار التخصص من القائمة، وهتظهر لك الأماكن على الخريطة بأسمائها. دوس على أي مكان عشان تشوف عنوانه وتليفونه ومواعيده، واتصل بيه قبل ما تروح عشان تتأكد. ولو مش عارف تروح لأي تخصص، جرب «حاسس بإيه؟» وهيوجهك للتخصص المناسب.</p>
     <p>الحالات الطارئة مكانها الطوارئ فورًا: الإسعاف <b>123</b>، والخط الساخن لهيئة الدواء المصرية <b>15301</b>. الدليل للإرشاد والوصول بس، مش بديل عن استشارة الطبيب.</p>
-      <p class="mapcredit">الخريطة: Tiles © Esri — Source: Esri, HERE, Garmin, © OpenStreetMap contributors</p>
+      <p>لإضافة معلومات جديدة أو تعديل تليفون أو عنوان<br>د. أسامة فوزي : <a href="tel:+201090972468">01090972468</a></p>
+    <p dir="ltr" style="text-align:right">© Dr. Osama Fawzy</p>
+    <p class="mapcredit">الخريطة: Tiles © Esri — Source: Esri, HERE, Garmin, © OpenStreetMap contributors</p>
   </footer>
 </div>
 <nav class="bottomnav" aria-label="التنقل">
@@ -470,7 +474,7 @@ function rowHTML(p,revealed){
   var badge=p.open===true?'<span class="badge open">فاتح دلوقتي</span>'
     :p.open===false?'<span class="badge closed">مقفول دلوقتي</span>':"";
   var acts="";
-  if(p.phone) acts+='<a class="act call" href="tel:'+esc(p.phone)+'">اتصال '+esc(phoneDisplay(p.phone))+'</a>';
+  if(p.phone) acts+='<a class="act call'+(p.open===true?" is-open":p.open===false?" is-closed":"")+'" href="tel:'+esc(p.phone)+'">اتصال '+esc(phoneDisplay(p.phone))+'</a>';
   if(p.phone2) acts+='<a class="act" href="tel:'+esc(p.phone2)+'">'+esc(phoneDisplay(p.phone2))+'</a>';
   if(isMobile(p.phone)) acts+='<a class="act wa" target="_blank" rel="noopener" href="https://wa.me/'
     +p.phone.replace(/\D/g,"")+'">واتساب</a>';
@@ -607,5 +611,15 @@ fitArish(false);
 render();
 </script>
 <script src="hases.js" defer></script>
+<script>
+(function(){var deferred=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
+function install(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
+else{alert("لتحميل التطبيق: دوس على قائمة المتصفح (⋮) واختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».");}}
+var b=document.getElementById("heroInstallBtn");if(b)b.addEventListener("click",install);
+var b2=document.getElementById("installBtn");if(b2)b2.addEventListener("click",install);
+var h=document.getElementById("installHide");if(h)h.addEventListener("click",function(){document.getElementById("installBar").style.display="none";});
+})();
+</script>
 </body>
 </html>
