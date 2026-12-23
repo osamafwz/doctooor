@@ -2,10 +2,12 @@
    الصوتيات ملفات منفصلة audio/<key>.mp3 لكل سؤال/رسالة؛ تُخزّن
    في الكاش عند أول تشغيل (runtime cache) حتى تعمل أوفلاين بعدها،
    دون تثقيل التثبيت الأول بكل الملفات. */
-const CACHE = 'doctooor-v11';
+const CACHE = 'doctooor-v12';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './hases.css', './hases.js',
+  './vendor/leaflet.css', './vendor/MarkerCluster.css',
+  './vendor/leaflet.js', './vendor/leaflet.markercluster.js',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'
 ];
