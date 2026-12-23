@@ -600,7 +600,7 @@ render();
 <script>
 (function(){var deferred=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;});
-function install(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});return;}
+function install(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
 var html='<!doctype html><meta charset="utf-8"><title>دكتووور</title><meta http-equiv="refresh" content="0;url=https://osamafwz.github.io/doctooor/">افتح دكتووور: <a href="https://osamafwz.github.io/doctooor/">https://osamafwz.github.io/doctooor/</a>';
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='doctooor.html';document.body.appendChild(a);a.click();a.remove();}
 var b=document.getElementById("heroInstallBtn");if(b)b.addEventListener("click",install);
