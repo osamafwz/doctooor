@@ -267,7 +267,7 @@ footer .footbrand .www{color:var(--gold)}
     <p><b>إزاي تستفيد من دكتووور؟</b> اختار التخصص من القائمة، وهتظهر لك الأماكن على الخريطة بأسمائها. دوس على أي مكان عشان تشوف عنوانه وتليفونه ومواعيده، واتصل بيه قبل ما تروح عشان تتأكد. ولو مش عارف تروح لأي تخصص، جرب «حاسس بإيه؟» وهيوجهك للتخصص المناسب.</p>
     <p>الحالات الطارئة مكانها الطوارئ فورًا: الإسعاف <b>123</b>، والخط الساخن لهيئة الدواء المصرية <b>15301</b>. الدليل للإرشاد والوصول بس، مش بديل عن استشارة الطبيب.</p>
       <p>لإضافة معلومات جديدة أو تعديل تليفون أو عنوان<br>د. أسامة فوزي : <a href="tel:+201090972468">01090972468</a></p>
-    <p dir="ltr" style="text-align:right">© Dr. Osama Fawzy</p>
+    <p dir="ltr" style="text-align:right">© 2026 Dr. Osama Fawzy. All rights reserved.</p>
     <p class="mapcredit">الخريطة: Tiles © Esri — Source: Esri, HERE, Garmin, © OpenStreetMap contributors</p>
   </footer>
 </div>
@@ -469,18 +469,13 @@ openBtn.addEventListener("click",function(){
 /* ---------- بيانات الأماكن ---------- */
 function rowHTML(p,revealed){
   var destText=p.name+(p.address?" "+p.address:"")+" العريش";
-  var googleUrl="https://www.google.com/maps/search/?api=1&hl=ar&gl=EG&query="+encodeURIComponent(destText);
-  var dirUrl="https://www.google.com/maps/dir/?api=1&hl=ar&gl=EG&destination="+encodeURIComponent(destText);
   var badge=p.open===true?'<span class="badge open">فاتح دلوقتي</span>'
     :p.open===false?'<span class="badge closed">مقفول دلوقتي</span>':"";
   var acts="";
   if(p.phone) acts+='<a class="act call'+(p.open===true?" is-open":p.open===false?" is-closed":"")+'" href="tel:'+esc(p.phone)+'">اتصال '+esc(phoneDisplay(p.phone))+'</a>';
   if(p.phone2) acts+='<a class="act" href="tel:'+esc(p.phone2)+'">'+esc(phoneDisplay(p.phone2))+'</a>';
   if(isMobile(p.phone)) acts+='<a class="act wa" target="_blank" rel="noopener" href="https://wa.me/'
-    +p.phone.replace(/\D/g,"")+'">واتساب</a>';
-  acts+='<a class="act gmap" target="_blank" rel="noopener" href="'+esc(googleUrl)+'">على خريطة جوجل</a>';
-  acts+='<a class="act dir" target="_blank" rel="noopener" href="'+esc(dirUrl)+'">الاتجاهات</a>';
-  acts+='<button type="button" class="act more" aria-expanded="'+(!!revealed)+'">التفاصيل والمعدات</button>';
+    +p.phone.replace(/\D/g,"")+'">واتساب</a>';  acts+='<button type="button" class="act more" aria-expanded="'+(!!revealed)+'">التفاصيل والمعدات</button>';
   return '<article class="row'+(revealed?" expanded":"")+(state.selected===p.id?" map-selected":"")+'" data-id="'+p.id+'">'
     +'<h3 class="r-name">'+esc(p.name)+'</h3>'
     +'<div class="r-meta"><span class="tag">'+esc(p.label)+'</span>'+badge
@@ -497,12 +492,7 @@ function rowHTML(p,revealed){
     +esc(p.services||"لسه بنجمع تفاصيل المكان ومعداته. لو عندك استفسار عن جهاز أو خدمة معينة، اتصل بالمكان قبل ما تروح.")
     +'</div></article>';
 }
-function googleResultsHTML(){
-  var q=(state.q&&state.q.length>=2)?(state.q+" العريش")
-    :(state.cat+" العريش");
-  return '<a class="gmapBtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&hl=ar&gl=EG&query='
-    +encodeURIComponent(q)+'">افتح النتائج دي في خرائط جوجل بالعربي</a>';
-}
+function googleResultsHTML(){ return ""; }
 function showAllHTML(count){
   var scope=state.cat?(" في تخصص "+state.cat):" في نتائج البحث";
   return '<button type="button" class="showAllBtn" id="showAllBtn" aria-pressed="'
