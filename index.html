@@ -238,7 +238,7 @@ footer .footbrand .www{color:var(--gold)}
     <button type="button" id="mapFit">وسط العريش</button>
     <div class="mapnote" id="mapNote">خريطة العريش فاضية — اختار التخصص من القائمة تحتها</div>
   </div>
-  <p class="mapattrib"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>
+  <p class="mapattrib">Tiles © Esri — Source: Esri, HERE, Garmin, © OpenStreetMap contributors</p>
 
   <section class="controls" id="controls" aria-label="اختيار التخصص والبحث">
     <label class="catlabel" for="catSel">اختار التخصص</label>
@@ -366,9 +366,9 @@ function initMap(){
     tapTolerance:15
   });
   lmap.attributionControl.setPrefix(false);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{
     maxZoom:19,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    attribution:'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), NGCC, &copy; OpenStreetMap contributors, and the GIS User Community'
   }).addTo(lmap);
   clusterGroup=L.markerClusterGroup({
     maxClusterRadius:52, showCoverageOnHover:false,
