@@ -208,6 +208,7 @@ footer .footbrand .www{color:var(--gold)}
 }
 .hases-invite{margin:34px 4px 14px;font-size:1.35rem;line-height:1.5;text-align:center}
 .catlabel{white-space:nowrap;font-size:clamp(.82rem,3.6vw,1.05rem)}
+.landmark-pin{background:#ffd75e;color:#10222a;border:2px solid #10222a;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.4);text-align:center;transform:translate(-50%,-50%)}
 </style>
 </head>
 <body>
@@ -374,6 +375,28 @@ function initMap(){
     }
   });
   lmap.addLayer(clusterGroup);
+  var LANDMARKS=[
+    ["جامع النصر",31.1321182,33.8031111],
+    ["جامع الرفاعي",31.1229734,33.8053769],
+    ["سوق السمك",31.1296268,33.8037830],
+    ["المجلس",31.1268412,33.8058419],
+    ["مستشفى العريش",31.1357312,33.8098213],
+    ["الساحة الشعبية",31.1322281,33.7990579],
+    ["كنتاكي",31.138710,33.789950],
+    ["المطافي",31.1336604,33.8079700],
+    ["المرور",31.1370363,33.8236448]
+  ];
+  var landmarkGroup=L.layerGroup();
+  LANDMARKS.forEach(function(l){
+    L.marker([l[1],l[2]],{interactive:false,keyboard:false,
+      icon:L.divIcon({className:"",html:'<div class="landmark-pin">'+l[0]+'</div>',iconSize:[0,0]})
+    }).addTo(landmarkGroup);
+  });
+  function toggleLandmarks(){
+    if(lmap.getZoom()>=13){ if(!lmap.hasLayer(landmarkGroup)) lmap.addLayer(landmarkGroup); }
+    else if(lmap.hasLayer(landmarkGroup)) lmap.removeLayer(landmarkGroup);
+  }
+  lmap.on("zoomend",toggleLandmarks); toggleLandmarks();
   setTimeout(function(){ lmap.invalidateSize(); },60);
   window.addEventListener("resize",function(){ lmap.invalidateSize(); });
 }
