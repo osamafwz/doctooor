@@ -225,9 +225,6 @@ footer .footbrand .www{color:var(--gold)}
     <div class="emergency"><a href="tel:123">الإسعاف 123</a><a class="alt" href="tel:15301">هيئة الدواء 15301</a></div>
   </header>
 
-
-  <div class="installbar" id="installBar"><span>ثبّت دكتووور على موبايلك ويشتغل من غير نت.</span><button type="button" id="installBtn">ثبّت التطبيق</button><button type="button" id="installHide">مش دلوقتي</button></div>
-
   <div class="mapbox" id="mapbox" tabindex="0" role="application"
        aria-label="خريطة العريش — اسحب للتجول، قرّب بإصبعين، ودوس على اسم مكان لعرض بياناته تحت الخريطة">
     <div id="leafletMap" aria-label="خريطة العريش التفاعلية"></div>
@@ -604,8 +601,6 @@ function install(){if(deferred){deferred.prompt();deferred.userChoice.then(funct
 var html='<!doctype html><meta charset="utf-8"><title>دكتووور</title><meta http-equiv="refresh" content="0;url=https://osamafwz.github.io/doctooor/">افتح دكتووور: <a href="https://osamafwz.github.io/doctooor/">https://osamafwz.github.io/doctooor/</a>';
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='doctooor.html';document.body.appendChild(a);a.click();a.remove();}
 var b=document.getElementById("heroInstallBtn");if(b)b.addEventListener("click",install);
-var b2=document.getElementById("installBtn");if(b2)b2.addEventListener("click",install);
-var h=document.getElementById("installHide");if(h)h.addEventListener("click",function(){document.getElementById("installBar").style.display="none";});
 })();
 </script>
 </body>
