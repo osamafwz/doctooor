@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحديد معالم العريش — دكتووور</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f1e8;color:#14333a;padding:12px}
+h1{font-size:1.15rem;margin:4px 0 8px}
+p{margin:0 0 10px;color:#4a5a5e;font-size:.95rem}
+#map{height:62vh;width:100%;border-radius:14px;border:1px solid #cbb}
+.pin{background:#0b5563;color:#fff;border:2px solid #fff;border-radius:999px;padding:3px 9px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 1px 6px rgba(0,0,0,.45);cursor:grab;text-align:center;transform:translate(-50%,-50%)}
+#list{margin-top:12px;font-size:14px;line-height:2;background:#fff;border-radius:12px;padding:10px 14px}
+#list b{color:#0b5563}
+button{margin-top:10px;width:100%;padding:13px;border-radius:12px;border:0;background:#0b5563;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+</style></head><body>
+<h1>تحديد معالم العريش</h1>
+<p>اسحب كل دبوس لمكانه الصحيح بالضبط. كبّر الخريطة بإصبعين وانت بتظبط. لما تخلص دوس «انسخ الإحداثيات» والصقها في الشات.</p>
+<div id="map"></div>
+<div id="list"></div>
+<button id="copy">انسخ الإحداثيات</button>
+<script src="vendor/leaflet.js"></script>
+<script>
+var LAND=[
+["جامع النصر",31.13230,33.80350],
+["جامع الرفاعي",31.12298,33.80558],
+["سوق السمك",31.13040,33.80050],
+["المجلس (مجمع المصالح)",31.13150,33.80650],
+["مستشفى العريش",31.13657,33.80898],
+["الساحة الشعبية",31.13250,33.80000],
+["كنتاكي",31.13871,33.78995],
+["المطافي",31.13366,33.80797],
+["المرور (الضاحية)",31.13704,33.82364]
+];
+var coords=LAND.map(function(l){return[l[1],l[2]]});
+var map=L.map('map').setView([31.1310,33.8050],14);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri — Source: Esri, HERE, Garmin, © OpenStreetMap contributors'}).addTo(map);
+function render(){
+ document.getElementById('list').innerHTML=LAND.map(function(l,i){
+  return '<div><b>'+l[0]+'</b>: <span dir="ltr">'+coords[i][0].toFixed(6)+', '+coords[i][1].toFixed(6)+'</span></div>';
+ }).join('');
+}
+LAND.forEach(function(l,i){
+ var icon=L.divIcon({className:'',html:'<div class="pin">'+l[0]+'</div>',iconSize:[0,0]});
+ var m=L.marker(coords[i],{draggable:true,icon:icon}).addTo(map);
+ m.on('dragend',function(){var p=m.getLatLng();coords[i]=[p.lat,p.lng];render();});
+});
+document.getElementById('copy').onclick=function(){
+ var txt=LAND.map(function(l,i){return l[0]+': '+coords[i][0].toFixed(6)+', '+coords[i][1].toFixed(6)}).join('\n');
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(txt).then(function(){document.getElementById('copy').textContent='اتنسخت ✓ الصقها في الشات';});
+ }else{
+  var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+  document.execCommand('copy');ta.remove();
+  document.getElementById('copy').textContent='اتنسخت ✓ الصقها في الشات';
+ }
+};
+render();
+</script></body></html>
