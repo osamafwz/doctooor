@@ -208,7 +208,7 @@ footer .footbrand .www{color:var(--gold)}
 }
 .hases-invite{margin:34px 4px 14px;font-size:1.35rem;line-height:1.5;text-align:center}
 .catlabel{white-space:nowrap;font-size:clamp(.82rem,3.6vw,1.05rem)}
-.landmark-pin{background:#ffd75e;color:#10222a;border:2px solid #10222a;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.4);text-align:center;transform:translate(-50%,-50%)}
+.landmark-icon{background:transparent!important;border:none!important}.landmark-pin{display:inline-block;background:#ffd75e;color:#10222a;border:2px solid #10222a;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.4);text-align:center;transform:translate(-50%,-50%)}
 </style>
 </head>
 <body>
@@ -390,11 +390,11 @@ function initMap(){
   var landmarkGroup=L.layerGroup();
   LANDMARKS.forEach(function(l){
     L.marker([l[1],l[2]],{pane:"landmarks",interactive:false,keyboard:false,
-      icon:L.divIcon({className:"",html:'<div class="landmark-pin" style="transform:translate(calc(-50% + '+(l[3]||0)+'px),calc(-50% + '+(l[4]||0)+'px))">'+l[0]+'</div>',iconSize:[0,0]})
+      icon:L.divIcon({className:"landmark-icon",html:'<div class="landmark-pin" style="transform:translate(calc(-50% + '+(l[3]||0)+'px),calc(-50% + '+(l[4]||0)+'px))">'+l[0]+'</div>',iconSize:[0,0]})
     }).addTo(landmarkGroup);
   });
   function toggleLandmarks(){
-    if(lmap.getZoom()>=13){ if(!lmap.hasLayer(landmarkGroup)) lmap.addLayer(landmarkGroup); }
+    if(lmap.getZoom()>=12){ if(!lmap.hasLayer(landmarkGroup)) lmap.addLayer(landmarkGroup); }
     else if(lmap.hasLayer(landmarkGroup)) lmap.removeLayer(landmarkGroup);
   }
   lmap.on("zoomend",toggleLandmarks); toggleLandmarks();
