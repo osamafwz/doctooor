@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>تحديد معالم العريش — دكتووور</title>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
@@ -21,15 +22,15 @@ button{margin-top:10px;width:100%;padding:13px;border-radius:12px;border:0;backg
 <script src="vendor/leaflet.js"></script>
 <script>
 var LAND=[
-["جامع النصر",31.132130,33.803177],
+["جامع النصر",31.13213,33.803177],
 ["جامع الرفاعي",31.122992,33.805452],
-["سوق السمك",31.13040,33.80050],
-["المجلس (مجمع المصالح)",31.13150,33.80650],
+["سوق السمك",31.130697,33.803923],
+["المجلس (مجمع المصالح)",31.126868,33.805924],
 ["مستشفى العريش",31.135913,33.809781],
-["الساحة الشعبية",31.13250,33.80000],
+["الساحة الشعبية",31.131395,33.801992],
 ["كنتاكي",31.13871,33.78995],
 ["المطافي",31.13366,33.80797],
-["المرور (الضاحية)",31.13704,33.82364]
+["المرور (الضاحية)",31.134866,33.824265]
 ];
 var coords=LAND.map(function(l){return[l[1],l[2]]});
 var map=L.map('map').setView([31.1310,33.8050],14);

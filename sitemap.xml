@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- دكتووور is a single-page directory: the home page is the only
+     crawlable content URL. index.html is the same page (canonicalised
+     to /), landmarks.html is an internal noindex tool, and #fragments
+     are not separate crawlable URLs — so the sitemap has 1 URL. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://osamafwz.github.io/doctooor/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
