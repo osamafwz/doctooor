@@ -224,7 +224,7 @@ footer .footbrand .www{color:var(--gold)}
 /* Android bottom navigation */
 .bottomnav{position:fixed;inset-inline:0;bottom:0;z-index:80;background:var(--sea);
   box-shadow:0 -6px 22px rgba(7,59,66,.28);
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(5,1fr);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .bottomnav button,.bottomnav a{appearance:none;border:0;background:none;color:#a9d3cb;
   min-height:var(--nav-h);display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -240,7 +240,7 @@ footer .footbrand .www{color:var(--gold)}
 .landmark-icon{background:transparent!important;border:none!important}.landmark-pin{display:inline-block;background:#ffd75e;color:#10222a;border:2px solid #10222a;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.4);text-align:center;transform:translate(-50%,-50%)}
 </style>
 </head>
-<body><a href="https://osamafwz.github.io/doctooor/" aria-label="الرئيسية" style="position:fixed;top:14px;inset-inline-start:14px;z-index:9999;background:#fcb432;color:#073b42;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.28);font-family:inherit">⌂ الرئيسية</a>
+<body>
 <div class="wrap">
   <header class="hero">
     <div class="brandrow">
@@ -293,6 +293,7 @@ footer .footbrand .www{color:var(--gold)}
   </footer>
 </div>
 <nav class="bottomnav" aria-label="التنقل">
+  <a href="https://osamafwz.github.io/doctooor/" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</a>
   <button type="button" id="navPlaces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>الأماكن</button>
   <button type="button" id="navMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>الخريطة</button>
   <button type="button" id="navCats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>التخصصات</button>
