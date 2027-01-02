@@ -1,0 +1,11 @@
+# دكتووور — https://osamafwz.github.io/doctooor/
+# NOTE: crawlers only honour robots.txt at the HOST root
+# (https://osamafwz.github.io/robots.txt). This project-path copy is
+# kept for readiness/documentation and is NOT read by Google/Bing/Yandex
+# until an equivalent root file exists — see seo-analytics/doctooor/REPORT.md.
+# The internal landmarks picker is additionally noindex via its meta tag.
+User-agent: *
+Allow: /doctooor/
+Disallow: /doctooor/landmarks.html
+
+Sitemap: https://osamafwz.github.io/doctooor/sitemap.xml

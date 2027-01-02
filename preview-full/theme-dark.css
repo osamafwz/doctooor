@@ -1,0 +1,19 @@
+
+/* ===== Dark neon theme override (preview-full trial copy) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--bg:#0A0A15;--card:#1B1E2B;--ink:#F5F5F5;--lime:#BFFF00;--violet:#7A5CFF;--teal:#00D4C8;--muted:#9aa3b8;--glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.16)}
+body{background:var(--bg)!important;color:var(--ink)!important;font-family:'IBM Plex Sans Arabic',sans-serif!important}
+h1,h2,h3,.wordmark{font-family:'Alexandria',sans-serif!important}
+.hero{background:url('../preview-dark/hero.webp') center/cover no-repeat!important;color:#fff!important;border-radius:0 0 34px 34px;position:relative;overflow:hidden}
+.hero .wordmark{color:#fff!important;text-shadow:0 6px 40px rgba(0,0,0,.65)}
+.hero .www{color:var(--lime)!important}
+.hero .sub{color:#e8ecf6!important;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.brandplace{color:var(--teal)!important}
+.heroinstall{background:var(--lime)!important;color:#0A0A15!important;border:0!important;font-weight:900}
+a{color:var(--teal)}
+button,select,input{font-family:'IBM Plex Sans Arabic',sans-serif!important}
+select,input[type=text],input[type=search]{background:var(--glass)!important;color:var(--ink)!important;border:1px solid var(--glass-b)!important;backdrop-filter:blur(12px)}
+.card,.place-card,.spec-card,.item{background:var(--glass)!important;border:1px solid var(--glass-b)!important;backdrop-filter:blur(12px);color:var(--ink)!important;border-radius:20px!important}
+.bottomnav,nav.bottom,.tabbar{background:var(--glass)!important;border:1px solid var(--glass-b)!important;backdrop-filter:blur(18px);border-radius:999px!important}
+footer{color:var(--muted)!important}
+footer a{color:var(--teal)!important}
