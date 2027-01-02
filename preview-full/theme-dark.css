@@ -1,19 +1,31 @@
-
 /* ===== Dark neon theme override (preview-full trial copy) ===== */
 @import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
-:root{--bg:#0A0A15;--card:#1B1E2B;--ink:#F5F5F5;--lime:#BFFF00;--violet:#7A5CFF;--teal:#00D4C8;--muted:#9aa3b8;--glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.16)}
+:root{
+  --bg:#0A0A15; --surface:#1B1E2B; --surface2:#23273d; --ink:#F5F5F5; --muted:#9aa3b8;
+  --teal:#00D4C8; --teal-ink:#0A0A15; --gold:#BFFF00; --gold-bg:#23273d;
+  --open:#BFFF00; --open-bg:#1e2b12; --closed:#ff9d7a; --closed-bg:#2b1e16;
+  --line:#2b3048; --pin:#7A5CFF; --pin-on:#BFFF00;
+  --sea:#0A0A15; --sea-2:#1B1E2B; --sand:#BFFF00; --tomato:#ff5470;
+  --shadow:0 10px 28px rgba(0,0,0,.45);
+  --display:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --card:#1B1E2B; --white:#F5F5F5; --lime:#BFFF00; --violet:#7A5CFF;
+  --glass:rgba(255,255,255,.07); --glass-b:rgba(255,255,255,.16);
+}
 body{background:var(--bg)!important;color:var(--ink)!important;font-family:'IBM Plex Sans Arabic',sans-serif!important}
 h1,h2,h3,.wordmark{font-family:'Alexandria',sans-serif!important}
-.hero{background:url('../preview-dark/hero.webp') center/cover no-repeat!important;color:#fff!important;border-radius:0 0 34px 34px;position:relative;overflow:hidden}
+.hero{background:url('../preview-dark/hero.webp') center/cover no-repeat!important;color:#fff!important;position:relative}
 .hero .wordmark{color:#fff!important;text-shadow:0 6px 40px rgba(0,0,0,.65)}
 .hero .www{color:var(--lime)!important}
 .hero .sub{color:#e8ecf6!important;text-shadow:0 2px 18px rgba(0,0,0,.7)}
 .brandplace{color:var(--teal)!important}
 .heroinstall{background:var(--lime)!important;color:#0A0A15!important;border:0!important;font-weight:900}
 a{color:var(--teal)}
-button,select,input{font-family:'IBM Plex Sans Arabic',sans-serif!important}
-select,input[type=text],input[type=search]{background:var(--glass)!important;color:var(--ink)!important;border:1px solid var(--glass-b)!important;backdrop-filter:blur(12px)}
-.card,.place-card,.spec-card,.item{background:var(--glass)!important;border:1px solid var(--glass-b)!important;backdrop-filter:blur(12px);color:var(--ink)!important;border-radius:20px!important}
-.bottomnav,nav.bottom,.tabbar{background:var(--glass)!important;border:1px solid var(--glass-b)!important;backdrop-filter:blur(18px);border-radius:999px!important}
+button,select,input,textarea{font-family:'IBM Plex Sans Arabic',sans-serif!important}
+select,input,textarea{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+input::placeholder,textarea::placeholder{color:var(--muted)!important}
+.card,.place-card,.spec-card,.item,.panel,.box,.results,.searchbox{background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)!important}
+.bottomnav,nav.bottom,.tabbar,.bottombar{background:rgba(27,30,43,.92)!important;border-color:var(--line)!important;backdrop-filter:blur(18px)}
 footer{color:var(--muted)!important}
 footer a{color:var(--teal)!important}
+/* hases (حاسس بإيه؟) light panels */
+.hases,.hases-card,.hases-box,.warn,.notice,.alert{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
