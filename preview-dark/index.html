@@ -3,52 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دكتووور — معاينة داكنة</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<title>دكتووور — معاينة تجريبية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A0A15;--card:#1B1E2B;--white:#F5F5F5;--lime:#BFFF00;--violet:#7A5CFF;--teal:#00D4C8;--muted:#9aa3b8}
+:root{--bg:#0A0A15;--card:#1B1E2B;--white:#F5F5F5;--lime:#BFFF00;--violet:#7A5CFF;--teal:#00D4C8;--muted:#9aa3b8;--glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.16)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--white);padding-bottom:64px}
-.hero{padding:64px 20px 70px;text-align:center;background:radial-gradient(700px 340px at 85% -60px,rgba(122,92,255,.45),transparent 60%),radial-gradient(700px 340px at 10% -40px,rgba(0,212,200,.35),transparent 60%),var(--bg)}
-.hero .badge{display:inline-block;border:1px solid var(--teal);color:var(--teal);font-weight:800;padding:6px 18px;border-radius:999px;font-size:14px}
-.hero h1{font-size:68px;font-weight:900;line-height:1.1;margin:16px 0 6px}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--white);padding-bottom:76px;overflow-x:hidden}
+h1,h2,h3{font-family:'Alexandria',sans-serif}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(191,255,0,.45)}50%{box-shadow:0 0 34px 6px rgba(191,255,0,.35)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.reveal{opacity:0}
+.reveal.in{animation:rise .7s ease forwards}
+.topbar{position:fixed;top:14px;right:14px;left:14px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:999px;padding:10px 20px}
+.topbar .logo{font-family:'Alexandria';font-weight:900;font-size:22px}
+.topbar .logo span{color:var(--lime)}
+.topbar nav{display:flex;gap:18px;font-weight:700;font-size:15px}
+.topbar nav a{color:var(--white);text-decoration:none;opacity:.85}
+.topbar nav a:hover{color:var(--teal);opacity:1}
+.topbar .cta{background:var(--lime);color:#0A0A15;font-weight:900;text-decoration:none;border-radius:999px;padding:8px 20px}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 20px 90px;background:url('hero.webp') center/cover no-repeat}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,21,.55),rgba(10,10,21,.25) 45%,var(--bg) 96%)}
+.hero>*{position:relative;z-index:2}
+.hero .badge{display:inline-block;background:var(--glass);border:1px solid var(--teal);color:var(--teal);backdrop-filter:blur(10px);font-weight:800;padding:7px 20px;border-radius:999px;font-size:14px;animation:rise .8s ease both}
+.hero h1{font-size:clamp(56px,13vw,110px);font-weight:900;line-height:1.05;margin:18px 0 8px;animation:rise .8s .1s ease both;text-shadow:0 6px 40px rgba(0,0,0,.6)}
 .hero h1 span{color:var(--lime)}
-.hero p{font-size:19px;color:var(--muted);font-weight:600}
-.search{max-width:640px;margin:28px auto 0;background:var(--card);border:1px solid #2b3048;border-radius:999px;padding:8px;display:flex;gap:8px}
-.search input{flex:1;border:0;outline:0;font-family:inherit;font-size:17px;padding:10px 18px;background:transparent;color:var(--white)}
-.search input::placeholder{color:var(--muted)}
-.search button{background:var(--lime);color:#0A0A15;border:0;border-radius:999px;padding:12px 36px;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer}
-.stats{display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap}
-.stats div{background:var(--card);border:1px solid #2b3048;border-radius:16px;padding:10px 22px;font-weight:800}
-.stats b{color:var(--teal);font-size:22px}
-section{max-width:1080px;margin:0 auto;padding:44px 20px}
-h2{font-size:30px;font-weight:900;margin-bottom:18px}
+.hero p{font-size:clamp(17px,3.4vw,22px);color:#e8ecf6;font-weight:600;animation:rise .8s .2s ease both;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.search{width:min(680px,100%);margin:30px auto 0;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:999px;padding:8px;display:flex;gap:8px;animation:rise .8s .3s ease both}
+.search input{flex:1;border:0;outline:0;font-family:inherit;font-size:17px;padding:10px 18px;background:transparent;color:var(--white);min-width:0}
+.search input::placeholder{color:#c6cddd}
+.search button{background:var(--lime);color:#0A0A15;border:0;border-radius:999px;padding:13px 38px;font-family:'Alexandria';font-size:17px;font-weight:900;cursor:pointer;animation:pulseGlow 2.6s infinite}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px;animation:rise .8s .4s ease both}
+.chips a{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(10px);color:var(--white);text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:7px 16px}
+.chips a:hover{border-color:var(--lime);color:var(--lime)}
+.stats{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap;animation:rise .8s .5s ease both}
+.stats div{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);border-radius:18px;padding:12px 26px;font-weight:800}
+.stats b{color:var(--teal);font-size:24px;font-family:'Alexandria'}
+.float-card{position:absolute;z-index:2;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);border-radius:18px;padding:14px 18px;font-weight:800;font-size:15px;animation:floaty 5s ease-in-out infinite}
+.float-card small{display:block;color:var(--muted);font-weight:600}
+.fc1{top:24%;right:4%}
+.fc2{bottom:20%;left:4%;animation-delay:1.4s}
+.fc3{top:30%;left:6%;animation-delay:2.6s}
+.float-card b{color:var(--lime)}
+@media(max-width:760px){.float-card{display:none}.topbar nav{display:none}}
+.marquee{overflow:hidden;border-block:1px solid #23273d;background:var(--card);padding:12px 0}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:marquee 26s linear infinite;font-family:'Alexandria';font-weight:800;white-space:nowrap}
+.marquee span{color:var(--muted)}
+.marquee b{color:var(--violet)}
+section{max-width:1100px;margin:0 auto;padding:56px 20px}
+h2{font-size:clamp(26px,5vw,36px);font-weight:900;margin-bottom:8px}
 h2 span{color:var(--violet)}
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.cat{background:var(--card);border:1px solid #2b3048;border-radius:18px;padding:22px 12px;text-align:center;font-weight:800;font-size:17px;cursor:pointer;transition:.15s}
-.cat:hover{border-color:var(--lime);color:var(--lime)}
+.sub{color:var(--muted);font-weight:600;margin-bottom:24px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.cat{background:var(--card);border:1px solid #2b3048;border-radius:20px;padding:24px 12px;text-align:center;font-weight:800;font-size:17px;cursor:pointer;transition:.18s}
+.cat:hover{transform:translateY(-5px);border-color:var(--lime);color:var(--lime)}
 .cat small{display:block;font-weight:600;color:var(--muted);font-size:13px;margin-top:4px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid #2b3048;border-radius:20px;padding:20px}
-.card .spec{display:inline-block;background:rgba(122,92,255,.18);color:#b7a6ff;border-radius:999px;padding:2px 14px;font-size:13px;font-weight:800}
+.card{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(12px);border-radius:22px;padding:22px;transition:.18s}
+.card:hover{transform:translateY(-5px);border-color:var(--teal)}
+.card .spec{display:inline-block;background:rgba(122,92,255,.2);color:#b7a6ff;border-radius:999px;padding:2px 14px;font-size:13px;font-weight:800}
 .card h3{font-size:21px;font-weight:900;margin:10px 0 4px}
 .card p{color:var(--muted);font-weight:600;font-size:15px}
 .card .row{display:flex;gap:10px;margin-top:16px}
 .card a{flex:1;text-align:center;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 0}
 .call{background:var(--lime);color:#0A0A15}
 .map{border:2px solid var(--teal);color:var(--teal)}
-.banner{background:linear-gradient(120deg,var(--violet),#4a2fd6);border-radius:24px;padding:34px;text-align:center}
+.banner{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--violet),#3d24b8 60%,#0a7d76);border-radius:28px;padding:44px 30px;text-align:center}
 .banner p{font-size:18px;font-weight:600}
-.banner a{display:inline-block;margin-top:16px;background:var(--lime);color:#0A0A15;font-weight:900;text-decoration:none;padding:12px 36px;border-radius:999px}
-footer{background:var(--card);text-align:center;padding:26px;font-weight:700;color:var(--muted)}
+.banner a{display:inline-block;margin-top:18px;background:var(--lime);color:#0A0A15;font-family:'Alexandria';font-weight:900;text-decoration:none;padding:13px 40px;border-radius:999px;animation:pulseGlow 2.6s infinite}
+footer{background:var(--card);text-align:center;padding:28px;font-weight:700;color:var(--muted)}
 footer a{color:var(--teal);text-decoration:none}
-.bottomnav{position:fixed;bottom:0;right:0;left:0;background:var(--card);border-top:1px solid #2b3048;display:flex;justify-content:space-around;padding:10px 0;font-weight:800;font-size:14px}
+.bottomnav{position:fixed;bottom:14px;right:14px;left:14px;z-index:50;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:999px;display:flex;justify-content:space-around;padding:13px 0;font-weight:800;font-size:14px}
 .bottomnav a{color:var(--muted);text-decoration:none}
 .bottomnav a.on{color:var(--lime)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1}}
 </style>
 </head>
 <body>
+
+<div class="topbar">
+  <div class="logo">دكتووور<span>.</span></div>
+  <nav>
+    <a href="#cats">التخصصات</a>
+    <a href="#places">الأماكن</a>
+    <a href="#hases">حاسس بإيه؟</a>
+  </nav>
+  <a class="cta" href="#cats">دوّر على دكتور</a>
+</div>
+
 <header class="hero">
+  <div class="float-card fc1"><b>358</b> مكان طبي<small>في كل العريش</small></div>
+  <div class="float-card fc2">معامل وصيدليات<small>بالعناوين والتليفونات</small></div>
+  <div class="float-card fc3"><b>28</b> تخصص<small>من الباطنة للتخاطب</small></div>
   <span class="badge">دليل طبي مجاني لمدينة العريش</span>
   <h1>دكتووور<span>.</span></h1>
   <p>كل الدكاترة والعيادات والمعامل والصيدليات في العريش، في مكان واحد</p>
@@ -56,6 +105,9 @@ footer a{color:var(--teal);text-decoration:none}
     <input placeholder="بتدور على دكتور إيه؟ اكتب التخصص أو الاسم">
     <button>دوّر</button>
   </form>
+  <div class="chips">
+    <a href="#cats">باطنة</a><a href="#cats">أطفال</a><a href="#cats">أسنان</a><a href="#cats">نسا وتوليد</a><a href="#cats">صيدليات</a>
+  </div>
   <div class="stats">
     <div><b>358</b> مكان طبي</div>
     <div><b>28</b> تخصص</div>
@@ -63,40 +115,31 @@ footer a{color:var(--teal);text-decoration:none}
   </div>
 </header>
 
-<section>
-  <h2>اختار <span>التخصص</span></h2>
-  <div class="cats">
-    <div class="cat">باطنة<small>17 مكان</small></div>
-    <div class="cat">أطفال<small>عيادات وحضانات</small></div>
-    <div class="cat">أسنان<small>عيادات ومراكز</small></div>
-    <div class="cat">نسا وتوليد<small>عيادات ومراكز</small></div>
-    <div class="cat">عظام<small>عيادات</small></div>
-    <div class="cat">عيون<small>عيادات ومراكز</small></div>
-    <div class="cat">جلدية<small>عيادات</small></div>
-    <div class="cat">تخاطب<small>8 مكان</small></div>
-    <div class="cat">معامل تحاليل<small>فروع بالعناوين</small></div>
-    <div class="cat">صيدليات<small>في كل الأحياء</small></div>
-    <div class="cat">أشعة<small>مراكز أشعة</small></div>
-    <div class="cat">طوارئ<small>مستشفيات</small></div>
-  </div>
+<div class="marquee"><div class="track" id="track"></div></div>
+
+<section id="cats">
+  <h2 class="reveal">اختار <span>التخصص</span></h2>
+  <p class="sub reveal">اضغط على التخصص وشوف كل الأماكن بالعناوين والتليفونات</p>
+  <div class="cats" id="catGrid"></div>
 </section>
 
-<section>
-  <h2>أماكن <span>مختارة</span></h2>
+<section id="places">
+  <h2 class="reveal">أماكن <span>مختارة</span></h2>
+  <p class="sub reveal">عيادات ومعامل من الدليل</p>
   <div class="cards">
-    <div class="card">
+    <div class="card reveal">
       <span class="spec">باطنة</span>
       <h3>د. أمجد الشنطي</h3>
       <p>عيادة باطنة — العريش، العنوان والتليفون في البطاقة</p>
       <div class="row"><a class="call" href="#">اتصل</a><a class="map" href="#">المكان على الخريطة</a></div>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <span class="spec">تخاطب</span>
       <h3>د. فريدة عبد العزيز</h3>
       <p>تخاطب وتعديل سلوك — العريش</p>
       <div class="row"><a class="call" href="#">اتصل</a><a class="map" href="#">المكان على الخريطة</a></div>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <span class="spec">معامل تحاليل</span>
       <h3>معامل النمر</h3>
       <p>أربعة فروع في العريش بالعناوين والتليفونات</p>
@@ -105,21 +148,30 @@ footer a{color:var(--teal);text-decoration:none}
   </div>
 </section>
 
-<section>
-  <div class="banner">
+<section id="hases">
+  <div class="banner reveal">
     <h2>حاسس بإيه؟</h2>
     <p>قول اللي حاسس بيه بصوتك، وهنوجهك للتخصص المناسب</p>
     <a href="#">ابدأ بصوتك</a>
   </div>
 </section>
 
-<footer>دكتووور — خدمة مجانية لأهالي العريش · <a href="#">140 عريش</a></footer>
+<footer>دكتووور — خدمة مجانية لأهالي العريش · <a href="https://140-3arish.pages.dev/" target="_blank" rel="noopener">140 عريش</a></footer>
 
 <nav class="bottomnav">
   <a class="on" href="#">الرئيسية</a>
-  <a href="#">التخصصات</a>
-  <a href="#">الخريطة</a>
-  <a href="#">حاسس بإيه؟</a>
+  <a href="#cats">التخصصات</a>
+  <a href="#places">الأماكن</a>
+  <a href="#hases">حاسس بإيه؟</a>
 </nav>
+
+<script>
+var cats=[['باطنة','17 مكان'],['أطفال','عيادات وحضانات'],['أسنان','عيادات ومراكز'],['نسا وتوليد','عيادات ومراكز'],['عظام','عيادات'],['عيون','عيادات ومراكز'],['جلدية','عيادات'],['تخاطب','8 مكان'],['معامل تحاليل','فروع بالعناوين'],['صيدليات','في كل الأحياء'],['أشعة','مراكز أشعة'],['طوارئ','مستشفيات']];
+document.getElementById('catGrid').innerHTML=cats.map(function(c){return '<div class="cat reveal">'+c[0]+'<small>'+c[1]+'</small></div>'}).join('');
+var words=cats.map(function(c){return '<span>'+c[0]+' <b>✦</b></span>'}).join('');
+document.getElementById('track').innerHTML=words+words;
+var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){e.target.style.animationDelay=(i%6)*0.07+'s';e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
 </body>
 </html>
