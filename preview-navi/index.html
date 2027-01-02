@@ -85,7 +85,13 @@ footer{margin-top:100px;background:var(--ink);color:#cfe0d4;padding:56px 0 34px}
  .nav nav{display:none}
  .glass-card{display:none}
  .stats{grid-template-columns:repeat(2,1fr);gap:22px 0}
- .hero-in{padding-bottom:80px}
+ .hero{background-position:72% center}
+ .hero::after{background:linear-gradient(to top,rgba(8,34,26,.88) 0%,rgba(8,34,26,.55) 45%,rgba(8,34,26,.08) 78%)}
+ .hero-in{align-items:flex-end;padding:40px 0 70px}
+ .hero-txt{max-width:100%}
+ .hero-txt h1{font-size:2.35rem;line-height:1.3}
+ .hero-txt p{font-size:1rem;line-height:1.85}
+ .search{max-width:100%}
  .voice{padding:38px 28px}
  .voice .mic{margin:0}
 }
