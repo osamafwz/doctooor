@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دكتووور — معاينة داكنة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A15;--card:#1B1E2B;--white:#F5F5F5;--lime:#BFFF00;--violet:#7A5CFF;--teal:#00D4C8;--muted:#9aa3b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--white);padding-bottom:64px}
+.hero{padding:64px 20px 70px;text-align:center;background:radial-gradient(700px 340px at 85% -60px,rgba(122,92,255,.45),transparent 60%),radial-gradient(700px 340px at 10% -40px,rgba(0,212,200,.35),transparent 60%),var(--bg)}
+.hero .badge{display:inline-block;border:1px solid var(--teal);color:var(--teal);font-weight:800;padding:6px 18px;border-radius:999px;font-size:14px}
+.hero h1{font-size:68px;font-weight:900;line-height:1.1;margin:16px 0 6px}
+.hero h1 span{color:var(--lime)}
+.hero p{font-size:19px;color:var(--muted);font-weight:600}
+.search{max-width:640px;margin:28px auto 0;background:var(--card);border:1px solid #2b3048;border-radius:999px;padding:8px;display:flex;gap:8px}
+.search input{flex:1;border:0;outline:0;font-family:inherit;font-size:17px;padding:10px 18px;background:transparent;color:var(--white)}
+.search input::placeholder{color:var(--muted)}
+.search button{background:var(--lime);color:#0A0A15;border:0;border-radius:999px;padding:12px 36px;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer}
+.stats{display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.stats div{background:var(--card);border:1px solid #2b3048;border-radius:16px;padding:10px 22px;font-weight:800}
+.stats b{color:var(--teal);font-size:22px}
+section{max-width:1080px;margin:0 auto;padding:44px 20px}
+h2{font-size:30px;font-weight:900;margin-bottom:18px}
+h2 span{color:var(--violet)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cat{background:var(--card);border:1px solid #2b3048;border-radius:18px;padding:22px 12px;text-align:center;font-weight:800;font-size:17px;cursor:pointer;transition:.15s}
+.cat:hover{border-color:var(--lime);color:var(--lime)}
+.cat small{display:block;font-weight:600;color:var(--muted);font-size:13px;margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid #2b3048;border-radius:20px;padding:20px}
+.card .spec{display:inline-block;background:rgba(122,92,255,.18);color:#b7a6ff;border-radius:999px;padding:2px 14px;font-size:13px;font-weight:800}
+.card h3{font-size:21px;font-weight:900;margin:10px 0 4px}
+.card p{color:var(--muted);font-weight:600;font-size:15px}
+.card .row{display:flex;gap:10px;margin-top:16px}
+.card a{flex:1;text-align:center;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 0}
+.call{background:var(--lime);color:#0A0A15}
+.map{border:2px solid var(--teal);color:var(--teal)}
+.banner{background:linear-gradient(120deg,var(--violet),#4a2fd6);border-radius:24px;padding:34px;text-align:center}
+.banner p{font-size:18px;font-weight:600}
+.banner a{display:inline-block;margin-top:16px;background:var(--lime);color:#0A0A15;font-weight:900;text-decoration:none;padding:12px 36px;border-radius:999px}
+footer{background:var(--card);text-align:center;padding:26px;font-weight:700;color:var(--muted)}
+footer a{color:var(--teal);text-decoration:none}
+.bottomnav{position:fixed;bottom:0;right:0;left:0;background:var(--card);border-top:1px solid #2b3048;display:flex;justify-content:space-around;padding:10px 0;font-weight:800;font-size:14px}
+.bottomnav a{color:var(--muted);text-decoration:none}
+.bottomnav a.on{color:var(--lime)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="badge">دليل طبي مجاني لمدينة العريش</span>
+  <h1>دكتووور<span>.</span></h1>
+  <p>كل الدكاترة والعيادات والمعامل والصيدليات في العريش، في مكان واحد</p>
+  <form class="search" onsubmit="return false">
+    <input placeholder="بتدور على دكتور إيه؟ اكتب التخصص أو الاسم">
+    <button>دوّر</button>
+  </form>
+  <div class="stats">
+    <div><b>358</b> مكان طبي</div>
+    <div><b>28</b> تخصص</div>
+    <div>مجاني بالكامل</div>
+  </div>
+</header>
+
+<section>
+  <h2>اختار <span>التخصص</span></h2>
+  <div class="cats">
+    <div class="cat">باطنة<small>17 مكان</small></div>
+    <div class="cat">أطفال<small>عيادات وحضانات</small></div>
+    <div class="cat">أسنان<small>عيادات ومراكز</small></div>
+    <div class="cat">نسا وتوليد<small>عيادات ومراكز</small></div>
+    <div class="cat">عظام<small>عيادات</small></div>
+    <div class="cat">عيون<small>عيادات ومراكز</small></div>
+    <div class="cat">جلدية<small>عيادات</small></div>
+    <div class="cat">تخاطب<small>8 مكان</small></div>
+    <div class="cat">معامل تحاليل<small>فروع بالعناوين</small></div>
+    <div class="cat">صيدليات<small>في كل الأحياء</small></div>
+    <div class="cat">أشعة<small>مراكز أشعة</small></div>
+    <div class="cat">طوارئ<small>مستشفيات</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>أماكن <span>مختارة</span></h2>
+  <div class="cards">
+    <div class="card">
+      <span class="spec">باطنة</span>
+      <h3>د. أمجد الشنطي</h3>
+      <p>عيادة باطنة — العريش، العنوان والتليفون في البطاقة</p>
+      <div class="row"><a class="call" href="#">اتصل</a><a class="map" href="#">المكان على الخريطة</a></div>
+    </div>
+    <div class="card">
+      <span class="spec">تخاطب</span>
+      <h3>د. فريدة عبد العزيز</h3>
+      <p>تخاطب وتعديل سلوك — العريش</p>
+      <div class="row"><a class="call" href="#">اتصل</a><a class="map" href="#">المكان على الخريطة</a></div>
+    </div>
+    <div class="card">
+      <span class="spec">معامل تحاليل</span>
+      <h3>معامل النمر</h3>
+      <p>أربعة فروع في العريش بالعناوين والتليفونات</p>
+      <div class="row"><a class="call" href="#">اتصل</a><a class="map" href="#">المكان على الخريطة</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="banner">
+    <h2>حاسس بإيه؟</h2>
+    <p>قول اللي حاسس بيه بصوتك، وهنوجهك للتخصص المناسب</p>
+    <a href="#">ابدأ بصوتك</a>
+  </div>
+</section>
+
+<footer>دكتووور — خدمة مجانية لأهالي العريش · <a href="#">140 عريش</a></footer>
+
+<nav class="bottomnav">
+  <a class="on" href="#">الرئيسية</a>
+  <a href="#">التخصصات</a>
+  <a href="#">الخريطة</a>
+  <a href="#">حاسس بإيه؟</a>
+</nav>
+</body>
+</html>
