@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دكتووور — دليل العريش الطبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/leaflet.css">
+<link rel="stylesheet" href="../vendor/MarkerCluster.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#0891b2;--primary-d:#0e7490;--accent:#16a34a;--lime:#a6f750;--ink:#134e4a;--muted:#475569;--bg:#f0fdfa;--card:#fff;--line:#ccfbf1;--radius:22px}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.brand{font-family:'Alexandria',sans-serif}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+/* ===== HERO (روح NAVI) ===== */
+.hero{position:relative;min-height:92svh;background:url('hero.webp') center/cover no-repeat;display:flex;flex-direction:column}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to left,rgba(8,47,58,.62) 0%,rgba(8,47,58,.18) 48%,transparent 72%)}
+.nav{position:relative;z-index:5;margin:18px auto 0;width:min(1280px,94%);background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:10px 22px;display:flex;align-items:center;gap:26px;box-shadow:0 10px 30px rgba(8,47,58,.14)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.25rem}
+.brand .dot{width:28px;height:28px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:.85rem;color:#1d3a12;font-weight:800}
+.nav nav{display:flex;gap:22px;margin-inline-start:auto;font-weight:500}
+.nav nav a{opacity:.85}.nav nav a:hover{opacity:1;color:var(--primary-d)}
+.nav .cta{background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;display:flex;align-items:center;gap:8px;min-height:44px}
+.nav .cta .arr{background:var(--lime);color:var(--ink);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+.hero-in{position:relative;z-index:2;flex:1;width:min(1280px,94%);margin:0 auto;display:flex;align-items:center;padding:56px 0 120px}
+.hero-txt{max-width:620px;color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);border-radius:999px;padding:8px 16px;font-size:.9rem;font-weight:500;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.hero-txt h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;line-height:1.2;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero-txt h1 em{font-style:normal;color:var(--lime)}
+.hero-txt p{margin:20px 0 30px;font-size:1.13rem;line-height:1.9;max-width:530px}
+.search{display:flex;background:#fff;border-radius:999px;padding:6px;box-shadow:0 18px 40px rgba(8,47,58,.28);max-width:580px}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:1rem;padding:12px 18px;background:transparent;color:var(--ink);min-width:0}
+.search button{border:0;background:var(--accent);color:#fff;font-weight:700;border-radius:999px;padding:12px 32px;min-height:48px;transition:.2s}
+.search button:hover{background:#15803d}
+.hero-btns{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.75);color:#fff;border-radius:999px;padding:12px 26px;font-weight:600;backdrop-filter:blur(6px);transition:.2s;min-height:48px;display:inline-flex;align-items:center}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.trust{display:flex;align-items:center;gap:12px;margin-top:32px}
+.faces{display:flex}
+.faces span{width:36px;height:36px;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;font-weight:700;font-size:.8rem;color:#17300c;margin-inline-start:-10px}
+.faces span:first-child{margin-inline-start:0}
+.glass-card{position:absolute;z-index:2;bottom:120px;inset-inline-end:4%;width:330px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:22px;color:#fff;box-shadow:0 20px 44px rgba(8,47,58,.24)}
+.glass-card h3{font-size:1.05rem;margin-bottom:8px}
+.glass-card p{font-size:.9rem;line-height:1.75;opacity:.94;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{font-size:.85rem;padding:8px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:#fff;transition:.2s}
+.chips a:hover{background:rgba(255,255,255,.25)}
+.chips a.hot{background:var(--lime);border-color:var(--lime);color:#17300c;font-weight:700}
+.stats{position:relative;z-index:3;width:min(1280px,94%);margin:0 auto -48px;background:#fff;border-radius:26px;box-shadow:0 24px 50px rgba(8,47,58,.14);display:grid;grid-template-columns:repeat(4,1fr);padding:30px 10px;text-align:center}
+.stats b{font-family:'Alexandria';font-size:1.95rem;font-weight:800;display:block}
+.stats b em{font-style:normal;color:var(--accent)}
+.stats span{color:var(--muted);font-size:.92rem}
+
+/* ===== أقسام ===== */
+section{width:min(1280px,94%);margin:0 auto;padding:120px 0 20px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.35}
+.sec-head p{color:var(--muted);max-width:480px;line-height:1.85}
+
+/* ===== الخريطة + القائمة ===== */
+.explore{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;display:flex;flex-direction:column;max-height:680px}
+.panel h3{font-size:1.15rem;margin-bottom:4px}
+.panel .sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:.88rem;font-weight:600;min-height:40px;transition:.2s}
+.filters button:hover{border-color:var(--primary)}
+.filters button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.results{overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px;padding-inline-end:4px}
+.results::-webkit-scrollbar{width:6px}
+.results::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.place{border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:start;background:#fff;transition:.2s;width:100%}
+.place:hover,.place.on{border-color:var(--primary);background:#f0fdfa;box-shadow:0 8px 20px rgba(8,145,178,.12)}
+.place b{display:block;font-size:.98rem;margin-bottom:3px}
+.place span{color:var(--muted);font-size:.85rem;line-height:1.6;display:block}
+.place .tag{display:inline-block;background:#ecfdf5;color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:700;margin-top:7px}
+.mapwrap{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);min-height:680px;box-shadow:0 20px 44px rgba(8,47,58,.1)}
+#map{position:absolute;inset:0;z-index:1}
+.leaflet-container{font-family:'IBM Plex Sans Arabic',sans-serif}
+.pin{background:var(--primary);color:#fff;border:2.5px solid #fff;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);width:30px;height:30px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(8,47,58,.35);font-size:.85rem}
+.pin i{transform:rotate(45deg);font-style:normal}
+.cluster{background:var(--primary);color:#fff;border:3px solid #fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-weight:800;font-family:'Alexandria';box-shadow:0 8px 20px rgba(8,47,58,.35)}
+.map-badge{position:absolute;z-index:500;top:16px;inset-inline-start:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:16px;padding:12px 18px;box-shadow:0 10px 26px rgba(8,47,58,.16)}
+.map-badge b{font-family:'Alexandria';display:block}
+.map-badge span{color:var(--muted);font-size:.84rem}
+.leaflet-popup-content{font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;text-align:right;margin:14px 18px}
+.leaflet-popup-content b{font-size:1rem}
+.leaflet-popup-content .call{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;border-radius:999px;padding:7px 18px;font-weight:700;font-size:.88rem}
+
+/* ===== التخصصات ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;transition:.25s;display:block;min-height:44px}
+.spec:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(8,47,58,.12);border-color:var(--primary)}
+.spec .ic{width:52px;height:52px;border-radius:16px;background:#ecfeff;display:grid;place-items:center;margin-bottom:15px}
+.spec .ic svg{width:26px;height:26px;stroke:var(--primary-d);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spec h3{font-size:1.05rem;margin-bottom:5px}
+.spec p{color:var(--muted);font-size:.88rem;line-height:1.7}
+
+/* ===== الصوت ===== */
+.voice{margin-top:26px;background:linear-gradient(135deg,#083344,#0e4a5a);border-radius:30px;padding:52px;color:#fff;display:flex;align-items:center;gap:36px;flex-wrap:wrap;overflow:hidden;position:relative}
+.voice::before{content:'';position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(166,247,80,.32),transparent 65%);top:-190px;inset-inline-end:-120px}
+.voice h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800;line-height:1.4;margin-bottom:12px;position:relative}
+.voice p{opacity:.9;line-height:1.9;max-width:540px;position:relative}
+.voice .mic{margin-inline-start:auto;width:122px;height:122px;border-radius:50%;background:var(--lime);display:grid;place-items:center;position:relative;animation:pulse 2.4s infinite}
+.voice .mic svg{width:52px;height:52px;stroke:#17300c;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 14px rgba(166,247,80,.2),0 0 0 34px rgba(166,247,80,.08)}50%{box-shadow:0 0 0 24px rgba(166,247,80,.14),0 0 0 52px rgba(166,247,80,.05)}}
+@media(prefers-reduced-motion:reduce){.voice .mic{animation:none}.reveal{transition:none;opacity:1;transform:none}}
+
+footer{margin-top:110px;background:#083344;color:#c8e6e0;padding:56px 0 34px}
+.foot{width:min(1280px,94%);margin:0 auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot .brand{color:#fff}
+.foot p{max-width:390px;line-height:1.9;font-size:.94rem;margin-top:12px}
+.foot nav{display:flex;gap:46px;flex-wrap:wrap}
+.foot h4{color:#fff;font-family:'Alexandria';margin-bottom:14px}
+.foot li{list-style:none;margin-bottom:10px;font-size:.93rem}
+.foot li a:hover{color:var(--lime)}
+.copy{width:min(1280px,94%);margin:40px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:.87rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+.reveal.on{opacity:1;transform:none}
+
+@media(max-width:1020px){
+ .explore{grid-template-columns:1fr}
+ .panel{max-height:420px;order:2}
+ .mapwrap{min-height:460px;order:1}
+}
+@media(max-width:900px){
+ .nav nav{display:none}
+ .glass-card{display:none}
+ .stats{grid-template-columns:repeat(2,1fr);gap:22px 0}
+ .hero{background-position:30% center}
+ .hero::after{background:linear-gradient(to top,rgba(6,36,46,.9) 0%,rgba(6,36,46,.55) 46%,rgba(6,36,46,.06) 78%)}
+ .hero-in{align-items:flex-end;padding:40px 0 76px}
+ .hero-txt{max-width:100%}
+ .hero-txt h1{font-size:2.35rem;line-height:1.3}
+ .hero-txt p{font-size:1rem}
+ .search{max-width:100%}
+ .voice{padding:38px 28px}
+ .voice .mic{margin:0}
+ section{padding-top:90px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="nav">
+    <a class="brand" href="../"><span class="dot">د</span> دكتووور</a>
+    <nav>
+      <a href="../">الرئيسية</a>
+      <a href="#explore">الخريطة</a>
+      <a href="#specs">التخصصات</a>
+      <a href="#voice">حاسس بإيه؟</a>
+    </nav>
+    <a class="cta" href="https://140-3arish.pages.dev/" target="_blank" rel="noopener">140 عريش <span class="arr">↖</span></a>
+  </div>
+
+  <div class="hero-in">
+    <div class="hero-txt">
+      <span class="pill"><i></i> العريش، شمال سيناء — دليلك الصحي المحلي</span>
+      <h1>صحتك تبدأ من<br><em>الاختيار الصحيح</em></h1>
+      <p>358 مكان طبي في العريش: أطباء وعيادات وصيدليات ومعامل ومراكز أشعة، بالعناوين والتليفونات على الخريطة. دور، قارن، واتصل على طول.</p>
+      <form class="search" id="heroSearch">
+        <input type="search" id="q" placeholder="ابحث عن طبيب أو تخصص أو صيدلية..." aria-label="ابحث في الدليل">
+        <button type="submit">ابحث الآن</button>
+      </form>
+      <div class="hero-btns">
+        <a class="btn-ghost" href="#explore">شوف الخريطة</a>
+        <a class="btn-ghost" href="#voice">ابحث بصوتك</a>
+      </div>
+      <div class="trust">
+        <div class="faces">
+          <span style="background:#ffe3b3">أ</span><span style="background:#c8f2c0">م</span><span style="background:#bfe3ff">س</span><span style="background:#ffd6e0">ن</span>
+        </div>
+        <span><b>358 مكان</b> بيخدم أهل العريش كل يوم</span>
+      </div>
+    </div>
+  </div>
+
+  <aside class="glass-card">
+    <h3>مش عارف تروح لمين؟</h3>
+    <p>قولنا حاسس بإيه، وهنوجهك للتخصص المناسب من غير ما تحتار.</p>
+    <div class="chips">
+      <a href="../specialty/internal-medicine.html">باطنة</a>
+      <a href="../specialty/pediatrics.html">أطفال</a>
+      <a href="../specialty/dentistry.html">أسنان</a>
+      <a href="../specialty/ophthalmology.html">عيون</a>
+      <a class="hot" href="#voice">قل لنا بصوتك</a>
+    </div>
+  </aside>
+
+  <div class="stats">
+    <div><b>358<em>+</em></b><span>مكان طبي</span></div>
+    <div><b>28</b><span>تخصص طبي</span></div>
+    <div><b>142</b><span>صيدلية</span></div>
+    <div><b>100<em>%</em></b><span>مجاني بالكامل</span></div>
+  </div>
+</header>
+
+<section id="explore">
+  <div class="sec-head reveal">
+    <h2>الخريطة والقائمة<br>بيشتغلوا مع بعض</h2>
+    <p>اختار نوع المكان، ودوس على أي اسم في القائمة هتلاقي الخريطة راحت له، أو دوس على أي علامة في الخريطة تعرف بياناته وتتصل بيه.</p>
+  </div>
+
+  <div class="explore reveal">
+    <aside class="panel">
+      <h3>أماكن العريش الطبية</h3>
+      <p class="sub" id="count">358 مكان مسجل</p>
+      <div class="filters" id="filters">
+        <button data-cat="all" class="on">الكل</button>
+        <button data-cat="clinic">عيادات</button>
+        <button data-cat="dental">أسنان</button>
+        <button data-cat="pharmacy">صيدليات</button>
+        <button data-cat="lab">معامل</button>
+        <button data-cat="radiology">أشعة</button>
+        <button data-cat="center">مراكز</button>
+        <button data-cat="physio">علاج طبيعي</button>
+      </div>
+      <div class="results" id="results"></div>
+    </aside>
+
+    <div class="mapwrap">
+      <div id="map" aria-label="خريطة العريش الطبية"></div>
+      <div class="map-badge"><b>خريطة العريش</b><span id="mapCount">358 مكان على الخريطة</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="sec-head reveal">
+    <h2>كل التخصصات<br>في مكان واحد</h2>
+    <p>28 تخصص، كل تخصص له صفحته بكل الأطباء والأماكن المسجلة في العريش بالعنوان ورقم التليفون.</p>
+  </div>
+  <div class="grid" id="specGrid"></div>
+
+  <div class="voice reveal" id="voice">
+    <div>
+      <h2>حاسس بإيه؟<br>قولها بصوتك واحنا نوجهك</h2>
+      <p>مش لازم تعرف اسم التخصص. اتكلم عادي زي ما بتكلم صاحبك، والمساعد الصوتي هيفهمك ويقولك تروح لمين. من غير تسجيل ومن غير ما بياناتك تتخزن.</p>
+    </div>
+    <a class="mic" href="../" aria-label="ابدأ البحث بالصوت">
+      <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <a class="brand" href="../"><span class="dot">د</span> دكتووور</a>
+      <p>دليل طبي مجاني لمدينة العريش، بيجمع الأطباء والعيادات والصيدليات والمعامل في مكان واحد خدمة لأهل المدينة.</p>
+    </div>
+    <nav>
+      <div>
+        <h4>تخصصات</h4>
+        <ul>
+          <li><a href="../specialty/dentistry.html">أسنان</a></li>
+          <li><a href="../specialty/internal-medicine.html">باطنة</a></li>
+          <li><a href="../specialty/pediatrics.html">أطفال</a></li>
+          <li><a href="../specialty/pharmacies.html">صيدليات</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <ul>
+          <li><a href="../">الموقع الأصلي</a></li>
+          <li><a href="../landmarks.html">معالم العريش</a></li>
+          <li><a href="https://140-3arish.pages.dev/" target="_blank" rel="noopener">140 عريش</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="copy">
+    <span>دكتووور — دليل العريش الطبي المجاني</span>
+    <span>معاينة ui_ux_pro_max + روح NAVI</span>
+  </div>
+</footer>
+
+<script src="../vendor/leaflet.js"></script>
+<script src="../vendor/leaflet.markercluster.js"></script>
+<script src="places.js"></script>
+<script>
+const ICONS={
+ heart:'<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+ steth:'<svg viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>',
+ baby:'<svg viewBox="0 0 24 24"><path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>',
+ eye:'<svg viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>',
+ pill:'<svg viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
+ flask:'<svg viewBox="0 0 24 24"><path d="M10 2v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2"/><path d="M8.5 2h7M7 16h10"/></svg>',
+ bone:'<svg viewBox="0 0 24 24"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg>',
+ brain:'<svg viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg>',
+ scan:'<svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>',
+ building:'<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>',
+ ear:'<svg viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>',
+ activity:'<svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+ smile:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>',
+ wind:'<svg viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>',
+ sparkle:'<svg viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+ drop:'<svg viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7Z"/></svg>',
+ leaf:'<svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+ msg:'<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>',
+ glasses:'<svg viewBox="0 0 24 24"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M14 15a2 2 0 0 0-2-2 2 2 0 0 0-2 2M2.5 13 5 7c.7-1.3 1.4-2 3-2M21.5 13 19 7c-.7-1.3-1.4-2-3-2"/></svg>',
+ paw:'<svg viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>',
+ home:'<svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>',
+ package:'<svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>',
+ scissors:'<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>',
+ shield:'<svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/></svg>'
+};
+const SPECS=[
+ ['dentistry','أسنان','عيادات ومراكز طب وتجميل الأسنان','smile'],
+ ['internal-medicine','باطنة','الباطنة والجهاز الهضمي والسكر','steth'],
+ ['pediatrics','أطفال','الأطفال وحديثي الولادة','baby'],
+ ['obstetrics-gynecology','نساء وتوليد','متابعة الحمل والولادة','heart'],
+ ['ophthalmology','عيون','طب وجراحة العيون','eye'],
+ ['cardiology','قلب','القلب والأوعية الدموية','activity'],
+ ['orthopedics','عظام','العظام والمفاصل والعمود الفقري','bone'],
+ ['pharmacies','صيدليات','142 صيدلية بالعناوين والتليفونات','pill'],
+ ['laboratories','معامل تحاليل','التحاليل الطبية وفروعها','flask'],
+ ['radiology','مراكز أشعة','الأشعة والرنين والموجات فوق الصوتية','scan'],
+ ['medical-centers','مراكز طبية','المراكز والمستشفيات الخاصة','building'],
+ ['speech-therapy','تخاطب','التخاطب وتنمية المهارات','msg'],
+ ['dermatology','جلدية','الجلدية والتجميل والليزر','sparkle'],
+ ['ent','أنف وأذن وحنجرة','الأنف والأذن والحنجرة','ear'],
+ ['neurology','مخ وأعصاب','المخ والأعصاب والعمود الفقري','brain'],
+ ['urology','مسالك بولية','المسالك البولية والكلى','drop'],
+ ['nephrology','كلى','أمراض الكلى والغسيل الكلوي','shield'],
+ ['chest','صدر','الصدر والحساسية والتنفس','wind'],
+ ['general-surgery','جراحة عامة','الجراحة العامة والمناظير','scissors'],
+ ['physiotherapy','علاج طبيعي','العلاج الطبيعي والتأهيل','leaf'],
+ ['psychiatry','نفسية','الطب النفسي وعلاج الإدمان','brain'],
+ ['clinical-nutrition','تغذية علاجية','التغذية والسمنة والنحافة','leaf'],
+ ['vascular','أوعية دموية','الأوعية الدموية والدوالي','activity'],
+ ['oncology','أورام','تشخيص وعلاج الأورام','shield'],
+ ['optics','نظارات وبصريات','محلات النظارات والعدسات','glasses'],
+ ['home-nursing','تمريض منزلي','رعاية وتمريض في البيت','home'],
+ ['medical-supplies','مستلزمات طبية','أجهزة ومستلزمات طبية','package'],
+ ['veterinary','بيطري','عيادات وصيدليات بيطرية','paw']
+];
+document.getElementById('specGrid').innerHTML=SPECS.map(s=>
+ `<a class="spec reveal" href="../specialty/${s[0]}.html"><div class="ic">${ICONS[s[3]]}</div><h3>${s[1]}</h3><p>${s[2]}</p></a>`).join('');
+
+/* ===== الخريطة والقائمة ===== */
+const CATNAMES={clinic:'عيادة',dental:'أسنان',pharmacy:'صيدلية',lab:'معمل تحاليل',radiology:'مركز أشعة',center:'مركز طبي',physio:'علاج طبيعي'};
+const map=L.map('map',{scrollWheelZoom:false}).setView([31.13,33.80],13);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri — Source: Esri, HERE, Garmin, © OpenStreetMap contributors'}).addTo(map);
+map.on('click',()=>map.scrollWheelZoom.enable());
+let layer=L.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:'',html:'<div class="cluster">'+c.getChildCount()+'</div>',iconSize:[44,44]})}).addTo(map);
+const results=document.getElementById('results'),count=document.getElementById('count'),mapCount=document.getElementById('mapCount');
+let markers=[],current='all',query='';
+function pinIcon(){return L.divIcon({className:'',html:'<div class="pin"><i>●</i></div>',iconSize:[30,30],iconAnchor:[15,28],popupAnchor:[0,-26]})}
+function render(){
+  const list=window.PLACES.filter(p=>(current==='all'||p.c===current)&&(!query||p.n.includes(query)||p.l.includes(query)||p.a.includes(query)));
+  layer.clearLayers();markers=[];
+  const bounds=[];
+  list.forEach((p,i)=>{
+    const mk=L.marker([p.lat,p.lng],{icon:pinIcon()}).addTo(layer);
+    mk.bindPopup(`<b>${p.n}</b><br>${p.l}${p.a?' — '+p.a:''}${p.ph?`<br><a class="call" href="tel:${p.ph}">اتصل ${p.ph.replace('+20','0')}</a>`:''}`);
+    markers.push(mk);bounds.push([p.lat,p.lng]);
+  });
+  if(bounds.length>1)map.fitBounds(bounds,{padding:[36,36]});
+  else if(bounds.length===1)map.setView(bounds[0],15);
+  count.textContent=list.length+' مكان'+(current==='all'?' مسجل':' في '+document.querySelector(`[data-cat="${current}"]`).textContent);
+  mapCount.textContent=list.length+' مكان على الخريطة';
+  results.innerHTML=list.slice(0,80).map((p,i)=>
+    `<button class="place" data-i="${i}"><b>${p.n}</b><span>${p.l}${p.a?' — '+p.a:''}</span><span class="tag">${CATNAMES[p.c]||p.l}</span></button>`).join('')
+    +(list.length>80?`<p style="color:var(--muted);font-size:.88rem;padding:6px 4px">و${list.length-80} مكان تاني على الخريطة — ضيّق البحث أو اختار نوع معين</p>`:'')
+    +(list.length===0?'<p style="color:var(--muted);padding:10px 4px">مفيش نتائج مطابقة</p>':'');
+  results.querySelectorAll('.place').forEach(el=>el.addEventListener('click',()=>{
+    const i=+el.dataset.i,p=list[i];
+    results.querySelectorAll('.place').forEach(x=>x.classList.remove('on'));
+    el.classList.add('on');
+    map.flyTo([p.lat,p.lng],16,{duration:.8});
+    setTimeout(()=>markers[i].openPopup(),850);
+    if(window.innerWidth<=1020)document.querySelector('.mapwrap').scrollIntoView({behavior:'smooth',block:'center'});
+  }));
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');current=b.dataset.cat;render();
+});
+document.getElementById('heroSearch').addEventListener('submit',e=>{
+  e.preventDefault();query=document.getElementById('q').value.trim();render();
+  document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+});
+render();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
