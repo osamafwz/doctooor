@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دكتووور — مقترح جديد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/leaflet.css">
+<link rel="stylesheet" href="../vendor/MarkerCluster.css">
+<style>
+:root{--sea:#073b42;--teal:#0a5a64;--sand:#fcb432;--tomato:#d92d20;--ink:#10262b;--mut:#5a6d72;--bg:#f4f8f7;--card:#fff;--line:#dfe9e7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.brand{font-family:'Alexandria',sans-serif}
+a{color:inherit;text-decoration:none}
+.topbar{background:var(--sea);color:#fff;text-align:center;padding:8px 12px;font-size:14px}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navin{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 18px}
+.brand{font-weight:900;font-size:26px;color:var(--sea)}
+.brand span{color:var(--tomato)}
+.navlinks{margin-inline-start:auto;display:flex;gap:16px;font-weight:500}
+.navlinks a:hover{color:var(--teal)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#062e34,#0a5a64 70%);color:#fff}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.heroin{position:relative;z-index:2;max-width:1180px;margin:auto;padding:70px 18px 90px;pointer-events:none}
+.heroin>*{pointer-events:auto}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:18px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.15;font-weight:900;max-width:640px}
+h1 em{font-style:normal;color:var(--sand)}
+.sub{margin:16px 0 26px;font-size:18px;max-width:560px;color:#dff0ee}
+.searchbar{display:flex;gap:8px;background:#fff;border-radius:16px;padding:8px;max-width:760px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.searchbar select,.searchbar input{border:0;outline:0;font:inherit;font-size:16px;padding:10px;background:#fff;color:var(--ink)}
+.searchbar select{border-inline-end:1px solid var(--line);max-width:220px}
+.searchbar input{flex:1;min-width:0}
+.searchbar button{border:0;background:var(--tomato);color:#fff;font:inherit;font-weight:700;padding:10px 26px;border-radius:12px;cursor:pointer}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quick button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font:inherit;padding:7px 16px;border-radius:999px;cursor:pointer}
+.quick button:hover{background:rgba(255,255,255,.25)}
+.stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:44px}
+.stats b{font-family:'Alexandria';font-size:30px;display:block;color:var(--sand)}
+.stats span{font-size:14px;color:#cfe6e3}
+section{max-width:1180px;margin:auto;padding:56px 18px}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;color:var(--sea)}
+.lead{color:var(--mut);margin:8px 0 26px;font-size:17px}
+.explore{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.panel .count{font-weight:700;color:var(--sea);margin-bottom:12px}
+.results{display:grid;gap:10px;max-height:560px;overflow:auto;padding-inline-end:4px}
+.rcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:#fff}
+.rcard:hover,.rcard.sel{border-color:var(--teal);box-shadow:0 6px 18px rgba(10,90,100,.12)}
+.rcard .tag{display:inline-block;background:#e6f2f1;color:var(--teal);font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+.rcard h3{font-size:16px}
+.rcard p{color:var(--mut);font-size:14px;margin-top:2px}
+.call{display:inline-block;margin-top:8px;background:var(--teal);color:#fff;font-weight:700;padding:6px 16px;border-radius:999px;font-size:14px}
+.actions{display:flex;gap:10px;margin-top:14px}
+.actions button{flex:1;font:inherit;font-weight:700;padding:11px;border-radius:12px;cursor:pointer;border:1px solid var(--teal)}
+#showAll{background:var(--teal);color:#fff}
+#clearAll{background:#fff;color:var(--teal)}
+#map{height:640px;border-radius:18px;border:1px solid var(--line);z-index:1}
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer}
+.spec:hover{border-color:var(--sand);transform:translateY(-3px)}
+.spec svg{width:34px;height:34px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spec b{display:block;margin-top:8px;font-size:15px}
+.spec span{color:var(--mut);font-size:13px}
+.voice{background:var(--sea);color:#fff;border-radius:24px;padding:48px 30px;text-align:center}
+.voice h2{color:#fff}
+.voice p{color:#cfe6e3;margin:10px auto 24px;max-width:520px}
+.mic{width:84px;height:84px;border-radius:50%;border:0;background:var(--sand);cursor:pointer;display:inline-grid;place-items:center;animation:pulse 2s infinite}
+.mic svg{width:38px;height:38px;stroke:var(--sea);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(252,180,50,.5)}70%{box-shadow:0 0 0 26px rgba(252,180,50,0)}100%{box-shadow:0 0 0 0 rgba(252,180,50,0)}}
+@media (prefers-reduced-motion:reduce){.mic{animation:none}}
+footer{background:var(--sea);color:#cfe6e3;margin-top:20px}
+.footin{max-width:1180px;margin:auto;padding:40px 18px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer a:hover{color:var(--sand)}
+.pin{background:var(--teal);color:#fff;border:2px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:26px;height:26px;display:grid;place-items:center;font-size:13px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.pin i{transform:rotate(45deg);font-style:normal}
+.cluster{background:var(--sand);color:var(--sea);border:3px solid #fff;border-radius:50%;display:grid;place-items:center;font-weight:900;font-family:'Alexandria';box-shadow:0 6px 16px rgba(0,0,0,.25)}
+@media(max-width:860px){.explore{grid-template-columns:1fr}#map{height:420px}.searchbar{flex-wrap:wrap}.searchbar select{max-width:none;flex:1 1 100%;border-inline-end:0;border-bottom:1px solid var(--line)}.heroin{padding:48px 18px 64px}}
+</style>
+</head>
+<body>
+<div class="topbar">دليل طبي مجاني لأهالي العريش، شمال سيناء</div>
+<nav><div class="navin">
+<a class="brand" href="../">دكتووور<span>.</span></a>
+<div class="navlinks">
+<a href="#explore">الخريطة</a><a href="#specs">التخصصات</a><a href="#voice">حاسس بإيه؟</a><a href="https://140-3arish.pages.dev/" target="_blank" rel="noopener">140 عريش</a>
+</div></div></nav>
+
+<header class="hero">
+<canvas id="scene"></canvas>
+<div class="heroin">
+<span class="pill">العريش، شمال سيناء — دليلك الصحي المحلي</span>
+<h1>صحتك تبدأ من <em>الاختيار الصحيح</em></h1>
+<p class="sub">358 مكان طبي في العريش: عيادات وصيدليات ومعامل ومراكز أشعة، على خريطة واحدة، وبالمجان بالكامل.</p>
+<div class="searchbar">
+<select id="specSelect" aria-label="اختر التخصص"></select>
+<input id="q" type="search" placeholder="ابحث باسم الدكتور أو المكان أو المنطقة">
+<button id="go">ابحث</button>
+</div>
+<div class="quick" id="quick"></div>
+<div class="stats">
+<div><b>358</b><span>مكان طبي</span></div>
+<div><b>28</b><span>تخصص</span></div>
+<div><b>142</b><span>صيدلية</span></div>
+<div><b>100%</b><span>مجاني</span></div>
+</div>
+</div>
+</header>
+
+<section id="explore">
+<h2>الخريطة والقائمة بيشتغلوا مع بعض</h2>
+<p class="lead">اختر التخصص من القائمة، وهتشوف نتائجه على الخريطة وفي البطاقات في نفس الوقت، من غير ما تكتب وتغلط.</p>
+<div class="explore">
+<div class="panel">
+<div class="count" id="count"></div>
+<div class="results" id="results"></div>
+<div class="actions">
+<button id="showAll">إظهار الجميع</button>
+<button id="clearAll">مسح الكل</button>
+</div>
+</div>
+<div id="map"></div>
+</div>
+</section>
+
+<section id="specs">
+<h2>التخصصات</h2>
+<p class="lead">28 تخصص، دوس على أي تخصص وهيظهر على الخريطة على طول.</p>
+<div class="specs" id="specGrid"></div>
+</section>
+
+<section id="voice">
+<div class="voice">
+<h2>حاسس بإيه؟ قولها بصوتك واحنا نوجهك</h2>
+<p>مش عارف تروح لمين؟ احكي اللي حاسس بيه، وهنقولك على التخصص المناسب. توجيه بس، من غير تشخيص ولا علاج.</p>
+<button class="mic" onclick="location.href='../'" aria-label="ابحث بصوتك">
+<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+</button>
+</div>
+</section>
+
+<footer><div class="footin">
+<div><a class="brand" style="color:#fff" href="../">دكتووور<span>.</span></a><p style="margin-top:8px">دليل طبي مجاني لخدمة أهالي العريش.</p></div>
+<div style="display:grid;gap:8px">
+<a href="../specialty/internal-medicine.html">باطنة</a>
+<a href="../specialty/dentistry.html">أسنان</a>
+<a href="../specialty/pharmacies.html">صيدليات</a>
+<a href="../landmarks.html">معالم العريش</a>
+<a href="https://140-3arish.pages.dev/" target="_blank" rel="noopener">140 عريش</a>
+</div>
+</div></footer>
+
+<script src="../vendor/leaflet.js"></script>
+<script src="../vendor/leaflet.markercluster.js"></script>
+<script src="places.js"></script>
+<script>
+const SPECS=[
+['الكل',null],['باطنة',['عيادة باطنة','باطنة وقلب','غدد صماء وباطنة']],
+['أسنان',['عيادة أسنان','مركز أسنان','عيادات أسنان','مجمع أسنان']],
+['أطفال',['عيادة أطفال']],['نساء وتوليد',['عيادة نساء وتوليد']],
+['عيون',['عيادة عيون']],['عظام',['عيادة عظام']],['جلدية',['عيادة جلدية']],
+['مخ وأعصاب',['عيادة مخ وأعصاب']],['قلب',['قلب']],['صدر',['صدر']],
+['أنف وأذن',['أنف وأذن']],['مسالك',['مسالك']],['جراحة عامة',['جراحة عامة']],
+['صيدليات',['صيدلية']],['معامل تحاليل',['معمل تحاليل']],
+['أشعة',['مركز أشعة']],['علاج طبيعي',['علاج طبيعي','مركز علاج طبيعي']],
+['تخاطب وتربية خاصة',['تخاطب وتربية خاصة']],
+['مراكز وعيادات تخصصية',['عيادات تخصصية','مجمع عيادات','مركز طبي','عيادات جامعية','مستشفى خاص']],
+['بصريات',['بصريات']],['بيطرية',['بيطرية']]];
+const sel=document.getElementById('specSelect');
+SPECS.forEach(([name,labels],i)=>{
+  const n=labels?PLACES.filter(p=>labels.includes(p.l)).length:PLACES.length;
+  const o=document.createElement('option');o.value=i;o.textContent=name+' ('+n+')';sel.appendChild(o);
+});
+const quickNames=['باطنة','أسنان','أطفال','عيون','صيدليات','معامل تحاليل'];
+const quick=document.getElementById('quick');
+quickNames.forEach(name=>{
+  const b=document.createElement('button');b.textContent=name;
+  b.onclick=()=>{sel.value=SPECS.findIndex(s=>s[0]===name);apply(true)};
+  quick.appendChild(b);
+});
+const icon='<svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+const grid=document.getElementById('specGrid');
+SPECS.slice(1).forEach(([name,labels],i)=>{
+  const n=PLACES.filter(p=>labels.includes(p.l)).length;
+  const d=document.createElement('div');d.className='spec';
+  d.innerHTML=icon+'<b>'+name+'</b><span>'+n+' مكان</span>';
+  d.onclick=()=>{sel.value=i+1;apply(true)};
+  grid.appendChild(d);
+});
+const map=L.map('map').setView([31.13,33.80],13);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri'}).addTo(map);
+const cluster=L.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,
+  iconCreateFunction:c=>L.divIcon({className:'',html:'<div class="cluster" style="width:44px;height:44px">'+c.getChildCount()+'</div>',iconSize:[44,44]})});
+map.addLayer(cluster);
+let markers=[],showAll=false,selected=-1;
+const pinIcon=L.divIcon({className:'',html:'<div class="pin"><i>+</i></div>',iconSize:[26,26],iconAnchor:[13,26]});
+function localPhone(ph){return ph?ph.replace('+20','0'):''}
+function filtered(){
+  const labels=SPECS[+sel.value][1];
+  const q=document.getElementById('q').value.trim();
+  return PLACES.map((p,i)=>({...p,i})).filter(p=>
+    (!labels||labels.includes(p.l)) &&
+    (!q||(p.n+' '+p.l+' '+(p.a||'')).includes(q)));
+}
+function apply(scroll){
+  const list=filtered();
+  document.getElementById('count').textContent=list.length+' مكان';
+  cluster.clearLayers();markers=[];
+  list.forEach(p=>{
+    const m=L.marker([p.lat,p.lng],{icon:pinIcon});
+    m.bindPopup('<b>'+p.n+'</b><br>'+p.l+(p.a?'<br>'+p.a:'')+(p.ph?'<br><a class="call" href="tel:'+p.ph+'">اتصل '+localPhone(p.ph)+'</a>':''));
+    m.on('click',()=>select(p.i,false));
+    markers[p.i]=m;cluster.addLayer(m);
+  });
+  if(list.length){const b=L.latLngBounds(list.map(p=>[p.lat,p.lng]));map.fitBounds(b.pad(0.08));}
+  const box=document.getElementById('results');box.innerHTML='';
+  const shown=showAll?list:list.slice(0,30);
+  if(!list.length)box.innerHTML='<p>مفيش نتائج مطابقة. دوس «مسح الكل» وابدأ من جديد.</p>';
+  shown.forEach(p=>{
+    const d=document.createElement('div');d.className='rcard'+(p.i===selected?' sel':'');d.id='rc'+p.i;
+    d.innerHTML='<span class="tag">'+p.l+'</span><h3>'+p.n+'</h3>'+(p.a?'<p>'+p.a+'</p>':'')+
+      (p.ph?'<a class="call" href="tel:'+p.ph+'" onclick="event.stopPropagation()">اتصل '+localPhone(p.ph)+'</a>':'');
+    d.onclick=()=>select(p.i,true);
+    box.appendChild(d);
+  });
+  if(!showAll&&list.length>30){
+    const d=document.createElement('p');d.style.color='var(--mut)';
+    d.textContent='وباقي '+(list.length-30)+' مكان على الخريطة، أو دوس «إظهار الجميع».';
+    box.appendChild(d);
+  }
+  if(scroll)document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+}
+function select(i,fly){
+  selected=i;
+  document.querySelectorAll('.rcard').forEach(c=>c.classList.toggle('sel',c.id==='rc'+i));
+  const card=document.getElementById('rc'+i);
+  if(card)card.scrollIntoView({block:'nearest',behavior:'smooth'});
+  const p=PLACES[i];
+  if(fly){
+    map.flyTo([p.lat,p.lng],16);
+    setTimeout(()=>{if(markers[i])markers[i].openPopup()},900);
+    if(innerWidth<860)document.getElementById('map').scrollIntoView({behavior:'smooth'});
+  }
+}
+sel.onchange=()=>{showAll=false;apply(true)};
+document.getElementById('q').addEventListener('input',()=>{showAll=false;apply(false)});
+document.getElementById('go').onclick=()=>apply(true);
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')apply(true)});
+document.getElementById('showAll').onclick=()=>{showAll=true;apply(false)};
+document.getElementById('clearAll').onclick=()=>{
+  sel.value=0;document.getElementById('q').value='';showAll=false;selected=-1;apply(false);
+};
+apply(false);
+</script>
+<script type="importmap">
+{"imports":{"three":"./three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+const canvas=document.getElementById('scene');
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+camera.position.set(0,0.4,9);
+scene.add(new THREE.AmbientLight(0xffffff,0.7));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(4,5,6);scene.add(key);
+const warm=new THREE.PointLight(0xffb84d,30,20);warm.position.set(2.6,-0.4,2);scene.add(warm);
+const group=new THREE.Group();group.position.x=-2.7;scene.add(group);
+// capsule: two halves
+const capMat=new THREE.MeshPhysicalMaterial({color:0xd92d20,roughness:0.15,clearcoat:1});
+const baseMat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.15,clearcoat:1});
+function half(mat,top){
+  const g=new THREE.CapsuleGeometry(0.85,1.5,8,32);
+  const m=new THREE.Mesh(g,mat);
+  m.scale.y=0.62;m.position.y=top?0.95:-0.95;
+  return m;
+}
+const cap=half(capMat,true),base=half(baseMat,false);
+const capsule=new THREE.Group();capsule.add(cap,base);
+capsule.rotation.z=0.7;group.add(capsule);
+// pulse ring + heartbeat line of spheres
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,0.035,16,128),
+  new THREE.MeshStandardMaterial({color:0xfcb432,emissive:0xfcb432,emissiveIntensity:0.7}));
+ring.rotation.x=Math.PI/2.4;group.add(ring);
+const dots=[];
+const dotMat=new THREE.MeshStandardMaterial({color:0x7fe3d4,emissive:0x2bb3a3,emissiveIntensity:1.2});
+for(let i=0;i<70;i++){
+  const d=new THREE.Mesh(new THREE.SphereGeometry(0.045,10,10),dotMat);
+  const a=Math.random()*Math.PI*2,r=2.6+Math.random()*2.2;
+  d.position.set(Math.cos(a)*r,(Math.random()-0.5)*4.4,Math.sin(a)*r-1);
+  d.userData={a,r,y:d.position.y,s:0.2+Math.random()*0.5};
+  group.add(d);dots.push(d);
+}
+let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-0.5);my=(e.clientY/innerHeight-0.5)});
+function resize(){
+  const hero=canvas.parentElement;
+  renderer.setSize(hero.clientWidth,hero.clientHeight,false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  camera.aspect=hero.clientWidth/hero.clientHeight;camera.updateProjectionMatrix();
+  group.position.x=innerWidth<860?0:-2.7;
+  group.scale.setScalar(innerWidth<860?0.55:1);
+  group.position.y=innerWidth<860?2.6:0;
+}
+addEventListener('resize',resize);resize();
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{
+  const t=clock.getElapsedTime();
+  capsule.rotation.y=t*0.5;
+  capsule.position.y=Math.sin(t*1.4)*0.18;
+  cap.position.y=0.95+Math.max(0,Math.sin(t*0.7))*0.35;
+  ring.rotation.z=t*0.25;
+  dots.forEach(d=>{
+    d.userData.a+=0.0016*d.userData.s;
+    d.position.x=Math.cos(d.userData.a)*d.userData.r;
+    d.position.z=Math.sin(d.userData.a)*d.userData.r-1;
+    d.position.y=d.userData.y+Math.sin(t*d.userData.s+d.userData.r)*0.15;
+  });
+  group.rotation.y+=((mx*0.5)-group.rotation.y)*0.04;
+  group.rotation.x+=((my*0.3)-group.rotation.x)*0.04;
+  renderer.render(scene,camera);
+});
+</script>
+</body>
+</html>
