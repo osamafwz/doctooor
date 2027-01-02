@@ -105,6 +105,21 @@ footer{margin-top:70px;background:#fff;border-top:1px solid var(--border)}
 .foot{grid-template-columns:1fr}
 .results{max-height:none}
 }
+
+.pestle{background:#d8e6dd;position:relative;overflow:hidden}
+.pestle .hero{position:relative;z-index:2;padding-top:56px}
+.pestle h1{color:#0d3d31;font-size:clamp(44px,7vw,84px)}
+.pestle h1 em{color:#0d3d31}
+.cap-wrap{position:absolute;inset:0;z-index:1;pointer-events:none}
+.cap{position:absolute;width:min(300px,44vw);filter:drop-shadow(0 24px 30px rgba(13,61,49,.28))}
+.cap-top{top:6%;inset-inline-end:7%;transform:rotate(24deg);animation:capDrop 1s ease both,capFloat 3.4s ease-in-out 1.6s infinite alternate}
+.cap-base{bottom:-4%;inset-inline-start:6%;transform:rotate(-18deg);animation:capDrop 1s ease .15s both}
+@keyframes capDrop{from{translate:0 -120px;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes capFloat{from{margin-top:0}to{margin-top:-16px}}
+.rise{display:inline-block;animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both}
+.rise.d1{animation-delay:.55s}.rise.d2{animation-delay:.8s}
+@keyframes riseIn{from{transform:translateY(46px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.cap,.rise{animation:none}}
 </style>
 </head>
 <body>
@@ -117,9 +132,14 @@ footer{margin-top:70px;background:#fff;border-top:1px solid var(--border)}
 <a class="nav-cta" href="https://140-3arish.pages.dev/" target="_blank" rel="noopener">140 عريش</a>
 </div></nav>
 
+<div class="pestle">
+<div class="cap-wrap">
+<img class="cap cap-top" src="capsule.png" alt="">
+<img class="cap cap-base" src="capsule.png" alt="">
+</div>
 <header class="hero">
 <span class="pill">العريش، شمال سيناء — دليلك الصحي المحلي</span>
-<h1>صحتك تبدأ من<br><em>الاختيار الصحيح</em></h1>
+<h1><span class="rise d1">صحتك تبدأ من</span><br><em class="rise d2">الاختيار الصحيح</em></h1>
 <p>أطباء وعيادات وصيدليات ومعامل ومراكز أشعة في العريش، بالعناوين والتليفونات على الخريطة. اختر التخصص، دور، قارن، واتصل على طول.</p>
 <div class="searchbar">
 <select id="specSelect" aria-label="اختر التخصص"></select>
@@ -129,6 +149,7 @@ footer{margin-top:70px;background:#fff;border-top:1px solid var(--border)}
 </div>
 <div class="quick" id="quick"></div>
 </header>
+</div>
 
 <div class="stats">
 <div class="stat"><b>358+</b><span>مكان طبي</span></div>
